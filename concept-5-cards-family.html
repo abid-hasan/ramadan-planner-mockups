@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>কার্ড ও পরিবার প্ল্যানার</title>
+<meta name="claude:search" content="রমাদান প্ল্যানারের একটি ইন্টারেক্টিভ ডিজাইন ডেমো, যেখানে প্রতিদিন স্টোরির মতো ছয়টা কার্ডের ডেক আসে: আয়াত, হাদিস, দোয়া, চ্যালেঞ্জ, চেকলিস্ট আর রিফ্লেকশন প্রশ্ন। ইউজার কার্ড সোয়াইপ করে সম্পন্ন, সংরক্ষণ ও শেয়ার করে, আর পরিবার ট্যাবে সদস্যদের অগ্রগতি, ৩০ পারার যৌথ খতম, ইফতার পরিকল্পনা ও সদকা বাক্স সামলায়। ফোন মকআপের পাশে নোট কলাম, One Ummah-র সবুজ ফ্ল্যাট ডিজাইন।">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --primary:#288061;
+  --ink:light-dark(#1F6A50,#5DC29C);
+  --t10:light-dark(#EAF2EF,#12261E);
+  --t20:light-dark(#D4E6DF,#183127);
+  --t50:light-dark(#94C0B0,#144031);
+  --bg:light-dark(#F4F4F4,#0C0C14);
+  --card:light-dark(#FFFFFF,#1C1C28);
+  --title:light-dark(#282E29,#FFFFFF);
+  --sub:light-dark(#686D69,#8A8AA0);
+  --border:light-dark(#D4E6DF,#2A2A38);
+  --line2:light-dark(#B9C9C2,#3E3E52);
+  --err:light-dark(#E53935,#FF7A7A);
+  --page:light-dark(#EAF2EF,#0C0C14);
+  --shadow:0 1px 3px rgba(0,0,0,.10);
+  --tint-green:light-dark(#EAF2EF,#12261E);
+  --tint-sand:light-dark(#F6EADF,#2A1E15);
+  --tint-blue:light-dark(#E0EDF8,#132238);
+  --tint-rose:light-dark(#F7DCE1,#331820);
+  --tint-purple:light-dark(#E9E6F9,#221C3A);
+  --tint-teal:light-dark(#E0F7F4,#0E2A27);
+  --ink-sand:light-dark(#9A4E27,#E8A47E);
+  --ink-blue:light-dark(#2D68C2,#8DB6F2);
+  --ink-rose:light-dark(#B3103D,#F48AA6);
+  --ink-purple:light-dark(#6538C9,#B9A0F5);
+  --ink-teal:light-dark(#0B7A6D,#5FD6C6);
+  --wash-base:light-dark(rgba(255,255,255,.72),rgba(255,255,255,.06));
+  --wash:var(--wash-base);
+  --toast:light-dark(rgba(30,30,32,.92),#34343F);
+  --font:'Hind Siliguri','Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --ar:'Amiri','Traditional Arabic','Scheherazade New',serif;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--page);color:var(--title);font-family:var(--font);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:disabled{cursor:default}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+p{margin:0}
+.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* stage */
+.stage{min-height:100%;display:flex;gap:40px;justify-content:center;align-items:flex-start;padding:32px 24px}
+.phone{flex:none;width:412px;padding:11px;border-radius:55px;background:#141417;box-shadow:0 1px 3px rgba(0,0,0,.10),0 18px 40px rgba(0,0,0,.14)}
+.screen{position:relative;width:390px;height:844px;border-radius:44px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column;isolation:isolate}
+.notes{flex:0 1 440px;padding-top:18px;font-size:15px;line-height:1.65;color:var(--title)}
+
+/* status + app bar */
+.statusbar{height:44px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:4px 30px 0 34px;font-family:'Poppins',var(--font);font-weight:600;font-size:15px;position:relative;background:var(--bg)}
+.statusbar .island{position:absolute;left:50%;top:9px;transform:translateX(-50%);width:112px;height:30px;border-radius:20px;background:#000}
+.sb-ic{display:flex;gap:6px;align-items:center}
+.sb-ic svg{height:12px;width:auto;fill:currentColor}
+.appbar{height:56px;flex:none;display:flex;align-items:center;gap:2px;padding:0 4px;border-bottom:1px solid var(--border);background:var(--bg)}
+.appbar h1{flex:1;margin:0 0 0 2px;font-size:18px;font-weight:700;line-height:1.2}
+.icon-btn{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:none;border:0;color:var(--title);flex:none}
+.icon-btn:active{background:var(--t10)}
+
+/* panels */
+.main{flex:1;position:relative;min-height:0}
+.panel{position:absolute;inset:0;overflow:hidden}
+.panel.scroll{overflow-y:auto;overscroll-behavior:contain}
+#p-today{display:flex;flex-direction:column}
+.pad{padding:12px 16px 28px;display:flex;flex-direction:column;gap:14px}
+
+/* tab bar */
+.tabbar{flex:none;display:flex;border-top:1px solid var(--border);background:var(--card);padding-bottom:env(safe-area-inset-bottom)}
+.tab{flex:1;min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:none;border:0;color:var(--sub);font-size:13px;font-weight:600}
+.tab .tab-ic{display:grid;place-items:center;padding:3px 16px;border-radius:16px}
+.tab[aria-selected=true]{color:var(--ink)}
+.tab[aria-selected=true] .tab-ic{background:var(--t10)}
+
+/* today head */
+.today-head{flex:none;padding:12px 16px 8px}
+.segs{display:flex;gap:4px;align-items:center;height:6px}
+.seg{flex:1;height:4px;border-radius:2px;background:var(--border);transition:background .25s}
+.seg.cur{height:6px;border-radius:3px;background:var(--t50)}
+.seg.done{background:var(--primary)}
+.date-row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px}
+.date-big{font-size:17px;font-weight:700;line-height:1.3}
+.date-big span{font-weight:500;color:var(--sub);font-size:14px}
+.small{font-size:13px}
+.sub{color:var(--sub);font-size:14px}
+.cd-pill{flex:none;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:20px;background:var(--t10);color:var(--ink);font-size:13px;font-weight:600;white-space:nowrap}
+.cd-pill .i{width:16px;height:16px}
+.cd-pill b{font-weight:700;display:inline-block;min-width:4.6em}
+
+/* deck */
+.scroller{flex:1;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.scroller::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;width:100%;scroll-snap-align:start;scroll-snap-stop:always;padding:4px 16px 6px;display:flex}
+.story{flex:1;min-height:0;border-radius:16px;padding:14px 16px 12px;display:flex;flex-direction:column;color:var(--title);--k:var(--ink)}
+.t-green{background:var(--tint-green);--k:var(--ink);--wash:var(--wash-base)}
+.t-sand{background:var(--tint-sand);--k:var(--ink-sand);--wash:var(--wash-base)}
+.t-blue{background:var(--tint-blue);--k:var(--ink-blue);--wash:var(--wash-base)}
+.t-rose{background:var(--tint-rose);--k:var(--ink-rose);--wash:var(--wash-base)}
+.t-purple{background:var(--tint-purple);--k:var(--ink-purple);--wash:var(--wash-base)}
+.t-teal{background:var(--tint-teal);--k:var(--ink-teal);--wash:var(--wash-base)}
+.t-plain{background:var(--card);box-shadow:var(--shadow);--k:var(--ink);--wash:var(--bg)}
+.story-top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex:none}
+.kchip{display:inline-flex;align-items:center;gap:6px;padding:5px 12px 5px 10px;border-radius:20px;background:var(--wash);color:var(--k);font-weight:600;font-size:14px}
+.kchip .i{width:18px;height:18px}
+.story-n{font-size:13px;color:var(--sub);font-weight:500}
+.story-body{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;padding:8px 2px;margin:4px -2px 0}
+.sb-in{margin:auto 0;width:100%}
+.center{text-align:center}
+.ar{font-family:var(--ar);font-size:30px;line-height:1.95;direction:rtl;text-align:center;margin:0 0 10px;font-weight:400}
+.ar.sm{font-size:25px;line-height:1.9}
+.big-bn{font-size:20px;line-height:1.6;font-weight:600;margin:0 0 10px}
+.ref{font-size:14px;font-weight:600;color:var(--k);margin:0 0 14px}
+.hint{font-size:13px;color:var(--sub);margin:0 0 12px}
+.mini{font-size:14px;font-weight:600;color:var(--k);margin:0 0 6px}
+.qmark{display:block;font-family:var(--ar);font-size:56px;line-height:.8;color:var(--k);opacity:.55;margin-bottom:4px}
+.link-btn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:22px;background:var(--wash);color:var(--k);border:0;font-weight:600;font-size:14px}
+.link-btn .i{width:18px;height:18px}
+.kv{background:var(--wash);border-radius:12px;padding:9px 12px;margin:0 0 8px;text-align:left}
+.kv span{font-size:13px;font-weight:600;color:var(--k)}
+.kv p{font-size:15.5px;line-height:1.55;margin-top:1px}
+.dua-btns{display:flex;justify-content:center;align-items:center;gap:10px}
+.play{width:48px;height:48px;border-radius:50%;border:0;background:var(--primary);color:#fff;display:grid;place-items:center}
+.play .i{width:22px;height:22px}
+.big-q{font-size:22px;font-weight:700;line-height:1.45;margin:0 0 10px}
+.ctx{background:var(--wash);border-radius:12px;padding:10px 12px;font-size:15px;line-height:1.55;margin:0 0 12px}
+.ctx-l{display:block;font-size:13px;font-weight:600;color:var(--k)}
+.ctx-ref{display:block;font-size:13px;font-weight:600;color:var(--k);margin-top:4px}
+.chal-state{display:flex;flex-direction:column;align-items:center;gap:8px;margin:14px 0 12px}
+.state-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:20px;background:var(--wash);color:var(--k);font-weight:600;font-size:14px}
+.state-chip .i{width:18px;height:18px}
+.fld{display:block}
+.fld>span,.lbl{display:block;font-size:14px;font-weight:600;margin:0 0 6px}
+.inp{width:100%;font:400 16px/1.45 var(--font);color:var(--title);background:var(--card);border:1px solid var(--border);border-radius:8px;padding:10px 12px;min-height:46px}
+.inp::placeholder{color:var(--sub)}
+.inp:focus-visible{outline:2px solid var(--primary);outline-offset:0;border-color:var(--primary)}
+textarea.inp{resize:vertical;min-height:100px}
+.story-actions{flex:none;display:flex;gap:8px;align-items:center;padding-top:10px}
+.done-btn{flex:1;min-height:46px;border-radius:8px;border:1.5px solid var(--primary);background:var(--wash);color:var(--ink);font-weight:600;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 10px}
+.done-btn .i{width:20px;height:20px;stroke-width:2.2}
+.done-btn.on{background:var(--primary);color:#fff}
+.round{width:46px;height:46px;border-radius:50%;background:var(--wash);color:var(--title);border:0;display:grid;place-items:center;flex:none}
+.round.on{color:var(--ink)}
+.share-pill{min-height:46px;border-radius:23px;background:var(--wash);border:0;display:inline-flex;align-items:center;gap:6px;padding:0 14px;font-weight:600;font-size:14px;flex:none}
+.share-pill .i{width:20px;height:20px}
+.deck-ctrl{flex:none;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 16px 10px}
+.nav-btn{min-height:44px;min-width:44px;padding:0 14px;border-radius:22px;border:1px solid var(--border);background:var(--card);color:var(--title);display:inline-flex;align-items:center;gap:4px;font-weight:600;font-size:14px}
+.nav-btn .i{width:20px;height:20px}
+.nav-btn:disabled{opacity:.4}
+.deck-count{font-size:14px;color:var(--sub);font-weight:500}
+
+/* checklist */
+.ck{display:flex;flex-direction:column;gap:8px}
+.ck-row{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:8px 12px;border-radius:12px;background:var(--wash);border:0;text-align:left;color:var(--title)}
+.ck-t{flex:1;display:flex;flex-direction:column}
+.ck-t b{font-weight:600;font-size:15px;line-height:1.35}
+.ck-t small{font-size:13px;color:var(--sub);line-height:1.35}
+.box{width:24px;height:24px;border-radius:6px;border:2px solid var(--line2);display:grid;place-items:center;flex:none;color:transparent;transition:background .15s}
+.box .i{width:16px;height:16px;stroke-width:2.8}
+[aria-checked=true]>.box,.on>.box{background:var(--primary);border-color:var(--primary);color:#fff}
+.ck-group{padding:10px 12px;border-radius:12px;background:var(--wash)}
+.ck-gh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.ck-gh b{font-weight:600;font-size:15px}
+.ck-gh small{font-size:13px;color:var(--sub)}
+.pchips{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px}
+.pchip{min-height:44px;border-radius:10px;border:1.5px solid var(--line2);background:var(--card);color:var(--title);font-size:13px;font-weight:600;padding:0 2px}
+.pchip[aria-checked=true]{background:var(--primary);border-color:var(--primary);color:#fff}
+.ck-count{display:flex;justify-content:space-between;align-items:baseline;margin:0 0 10px}
+.ck-count b{font-size:22px;font-weight:700}
+.st-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;font-size:14px}
+.st-list li{display:flex;align-items:center;gap:8px}
+.st-list .box{width:20px;height:20px;border-radius:5px}
+.st-list .box .i{width:13px;height:13px}
+
+/* summary */
+.sum-icon{width:60px;height:60px;border-radius:50%;background:var(--t10);color:var(--ink);display:grid;place-items:center;margin:0 auto 10px}
+.sum-icon .i{width:30px;height:30px;stroke-width:2.2}
+.sum-h{font-size:20px;font-weight:700;margin:0 0 4px;text-align:center}
+.sum-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.sum-stats div{background:var(--wash);border-radius:12px;padding:8px 4px;text-align:center}
+.sum-stats b{display:block;font-size:18px;font-weight:700}
+.sum-stats span{font-size:13px;color:var(--sub)}
+.sum-list{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:6px}
+.sum-row{width:100%;min-height:44px;display:flex;align-items:center;gap:10px;padding:6px 12px;border-radius:10px;background:var(--wash);border:0;text-align:left;font-weight:600;font-size:14px}
+.sum-row .st{margin-left:auto;font-size:13px;color:var(--sub);font-weight:500}
+.sum-row .box{width:20px;height:20px;border-radius:50%}
+.sum-row .box .i{width:13px;height:13px}
+.sum-actions{display:flex;flex-direction:column;gap:8px}
+
+/* buttons */
+.btn{min-height:44px;border-radius:8px;padding:0 16px;font-weight:600;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;background:none;color:var(--title)}
+.btn .i{width:20px;height:20px}
+.btn.primary{background:var(--primary);color:#fff}
+.btn.ghost{border-color:var(--border);color:var(--ink);background:var(--card)}
+.btn.text{color:var(--ink);padding:0 10px}
+.btn.sm{min-height:44px;padding:0 12px;font-size:14px}
+.btn.block{width:100%}
+.mt{margin-top:14px}
+
+/* family */
+.card{background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:16px}
+.sec-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:10px}
+h2.h{font-size:17px;font-weight:700;margin:0;line-height:1.35}
+.tag-n{flex:none;font-size:13px;padding:2px 10px;border-radius:20px;background:var(--t10);color:var(--ink);font-weight:600}
+.members{display:flex;gap:2px;overflow-x:auto;padding:2px 0 6px;margin:0 -8px;scrollbar-width:none}
+.members::-webkit-scrollbar{display:none}
+.mem{flex:none;width:63px;display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:0;padding:4px 0;border-radius:12px;color:var(--title)}
+.ring{position:relative;display:grid;place-items:center;flex:none}
+.ring-svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.ring-svg circle{fill:none;stroke-width:3.2}
+.ring-track{stroke:var(--border)}
+.ring-bar{stroke:var(--primary);stroke-linecap:round;transition:stroke-dashoffset .3s}
+.av{border-radius:50%;display:grid;place-items:center;font-weight:700;line-height:1}
+.av-blue{background:var(--tint-blue);color:var(--ink-blue)}
+.av-rose{background:var(--tint-rose);color:var(--ink-rose)}
+.av-purple{background:var(--tint-purple);color:var(--ink-purple)}
+.av-green{background:var(--tint-green);color:var(--ink)}
+.av-sand{background:var(--tint-sand);color:var(--ink-sand)}
+.av-teal{background:var(--tint-teal);color:var(--ink-teal)}
+.mem-rel{font-size:13px;font-weight:600;line-height:1.3;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mem-p{font-size:13px;color:var(--sub);line-height:1.2}
+.add-c{width:60px;height:60px;border-radius:50%;border:1.5px dashed var(--line2);display:grid;place-items:center;color:var(--ink)}
+.fam-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;padding-top:10px;border-top:1px solid var(--border)}
+.bar{height:8px;border-radius:4px;background:var(--t10);overflow:hidden;margin:6px 0}
+.bar i{display:block;height:100%;background:var(--primary);border-radius:4px;transition:width .3s}
+.big-n{font-size:22px;font-weight:700;color:var(--ink);white-space:nowrap}
+.juz-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:12px}
+.juz{min-height:50px;border-radius:10px;border:1.5px dashed var(--line2);background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px;color:var(--sub);line-height:1.2}
+.juz .jn{font-size:15px;font-weight:700;color:var(--title)}
+.juz .jm{font-size:13px;font-weight:600}
+.juz.asg{border:1.5px solid var(--primary);background:var(--t10);color:var(--ink)}
+.juz.done{border:1.5px solid var(--primary);background:var(--primary);color:#fff}
+.juz.done .jn{color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--sub);margin-top:10px}
+.lg{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:6px;border:1.5px dashed var(--line2)}
+.lg.done{background:var(--primary);border:0}
+.lg.asg{border:1.5px solid var(--primary);background:var(--t10)}
+.ift{list-style:none;margin:0;padding:0}
+.ift-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--border)}
+.ift-row:first-child{border-top:0;padding-top:2px}
+.ift-date{width:52px;flex:none;text-align:center;border-radius:10px;background:var(--t10);color:var(--ink);padding:5px 0;line-height:1.25}
+.ift-date b{display:block;font-size:17px}
+.ift-date span{font-size:13px;font-weight:500}
+.ift-row.today .ift-date{background:var(--primary);color:#fff}
+.ift-main{flex:1;text-align:left;background:none;border:0;padding:4px 0;min-height:48px;color:var(--title);display:flex;flex-direction:column;justify-content:center;gap:1px;border-radius:8px}
+.ift-menu{font-size:15px;font-weight:600;line-height:1.35}
+.ift-menu.empty{color:var(--sub);font-weight:500}
+.sw{display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;min-width:56px;min-height:50px;justify-content:center;color:var(--sub);font-size:13px;font-weight:600;flex:none;padding:0}
+.sw-t{width:40px;height:24px;border-radius:12px;background:var(--line2);position:relative;flex:none;transition:background .2s}
+.sw-t i{position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+[aria-checked=true]>.sw-t{background:var(--primary)}
+[aria-checked=true]>.sw-t i{transform:translateX(16px)}
+.sw[aria-checked=true]{color:var(--ink)}
+.sad-total{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:2px}
+.sad-total b{font-size:28px;font-weight:700;line-height:1.2}
+.sad-list{list-style:none;margin:8px 0 0;padding:0}
+.sad-list li{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--border)}
+.sad-list .who{flex:1;display:flex;flex-direction:column;line-height:1.35}
+.sad-list .who b{font-size:15px;font-weight:600}
+.sad-list .amt{font-weight:700;font-size:15px}
+.foot-note{text-align:center;font-size:13px;color:var(--sub)}
+
+/* saved */
+.filters{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 16px 2px}
+.filters::-webkit-scrollbar{display:none}
+.filters .chip{flex:none}
+.saved{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.sv{display:flex;align-items:center;background:var(--card);border-radius:12px;box-shadow:var(--shadow);padding-right:4px}
+.sv-main{flex:1;display:flex;gap:12px;align-items:flex-start;text-align:left;background:none;border:0;padding:12px 4px 12px 12px;color:var(--title);border-radius:12px}
+.sv-ic{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;flex:none;color:var(--k)}
+.sv-ic .i{width:22px;height:22px}
+.sv-txt{display:flex;flex-direction:column;gap:2px;flex:1}
+.sv-txt b{font-size:15px;font-weight:600;line-height:1.3}
+.sv-snip{font-size:14px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bm-on{color:var(--ink)}
+.empty{text-align:center;padding:40px 16px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.empty .e-ic{width:64px;height:64px;border-radius:50%;background:var(--t10);color:var(--ink);display:grid;place-items:center}
+.empty .e-ic .i{width:30px;height:30px}
+.empty b{font-size:16px}
+
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid var(--border);background:var(--card);color:var(--title);font-weight:600;font-size:14px}
+.chip.on{background:var(--primary);border-color:var(--primary);color:#fff}
+
+/* sheet */
+.sheet-wrap{position:absolute;inset:0;z-index:20;display:flex;align-items:flex-end}
+.backdrop{position:absolute;inset:0;background:rgba(0,0,0,.45);animation:fade .2s ease-out}
+.sheet{position:relative;width:100%;max-height:88%;overflow-y:auto;overscroll-behavior:contain;background:var(--card);border-radius:20px 20px 0 0;padding:6px 16px calc(20px + env(safe-area-inset-bottom));animation:up .24s ease-out;--wash:var(--bg)}
+.grab{width:40px;height:4px;border-radius:2px;background:var(--line2);margin:4px auto 8px}
+.sheet-h{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:10px}
+.sheet-h h3{font-size:17px;font-weight:700;margin:8px 0 0;line-height:1.35}
+.sheet-h .icon-btn{margin-right:-8px}
+.mem-top{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.mt-n{font-size:16px;font-weight:700}
+.duty{margin-top:14px;padding:12px;border-radius:12px;background:var(--bg);font-size:14px;display:flex;flex-direction:column;gap:4px}
+.view{border-radius:16px;padding:16px;margin:4px 0 14px}
+.row-actions{display:flex;flex-wrap:wrap;gap:8px}
+.row-actions .btn{flex:1 1 auto}
+.share-img{aspect-ratio:4/5;width:min(100%,290px);margin:6px auto 16px;border-radius:16px;padding:16px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.10),0 6px 18px rgba(0,0,0,.10);color:var(--title)}
+.si-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--k)}
+.si-brand{display:inline-flex;align-items:center;gap:4px}
+.si-brand .i{width:16px;height:16px}
+.si-body{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;padding:6px 0}
+.share-img .ar{font-size:21px;line-height:1.8;margin-bottom:6px}
+.share-img .big-bn{font-size:15px;margin-bottom:6px}
+.share-img .big-q{font-size:17px}
+.share-img .ref{font-size:13px;margin:0}
+.share-img .ctx{font-size:13px;padding:8px 10px}
+.share-img .st-list{font-size:13px;grid-template-columns:1fr}
+.si-foot{font-size:13px;color:var(--sub);text-align:center;padding-top:8px;border-top:1px solid var(--wash)}
+.cap{font-size:13px;color:var(--sub);text-align:center}
+
+/* toast */
+.toast{position:absolute;left:50%;bottom:100px;transform:translate(-50%,8px);background:var(--toast);color:#fff;padding:9px 18px;border-radius:20px;font-size:14px;line-height:1.4;max-width:calc(100% - 48px);width:max-content;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:40}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* notes */
+.notes .tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 10px;border-radius:20px;background:var(--card);color:var(--ink)}
+.notes h2{font-size:24px;font-weight:700;margin:8px 0 8px;line-height:1.3}
+.notes h2:focus{outline:none}
+.notes h3{font-size:16px;font-weight:700;margin:18px 0 4px}
+.notes ul{margin:0;padding-left:20px}
+.notes li{margin:2px 0}
+.notes .pr{background:var(--card);border-radius:12px;padding:12px 14px;margin-top:12px}
+.notes .pr h3{margin:0 0 2px;font-size:15px}
+.notes .pr.risk h3{color:var(--err)}
+.notes-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:20px}
+.back-link{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);font-weight:600;text-decoration:none;padding:0 4px}
+.back-link:hover{text-decoration:underline}
+
+@keyframes up{from{transform:translateY(28px);opacity:.4}}
+@keyframes fade{from{opacity:0}}
+
+@media (max-width:899px){
+  body{background:var(--bg)}
+  .stage{display:block;height:100%;padding:0}
+  .phone{width:auto;height:100%;padding:0;border-radius:0;background:none;box-shadow:none}
+  .screen{width:100%;height:100%;border-radius:0}
+  .statusbar{display:none}
+  .appbar{padding-top:env(safe-area-inset-top);height:calc(56px + env(safe-area-inset-top))}
+  .notes{padding:24px 16px 48px;border-top:1px solid var(--border)}
+  .notes .tag,.notes .pr{background:var(--card)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="phone">
+    <div class="screen" id="screen">
+      <div class="statusbar" aria-hidden="true">
+        <span id="sbTime">৪:১২</span>
+        <span class="island"></span>
+        <span class="sb-ic">
+          <svg viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+          <svg viewBox="0 0 16 12"><path d="M8 2.2c2.4 0 4.6.9 6.3 2.5l1.2-1.3C13.4 1.4 10.8.4 8 .4S2.6 1.4.5 3.4l1.2 1.3C3.4 3.1 5.6 2.2 8 2.2zm0 3.6c1.4 0 2.7.5 3.7 1.4l1.2-1.3C11.6 4.7 9.9 4 8 4s-3.6.7-4.9 1.9l1.2 1.3c1-.9 2.3-1.4 3.7-1.4zM8 9.4l2.2-2.3C9.6 6.6 8.8 6.3 8 6.3s-1.6.3-2.2.8z" transform="translate(0 1.5)"/></svg>
+          <svg viewBox="0 0 27 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="currentColor" opacity=".45"/><rect x="2.5" y="2.5" width="16" height="7" rx="1.6"/><rect x="24" y="4" width="2" height="4" rx="1" opacity=".45"/></svg>
+        </span>
+      </div>
+      <header class="appbar">
+        <button class="icon-btn" data-act="back" aria-label="ফিরে যান"><span data-ic="back"></span></button>
+        <h1>রমাদান প্ল্যানার</h1>
+        <button class="icon-btn" data-act="info" aria-label="এই কনসেপ্ট সম্পর্কে নোট"><span data-ic="info"></span></button>
+      </header>
+      <main class="main">
+        <section id="p-today" class="panel" role="tabpanel" aria-labelledby="tab-today"></section>
+        <section id="p-family" class="panel scroll" role="tabpanel" aria-labelledby="tab-family" hidden></section>
+        <section id="p-saved" class="panel scroll" role="tabpanel" aria-labelledby="tab-saved" hidden></section>
+      </main>
+      <nav class="tabbar" role="tablist" aria-label="প্ল্যানারের ট্যাব">
+        <button class="tab" id="tab-today" role="tab" aria-controls="p-today" aria-selected="true" data-act="tab" data-arg="today"><span class="tab-ic"><span data-ic="cards"></span></span>আজ</button>
+        <button class="tab" id="tab-family" role="tab" aria-controls="p-family" aria-selected="false" data-act="tab" data-arg="family"><span class="tab-ic"><span data-ic="users"></span></span>পরিবার</button>
+        <button class="tab" id="tab-saved" role="tab" aria-controls="p-saved" aria-selected="false" data-act="tab" data-arg="saved"><span class="tab-ic"><span data-ic="bm"></span></span>সংরক্ষিত</button>
+      </nav>
+      <div class="sheet-wrap" id="sheetWrap" hidden>
+        <div class="backdrop" data-act="close-sheet"></div>
+        <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title"></div>
+      </div>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <aside class="notes" id="notes" aria-label="কনসেপ্ট নোট">
+    <span class="tag">কনসেপ্ট ৫</span>
+    <h2 id="notes-title" tabindex="-1">আজকের কার্ড ও পরিবার</h2>
+    <p>প্ল্যানার পূরণ করার চাপ নেই। প্রতিদিন অ্যাপ নিজেই ছয়টা কার্ডের একটা ছোট ডেক সাজিয়ে দেয়: পড়ুন, করুন, ভাবুন। স্টোরির মতো একটা একটা করে সামনে গেলেই আজকের রমাদান গোছানো হয়ে যায়। আর পুরো মাসটা প্ল্যান হয় পরিবার মিলে: কে কোন পারা পড়বে, কোন দিন ইফতারের দায়িত্ব কার, সদকা বাক্সে কত জমলো।</p>
+    <h3>যা যা আছে</h3>
+    <ul>
+      <li>আজ ট্যাবে স্টোরির মতো ডেক: আয়াত, হাদিস, দোয়া, চ্যালেঞ্জ, চেকলিস্ট, রিফ্লেকশন প্রশ্ন</li>
+      <li>ওপরে প্রতি কার্ডের প্রগ্রেস বার, আর ইফতার/সেহরির লাইভ কাউন্টডাউন</li>
+      <li>প্রতি কার্ডে সম্পন্ন, বুকমার্ক আর শেয়ার (ছবির প্রিভিউ + টেক্সট কপি)</li>
+      <li>শেষ কার্ডের পর আজকের সারাংশ</li>
+      <li>পরিবার ট্যাবে সদস্যদের আজকের অগ্রগতি, ৩০ পারার যৌথ খতম, সামনের ৭ দিনের ইফতার পরিকল্পনা, সদকা বাক্স</li>
+      <li>সংরক্ষিত ট্যাবে বুকমার্ক করা কার্ড, ধরন দিয়ে ফিল্টার</li>
+    </ul>
+    <h3>কীভাবে ট্রাই করবেন</h3>
+    <ul>
+      <li>কার্ড সোয়াইপ করুন, বা কার্ডের বাঁ/ডান পাশে ট্যাপ করুন। নিচের আগের/পরের বাটন আর কিবোর্ডের ← → কি-ও চলে।</li>
+      <li>"সম্পন্ন করুন" চাপলে ওপরের বার ভরে, পরের কার্ড চলে আসে।</li>
+      <li>চেকলিস্ট কার্ডে টিক দিন, তারপর পরিবার ট্যাবে "আমি"-র রিং দেখুন।</li>
+      <li>পরিবার ট্যাবে কোনো সদস্য বা পারার ঘরে ট্যাপ করুন, ইফতারের কোনো দিন এডিট করুন, সদকা যোগ করুন।</li>
+      <li>বুকমার্ক আইকনে ট্যাপ করে সংরক্ষিত ট্যাবে দেখুন, সেখান থেকে কার্ড আবার খুলুন।</li>
+    </ul>
+    <div class="pr"><h3>সুবিধা</h3><p>ইউজারকে প্রায় কিছুই সাজাতে হয় না, তাই খাটুনি সবচেয়ে কম। অ্যাপের কুরআন, হাদিস আর দোয়া মডিউলের কনটেন্ট প্রতিদিন সামনে আসে। পরিবার মোডটা অন্য অ্যাপে সহজে মেলে না।</p></div>
+    <div class="pr risk"><h3>ঝুঁকি</h3><p>পরিবারের ডেটা সিঙ্ক করতে অ্যাকাউন্ট আর ব্যাকএন্ড লাগবে। ৩০ দিনের কার্ড কনটেন্ট আগে থেকে বাছাই আর যাচাই করে রাখতে হবে।</p></div>
+    <div class="notes-actions">
+      <button class="btn ghost" data-act="reset"><span data-ic="reset"></span>রিসেট ডেমো</button>
+      <a class="back-link" href="index.html">← সব কনসেপ্ট</a>
+    </div>
+  </aside>
+</div>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const BN = '০১২৩৪৫৬৭৮৯';
+const bn = v => String(v).replace(/[0-9]/g, d => BN[d]);
+const unbn = s => String(s).replace(/[০-৯]/g, d => String(BN.indexOf(d)));
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cssq = s => String(s).replace(/["\\]/g, '\\$&');
+const money = n => '৳' + bn(Math.round(n).toLocaleString('en-IN'));
+let reduce = false;
+try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+const DAY = 12;
+const KEY = 'rp5_state';
+
+/* ---------- icons ---------- */
+const sv = p => '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">' + p + '</svg>';
+const I = {
+  back: sv('<path d="M19 12H5M11 18l-6-6 6-6"/>'),
+  info: sv('<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.1"/>'),
+  chevL: sv('<path d="M15 18l-6-6 6-6"/>'),
+  chevR: sv('<path d="M9 6l6 6-6 6"/>'),
+  book: sv('<path d="M12 6.5C10.4 5 8 4.5 4 4.5v13c4 0 6.4.5 8 2 1.6-1.5 4-2 8-2v-13c-4 0-6.4.5-8 2z"/><path d="M12 6.5v13"/>'),
+  doc: sv('<path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4M10 12h5M10 15.5h5"/>'),
+  moon: sv('<path d="M19.5 14.5A8 8 0 1 1 9.5 4.5a6.5 6.5 0 0 0 10 10z"/>'),
+  flag: sv('<path d="M5 21V4M5 4h11.5l-2 4 2 4H5"/>'),
+  checksq: sv('<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 12l2.5 2.5 4.5-5"/>'),
+  pen: sv('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>'),
+  bm: sv('<path d="M6.5 4h11v16l-5.5-3.8L6.5 20z"/>'),
+  bmFill: sv('<path d="M6.5 4h11v16l-5.5-3.8L6.5 20z" fill="currentColor"/>'),
+  share: sv('<circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1"/>'),
+  check: sv('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),
+  play: sv('<path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/>'),
+  users: sv('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.7a3.5 3.5 0 0 1 0 6.6M18 14.3c2.1.7 3.5 2.8 3.5 5.7"/>'),
+  cards: sv('<rect x="6" y="3.5" width="12" height="17" rx="2.5"/><path d="M3 7v10M21 7v10"/>'),
+  plus: sv('<path d="M12 5v14M5 12h14"/>'),
+  x: sv('<path d="M6 6l12 12M18 6L6 18"/>'),
+  copy: sv('<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M15 9V5.5A1.5 1.5 0 0 0 13.5 4h-8A1.5 1.5 0 0 0 4 5.5v8A1.5 1.5 0 0 0 5.5 15H9"/>'),
+  download: sv('<path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/>'),
+  clock: sv('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'),
+  send: sv('<path d="M20.5 3.5L10 14M20.5 3.5L14 20.5l-4-6.5-6.5-4z"/>'),
+  heart: sv('<path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/>'),
+  reset: sv('<path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5"/><path d="M4.5 4v4.5H9"/>'),
+  edit: sv('<path d="M4 20h4L19 9l-4-4L4 16z"/>')
+};
+document.querySelectorAll('[data-ic]').forEach(n => { n.outerHTML = I[n.dataset.ic] || ''; });
+
+/* ---------- verified content ---------- */
+const AY = {
+  a1: { ar: 'يَا أَيُّهَا الَّذِينَ آمَنُوا كُتِبَ عَلَيْكُمُ الصِّيَامُ كَمَا كُتِبَ عَلَى الَّذِينَ مِن قَبْلِكُمْ لَعَلَّكُمْ تَتَّقُونَ', bn: 'হে মুমিনগণ! তোমাদের ওপর রোজা ফরজ করা হয়েছে, যেমন ফরজ করা হয়েছিল তোমাদের পূর্ববর্তীদের ওপর, যাতে তোমরা তাকওয়া অর্জন করতে পারো।', ref: 'সূরা বাকারা ২:১৮৩' },
+  a2: { ar: 'شَهْرُ رَمَضَانَ الَّذِي أُنزِلَ فِيهِ الْقُرْآنُ هُدًى لِّلنَّاسِ', bn: 'রমাদান মাস, যে মাসে কুরআন নাজিল হয়েছে মানুষের জন্য হিদায়াত হিসেবে।', ref: 'সূরা বাকারা ২:১৮৫' },
+  a3: { ar: 'وَإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي قَرِيبٌ', bn: 'আমার বান্দারা যখন আমার সম্পর্কে আপনাকে জিজ্ঞেস করে, আমি তো কাছেই আছি।', ref: 'সূরা বাকারা ২:১৮৬' }
+};
+const HD = {
+  h1: { ar: 'مَنْ صَامَ رَمَضَانَ إِيمَانًا وَاحْتِسَابًا غُفِرَ لَهُ مَا تَقَدَّمَ مِنْ ذَنْبِهِ', bn: 'যে ঈমানের সাথে ও সওয়াবের আশায় রমাদানের রোজা রাখে, তার আগের গুনাহ মাফ করে দেওয়া হয়।', ref: 'সহিহ বুখারি ৩৮' },
+  h2: { bn: 'যে ঈমানের সাথে ও সওয়াবের আশায় রমাদানের রাতে নামাজে দাঁড়ায়, তার আগের গুনাহ মাফ করে দেওয়া হয়।', ref: 'সহিহ বুখারি ৩৭' },
+  h3: { ar: 'تَسَحَّرُوا فَإِنَّ فِي السَّحُورِ بَرَكَةً', bn: 'তোমরা সেহরি খাও, কারণ সেহরিতে বরকত আছে।', ref: 'সহিহ বুখারি ১৯২৩' },
+  h4: { bn: 'যে রোজাদারকে ইফতার করায়, সে রোজাদারের সমান সওয়াব পায়, আর রোজাদারের সওয়াব একটুও কমে না।', ref: 'জামে তিরমিজি ৮০৭' },
+  h5: { bn: 'যে মিথ্যা কথা ও সে অনুযায়ী কাজ ছাড়তে পারে না, তার খাবার-পানীয় ছেড়ে দেওয়ায় আল্লাহর কোনো প্রয়োজন নেই।', ref: 'সহিহ বুখারি ১৯০৩' }
+};
+const DU = {
+  d1: { title: 'ইফতারের পর পড়ুন', ar: 'ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللَّهُ', pr: 'যাহাবায যামাউ ওয়াবতাল্লাতিল উরুকু ওয়া সাবাতাল আজরু ইনশাআল্লাহ।', bn: 'পিপাসা দূর হলো, শিরাগুলো সিক্ত হলো, আর আল্লাহ চাইলে সওয়াব নিশ্চিত হলো।', ref: 'সুনান আবু দাউদ ২৩৫৭' }
+};
+const KIND = {
+  ayah: { label: 'আয়াত', tint: 'green', icon: 'book' },
+  hadith: { label: 'হাদিস', tint: 'sand', icon: 'doc' },
+  dua: { label: 'দোয়া', tint: 'blue', icon: 'moon' },
+  challenge: { label: 'চ্যালেঞ্জ', tint: 'rose', icon: 'flag' },
+  checklist: { label: 'চেকলিস্ট', tint: 'purple', icon: 'checksq' },
+  reflect: { label: 'রিফ্লেকশন', tint: 'teal', icon: 'pen' }
+};
+const CARDS = [
+  { id: 'verse', kind: 'ayah', ref: 'a2', label: 'আজকের আয়াত' },
+  { id: 'hadith', kind: 'hadith', ref: 'h4', label: 'আজকের হাদিস' },
+  { id: 'dua', kind: 'dua', ref: 'd1', label: 'আজকের দোয়া' },
+  { id: 'challenge', kind: 'challenge', label: 'আজকের চ্যালেঞ্জ' },
+  { id: 'checklist', kind: 'checklist', label: 'আজকের চেকলিস্ট' },
+  { id: 'reflect', kind: 'reflect', label: 'রিফ্লেকশন প্রশ্ন' }
+];
+const SUM = CARDS.length;
+const PAST = {
+  p10a: { day: 10, kind: 'ayah', ref: 'a3' },
+  p9h: { day: 9, kind: 'hadith', ref: 'h2' },
+  p7h: { day: 7, kind: 'hadith', ref: 'h3' },
+  p3h: { day: 3, kind: 'hadith', ref: 'h1' }
+};
+const CHK = [
+  { k: 'roza', t: 'রোজা' }, { k: 'fajr', t: 'ফজর' }, { k: 'zuhr', t: 'যোহর' }, { k: 'asr', t: 'আসর' },
+  { k: 'maghrib', t: 'মাগরিব' }, { k: 'isha', t: 'এশা' }, { k: 'tarawih', t: 'তারাবিহ' }, { k: 'quran', t: 'কুরআন ২০ পৃষ্ঠা' }
+];
+const PRAY = CHK.slice(1, 6);
+const WD = ['শনি', 'রবি', 'সোম', 'মঙ্গল', 'বুধ', 'বৃহঃ', 'শুক্র'];
+const WDF = ['শনিবার', 'রবিবার', 'সোমবার', 'মঙ্গলবার', 'বুধবার', 'বৃহস্পতিবার', 'শুক্রবার'];
+const COLORS = ['blue', 'rose', 'purple', 'green', 'sand', 'teal'];
+
+/* ---------- state ---------- */
+function ch(list) { const o = {}; CHK.forEach(c => { o[c.k] = list.includes(c.k) ? 1 : 0; }); return o; }
+function buildJuz() {
+  const a = [];
+  const plan = [['m1', 5, [21]], ['m2', 5, [22, 23]], ['m3', 5, [24]], ['me', 4, [25]], ['m5', 2, []]];
+  let i = 0;
+  plan.forEach(p => { for (let k = 0; k < p[1]; k++) a[i++] = { m: p[0], d: true }; });
+  for (; i < 30; i++) a[i] = { m: null, d: false };
+  plan.forEach(p => p[2].forEach(x => { a[x] = { m: p[0], d: false }; }));
+  return a;
+}
+function defaults() {
+  return {
+    v: 1, tab: 'today', idx: 2, filter: 'all', nextId: 6,
+    done: { verse: true, hadith: true, dua: false, challenge: false, checklist: false, reflect: false },
+    bm: ['verse', 'p10a', 'p9h', 'p7h', 'p3h'],
+    chal: 'none', chalNote: '', reflect: '',
+    members: [
+      { id: 'm1', name: 'রফিক', rel: 'আব্বু', ini: 'র', col: 'blue', ch: ch(['roza', 'fajr', 'zuhr', 'asr', 'quran']) },
+      { id: 'm2', name: 'নাসরিন', rel: 'আম্মু', ini: 'না', col: 'rose', ch: ch(['roza', 'fajr', 'zuhr', 'asr', 'quran']) },
+      { id: 'm3', name: 'তানিয়া', rel: 'আপু', ini: 'তা', col: 'purple', ch: ch(['roza', 'fajr', 'zuhr']) },
+      { id: 'me', name: 'সাদ', rel: 'আমি', ini: 'সা', col: 'green', ch: ch(['roza', 'fajr', 'zuhr', 'asr']) },
+      { id: 'm5', name: 'রাইয়ান', rel: 'ছোট ভাই', ini: 'রা', col: 'sand', ch: ch(['roza', 'fajr', 'asr']) }
+    ],
+    juz: buildJuz(),
+    iftar: [
+      { day: 12, menu: 'ছোলা, পেঁয়াজু, বেগুনি, খেজুর, লেবুর শরবত', who: 'm2', dawat: false },
+      { day: 13, menu: 'হালিম, খেজুর, ফলের সালাদ', who: 'm3', dawat: false },
+      { day: 14, menu: 'চিড়া-দই, কলা, খেজুর', who: 'me', dawat: false },
+      { day: 15, menu: 'খিচুড়ি, ডিম ভাজা, শসা', who: 'm2', dawat: true },
+      { day: 16, menu: 'জিলাপি, ছোলা, আলুর চপ', who: 'm1', dawat: false },
+      { day: 17, menu: '', who: null, dawat: false },
+      { day: 18, menu: 'মোরগ পোলাও, খেজুর, শরবত', who: 'm2', dawat: true }
+    ],
+    sadaqa: [
+      { m: 'm1', a: 1000, d: 2 }, { m: 'm2', a: 500, d: 5 }, { m: 'me', a: 500, d: 7 },
+      { m: 'm3', a: 500, d: 9 }, { m: 'm5', a: 250, d: 10 }, { m: 'm1', a: 1000, d: 11 }
+    ]
+  };
+}
+let S = defaults();
+try {
+  const raw = localStorage.getItem(KEY);
+  if (raw) {
+    const o = JSON.parse(raw);
+    if (o && o.v === 1 && Array.isArray(o.members) && Array.isArray(o.juz) && o.juz.length === 30 && Array.isArray(o.iftar) && Array.isArray(o.sadaqa) && Array.isArray(o.bm) && o.done) S = Object.assign(defaults(), o);
+  }
+} catch (e) {}
+if (!(S.idx >= 0 && S.idx <= SUM)) S.idx = 0;
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+
+const mem = id => S.members.find(m => m.id === id) || null;
+const chCount = m => CHK.filter(c => m.ch && m.ch[c.k]).length;
+const doneCount = () => CARDS.filter(c => S.done[c.id]).length;
+
+/* ---------- time ---------- */
+const T0 = Date.now();
+const START = 16 * 3600 + 12 * 60;
+const hm = (h, m) => h * 3600 + m * 60;
+const pad = n => String(n).padStart(2, '0');
+function times(d) {
+  const sehri = hm(5, 12) - Math.floor(d * 0.5) * 60;
+  const iftar = hm(17, 54) + Math.floor(d * 0.4) * 60;
+  return { sehri: sehri, iftar: iftar, isha: iftar + hm(1, 14) };
+}
+const nowSec = () => (START + Math.floor((Date.now() - T0) / 1000)) % 86400;
+function fmtT(s) { const h = Math.floor(s / 3600) % 24; const m = Math.floor(s % 3600 / 60); return bn((h % 12 || 12) + ':' + pad(m)); }
+function fmtDur(s) { return bn(Math.floor(s / 3600) + ':' + pad(Math.floor(s % 3600 / 60)) + ':' + pad(s % 60)); }
+
+/* ---------- toast ---------- */
+let toastT = 0;
+function toast(msg) {
+  const el = $('#toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastT);
+  toastT = setTimeout(() => el.classList.remove('show'), 2000);
+}
+
+/* ---------- helpers ---------- */
+function keepFocus(root, fn) {
+  const a = document.activeElement;
+  let sel = null;
+  if (a && root.contains(a) && a.dataset && a.dataset.act) {
+    sel = '[data-act="' + cssq(a.dataset.act) + '"]';
+    if (a.dataset.arg != null) sel += '[data-arg="' + cssq(a.dataset.arg) + '"]';
+    if (a.dataset.val != null) sel += '[data-val="' + cssq(a.dataset.val) + '"]';
+  }
+  fn();
+  if (sel) {
+    const n = root.querySelector(sel) || root.querySelector('button');
+    if (n) n.focus({ preventScroll: true });
+  }
+}
+function item(id) {
+  const c = CARDS.find(x => x.id === id);
+  if (c) return { id: id, day: DAY, kind: c.kind, ref: c.ref, label: c.label, today: true };
+  const p = PAST[id];
+  if (p) return { id: id, day: p.day, kind: p.kind, ref: p.ref, label: KIND[p.kind].label, today: false };
+  return null;
+}
+function ring(m, size) {
+  const r = size / 2 - 2;
+  const c = 2 * Math.PI * r;
+  const p = chCount(m) / CHK.length;
+  const inner = size - 12;
+  return '<span class="ring" style="width:' + size + 'px;height:' + size + 'px">' +
+    '<svg class="ring-svg" viewBox="0 0 ' + size + ' ' + size + '" aria-hidden="true"><circle class="ring-track" cx="' + size / 2 + '" cy="' + size / 2 + '" r="' + r + '"/>' +
+    '<circle class="ring-bar" cx="' + size / 2 + '" cy="' + size / 2 + '" r="' + r + '" stroke-dasharray="' + c.toFixed(2) + '" stroke-dashoffset="' + (c * (1 - p)).toFixed(2) + '"' + (p === 0 ? ' opacity="0"' : '') + '/></svg>' +
+    '<span class="av av-' + m.col + '" style="width:' + inner + 'px;height:' + inner + 'px;font-size:' + Math.round(inner * 0.36) + 'px">' + esc(m.ini) + '</span></span>';
+}
+function miniAv(m, size) {
+  return '<span class="av av-' + (m ? m.col : 'green') + '" style="width:' + size + 'px;height:' + size + 'px;font-size:' + Math.round(size * 0.4) + 'px;flex:none">' + (m ? esc(m.ini) : '?') + '</span>';
+}
+function initial(n) {
+  const a = Array.from(n);
+  let s = a[0] || '?';
+  if (a[1] && /[\u0981-\u0983\u09BE-\u09CC\u09D7]/.test(a[1])) s += a[1];
+  return s.toUpperCase();
+}
+
+/* ---------- card bodies ---------- */
+function ckRow(on, act, arg, title, small) {
+  return '<button class="ck-row" role="checkbox" aria-checked="' + !!on + '" data-act="' + act + '" data-arg="' + esc(arg) + '"><span class="box">' + I.check + '</span><span class="ck-t"><b>' + title + '</b>' + (small ? '<small>' + small + '</small>' : '') + '</span></button>';
+}
+function ckBlock(m, act, pre) {
+  const t = times(DAY);
+  const pr = PRAY.filter(p => m.ch[p.k]).length;
+  return '<div class="ck">' +
+    ckRow(m.ch.roza, act, pre + 'roza', 'রোজা', 'সেহরি ' + fmtT(t.sehri) + ' · ইফতার ' + fmtT(t.iftar)) +
+    '<div class="ck-group" role="group" aria-label="৫ ওয়াক্ত সালাত"><div class="ck-gh"><b>৫ ওয়াক্ত সালাত</b><small>' + bn(pr) + '/৫ আদায়</small></div><div class="pchips">' +
+    PRAY.map(p => '<button class="pchip" role="checkbox" aria-checked="' + !!m.ch[p.k] + '" data-act="' + act + '" data-arg="' + esc(pre + p.k) + '">' + p.t + '</button>').join('') +
+    '</div></div>' +
+    ckRow(m.ch.tarawih, act, pre + 'tarawih', 'তারাবিহ', 'আজ রাতে, এশার (' + fmtT(t.isha) + ') পর') +
+    ckRow(m.ch.quran, act, pre + 'quran', 'কুরআন ২০ পৃষ্ঠা', 'আজকের অংশ: পৃষ্ঠা ২২১–২৪০') +
+    '</div>';
+}
+function staticList(m) {
+  return '<ul class="st-list">' + CHK.map(c => '<li class="' + (m.ch[c.k] ? 'on' : '') + '"><span class="box">' + I.check + '</span>' + c.t + '</li>').join('') + '</ul>';
+}
+function chalStatus() {
+  return S.chal === 'done' ? 'চ্যালেঞ্জ পূরণ হয়েছে' : S.chal === 'accepted' ? 'চ্যালেঞ্জ চলছে' : 'এখনো নেওয়া হয়নি';
+}
+
+function bodyHTML(it, mode) {
+  const deck = mode === 'deck', share = mode === 'share';
+  const t = times(DAY);
+  const me = mem('me');
+  switch (it.kind) {
+    case 'ayah': {
+      const a = AY[it.ref];
+      return '<div class="center"><p class="ar" lang="ar" dir="rtl">' + a.ar + '</p><p class="big-bn">“' + a.bn + '”</p><p class="ref">' + a.ref + '</p>' +
+        (share ? '' : '<button class="link-btn" data-act="toast" data-arg="' + esc('কুরআন রিডারে ' + a.ref + ' খুলবে (ডেমো)') + '">' + I.book + 'কুরআনে পড়ুন</button>') + '</div>';
+    }
+    case 'hadith': {
+      const h = HD[it.ref];
+      return '<div class="center">' + (h.ar ? '<p class="ar sm" lang="ar" dir="rtl">' + h.ar + '</p>' : '<span class="qmark" aria-hidden="true">“</span>') +
+        '<p class="big-bn">' + (h.ar ? '“' + h.bn + '”' : h.bn) + '</p><p class="ref">' + h.ref + '</p>' +
+        (deck && it.id === 'hadith' ? '<p class="hint">এই হাদিস থেকেই আজকের চ্যালেঞ্জ, দুই কার্ড পরে দেখুন</p>' : '') +
+        (share ? '' : '<button class="link-btn" data-act="toast" data-arg="' + esc('হাদিস রিডারে ' + h.ref + ' খুলবে (ডেমো)') + '">' + I.doc + 'হাদিসটা পড়ুন</button>') + '</div>';
+    }
+    case 'dua': {
+      const d = DU[it.ref];
+      if (share) return '<div class="center"><p class="mini">' + d.title + '</p><p class="ar sm" lang="ar" dir="rtl">' + d.ar + '</p><p class="big-bn">“' + d.bn + '”</p><p class="ref">' + d.ref + '</p></div>';
+      return '<div class="center"><p class="mini">' + d.title + (it.today ? ' · আজ ইফতার ' + fmtT(t.iftar) : '') + '</p><p class="ar sm" lang="ar" dir="rtl">' + d.ar + '</p>' +
+        '<div class="kv"><span>উচ্চারণ</span><p>' + d.pr + '</p></div><div class="kv"><span>অর্থ</span><p>“' + d.bn + '”</p></div><p class="ref">' + d.ref + '</p>' +
+        '<div class="dua-btns"><button class="play" data-act="toast" data-arg="অডিও (ডেমো)" aria-label="দোয়ার অডিও শুনুন">' + I.play + '</button>' +
+        '<button class="link-btn" data-act="toast" data-arg="দোয়া সেকশনে ইফতারের দোয়া খুলবে (ডেমো)">' + I.moon + 'দোয়ায় দেখুন</button></div></div>';
+    }
+    case 'challenge': {
+      const head = '<p class="big-q">আজ অন্তত একজনকে ইফতার করান</p>';
+      if (!deck) {
+        return head + '<div class="ctx"><span class="ctx-l">কেন</span>“' + HD.h4.bn + '”<span class="ctx-ref">' + HD.h4.ref + '</span></div>' +
+          (share ? '' : '<p class="state-chip">' + (S.chal === 'done' ? I.check : I.flag) + chalStatus() + '</p>' + (S.chalNote ? '<p class="sub mt">নোট: ' + esc(S.chalNote) + '</p>' : ''));
+      }
+      let st;
+      if (S.chal === 'none') st = '<button class="btn primary block" data-act="chal" data-arg="accept">' + I.flag + 'চ্যালেঞ্জ নিলাম</button>';
+      else if (S.chal === 'accepted') st = '<span class="state-chip">' + I.clock + 'চ্যালেঞ্জ চলছে · ইফতার ' + fmtT(t.iftar) + '</span><button class="btn primary block" data-act="chal" data-arg="done">' + I.check + 'করেছি</button><button class="btn text" data-act="chal" data-arg="none">বাতিল করুন</button>';
+      else st = '<span class="state-chip">' + I.check + 'মাশাআল্লাহ! চ্যালেঞ্জ পূরণ হয়েছে</span><button class="btn text" data-act="chal" data-arg="reopen">আবার খুলুন</button>';
+      return head + '<p class="sub">প্রতিবেশী, মসজিদের মুসল্লি, রিকশাচালক বা দারোয়ান ভাই। খেজুর আর এক গ্লাস পানিও যথেষ্ট।</p>' +
+        '<div class="chal-state">' + st + '</div>' +
+        '<label class="fld"><span>ছোট নোট</span><input class="inp" data-bind="chalNote" maxlength="120" autocomplete="off" placeholder="যেমন: পাশের বাসার চাচাকে ইফতার দিলাম" value="' + esc(S.chalNote) + '"></label>' +
+        '<p class="sub small mt center">পরিবারের আরও ২ জন আজ এই চ্যালেঞ্জ নিয়েছেন</p>';
+    }
+    case 'checklist': {
+      const n = chCount(me);
+      const head = '<div class="ck-count"><span class="sub">১২ রমাদানের কাজ</span><b>' + bn(n) + '/' + bn(CHK.length) + '</b></div>';
+      if (deck) return head + ckBlock(me, 'ck', '') + '<p class="sub small mt center">এই টিকগুলো পরিবার ট্যাবে "আমি"-র রিংয়ে যায়</p>';
+      return head + staticList(me);
+    }
+    case 'reflect': {
+      const head = '<p class="big-q">আজ কোন অভ্যাসটা ছাড়তে চেষ্টা করলেন?</p><div class="ctx"><span class="ctx-l">প্রসঙ্গ</span>“' + HD.h5.bn + '”<span class="ctx-ref">' + HD.h5.ref + '</span></div>';
+      if (share) return head;
+      if (!deck) return head + (S.reflect.trim() ? '<div class="kv"><span>আপনার উত্তর</span><p>' + esc(S.reflect) + '</p></div>' : '<p class="sub">এখনো উত্তর লেখা হয়নি।</p>');
+      return head + '<label class="fld"><span class="sr">আপনার উত্তর</span><textarea class="inp" data-bind="reflect" rows="4" maxlength="500" placeholder="নিজের ভাষায় দুই-এক লাইন লিখুন…">' + esc(S.reflect) + '</textarea></label>' +
+        '<p class="sub small" style="margin-top:6px"><span id="refl-saved">' + (S.reflect.trim() ? 'অটো-সেভ হয়েছে' : 'লিখলে নিজে থেকেই সেভ হবে') + '</span> · শুধু আপনি দেখবেন</p>';
+    }
+  }
+  return '';
+}
+
+/* ---------- today deck ---------- */
+const PT = $('#p-today');
+PT.innerHTML =
+  '<div class="today-head"><div class="segs" id="segs" aria-hidden="true"></div>' +
+  '<div class="date-row"><div><p class="date-big">' + bn(DAY) + ' রমাদান <span>১৪৪৮</span></p><p class="sub small">শনি, ২০ ফেব্রুয়ারি · নমুনা ডেটা · ঢাকা</p></div>' +
+  '<span class="cd-pill" id="cd"></span></div></div>' +
+  '<div class="scroller" id="sc" aria-label="আজকের কার্ড"></div>' +
+  '<div class="deck-ctrl"><button class="nav-btn" id="prevBtn" data-act="prev" aria-label="আগের কার্ড">' + I.chevL + '<span>আগের</span></button>' +
+  '<span class="deck-count" id="deckCount" aria-live="polite"></span>' +
+  '<button class="nav-btn" id="nextBtn" data-act="next" aria-label="পরের কার্ড"><span>পরের</span>' + I.chevR + '</button></div>';
+const sc = $('#sc');
+
+function storyHTML(c, i) {
+  const k = KIND[c.kind];
+  const done = !!S.done[c.id];
+  const bm = S.bm.includes(c.id);
+  return '<article class="story t-' + k.tint + '" aria-label="' + c.label + ', ' + bn(i + 1) + '/' + bn(SUM) + '">' +
+    '<div class="story-top"><span class="kchip">' + I[k.icon] + c.label + '</span><span class="story-n">' + bn(i + 1) + '/' + bn(SUM) + '</span></div>' +
+    '<div class="story-body"><div class="sb-in">' + bodyHTML(item(c.id), 'deck') + '</div></div>' +
+    '<div class="story-actions">' +
+    '<button class="done-btn' + (done ? ' on' : '') + '" aria-pressed="' + done + '" data-act="done" data-arg="' + c.id + '">' + I.check + '<span>' + (done ? 'সম্পন্ন' : 'সম্পন্ন করুন') + '</span></button>' +
+    '<button class="round' + (bm ? ' on' : '') + '" aria-pressed="' + bm + '" aria-label="' + (bm ? 'সংরক্ষণ থেকে সরান' : 'সংরক্ষণ করুন') + '" data-act="bm" data-arg="' + c.id + '">' + (bm ? I.bmFill : I.bm) + '</button>' +
+    '<button class="share-pill" data-act="share" data-arg="' + c.id + '">' + I.share + 'শেয়ার</button>' +
+    '</div></article>';
+}
+function summaryHTML() {
+  const n = doneCount();
+  const all = n === SUM;
+  return '<article class="story t-plain" aria-label="আজকের সারাংশ"><div class="story-body"><div class="sb-in">' +
+    '<div class="sum-icon">' + (all ? I.check : I.cards) + '</div>' +
+    '<h2 class="sum-h">' + (all ? 'আজকের সব কার্ড শেষ' : 'আর ' + bn(SUM - n) + 'টা কার্ড বাকি') + '</h2>' +
+    '<p class="sub center">' + (all ? 'আলহামদুলিল্লাহ! কাল সেহরির পর ১৩ রমাদানের নতুন কার্ড আসবে।' : 'বাকি কার্ডে যেতে নিচে ট্যাপ করুন।') + '</p>' +
+    '<div class="sum-stats"><div><b>' + bn(n) + '/' + bn(SUM) + '</b><span>কার্ড</span></div><div><b>' + bn(all ? 12 : 11) + '</b><span>টানা দিন</span></div><div><b>' + bn(S.bm.length) + '</b><span>সংরক্ষিত</span></div></div>' +
+    '<ul class="sum-list">' + CARDS.map((c, i) => '<li><button class="sum-row" data-act="goto" data-arg="' + i + '"><span class="box' + (S.done[c.id] ? '' : '') + '" style="' + (S.done[c.id] ? 'background:var(--primary);border-color:var(--primary);color:#fff' : '') + '">' + I.check + '</span>' + c.label + '<span class="st">' + (S.done[c.id] ? 'সম্পন্ন' : 'বাকি') + '</span></button></li>').join('') + '</ul>' +
+    '<div class="sum-actions"><button class="btn primary block" data-act="tab" data-arg="family">' + I.users + 'পরিবারের অগ্রগতি দেখুন</button>' +
+    '<button class="btn ghost block" data-act="goto" data-arg="0">শুরু থেকে আবার দেখুন</button></div>' +
+    '</div></div></article>';
+}
+function renderDeck() {
+  sc.innerHTML = CARDS.map((c, i) => '<div class="slide" id="slide-' + c.id + '" data-i="' + i + '">' + storyHTML(c, i) + '</div>').join('') +
+    '<div class="slide" id="slide-summary" data-i="' + SUM + '">' + summaryHTML() + '</div>';
+  updateProgress();
+}
+function rerenderSlide(id) {
+  const i = CARDS.findIndex(c => c.id === id);
+  const el = $('#slide-' + id);
+  if (i < 0 || !el) return;
+  keepFocus(el, () => { el.innerHTML = storyHTML(CARDS[i], i); });
+}
+function updateProgress() {
+  $('#segs').innerHTML = CARDS.map((c, i) => '<i class="seg' + (S.done[c.id] ? ' done' : '') + (i === S.idx ? ' cur' : '') + '"></i>').join('');
+  $('#deckCount').textContent = S.idx >= SUM ? 'আজকের সারাংশ' : 'কার্ড ' + bn(S.idx + 1) + '/' + bn(SUM) + ' · ' + bn(doneCount()) + 'টা সম্পন্ন';
+  $('#prevBtn').disabled = S.idx <= 0;
+  $('#nextBtn').disabled = S.idx >= SUM;
+  const s = $('#slide-summary');
+  if (s) keepFocus(s, () => { s.innerHTML = summaryHTML(); });
+}
+function go(i) {
+  i = Math.max(0, Math.min(SUM, i));
+  const el = sc.children[i];
+  if (!el) return;
+  S.idx = i;
+  save();
+  updateProgress();
+  const start = sc.scrollLeft;
+  try { el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest', inline: 'start' }); }
+  catch (e) { sc.scrollLeft = i * sc.clientWidth; }
+  setTimeout(() => { if (sc.scrollLeft === start && sc.clientWidth && start !== i * sc.clientWidth) sc.scrollLeft = i * sc.clientWidth; }, 600);
+}
+function restoreScroll() { const w = sc.clientWidth; if (w) sc.scrollLeft = S.idx * w; }
+let scRaf = 0;
+sc.addEventListener('scroll', () => {
+  if (scRaf) return;
+  scRaf = requestAnimationFrame(() => {
+    scRaf = 0;
+    const w = sc.clientWidth;
+    if (!w) return;
+    const i = Math.max(0, Math.min(SUM, Math.round(sc.scrollLeft / w)));
+    if (i !== S.idx) { S.idx = i; save(); updateProgress(); }
+  });
+}, { passive: true });
+sc.addEventListener('click', e => {
+  if (e.target.closest('button,a,input,textarea,label,select,[data-act]')) return;
+  try { if (String(window.getSelection ? window.getSelection() : '').length) return; } catch (err) {}
+  const slide = e.target.closest('.slide');
+  if (!slide) return;
+  const r = slide.getBoundingClientRect();
+  const x = e.clientX - r.left;
+  const i = +slide.dataset.i;
+  if (x < r.width / 3) go(i - 1);
+  else if (x > r.width * 2 / 3) go(i + 1);
+});
+function setDone(id, v, adv) {
+  S.done[id] = v;
+  save();
+  rerenderSlide(id);
+  updateProgress();
+  if (v && doneCount() === SUM) toast('মাশাআল্লাহ! আজকের সব কার্ড শেষ');
+  if (v && adv) {
+    const i = CARDS.findIndex(c => c.id === id);
+    setTimeout(() => go(i + 1), reduce ? 60 : 320);
+  }
+}
+function setChal(g) {
+  if (g === 'accept') { S.chal = 'accepted'; S.done.challenge = false; toast('চ্যালেঞ্জ নেওয়া হলো, ইফতারের আগে মনে করিয়ে দেব (ডেমো)'); }
+  else if (g === 'reopen') { S.chal = 'accepted'; S.done.challenge = false; }
+  else if (g === 'done') { S.chal = 'done'; S.done.challenge = true; toast('মাশাআল্লাহ! চ্যালেঞ্জ পূরণ হলো'); }
+  else { S.chal = 'none'; S.done.challenge = false; }
+  save();
+  rerenderSlide('challenge');
+  updateProgress();
+}
+
+/* ---------- family ---------- */
+const PF = $('#p-family');
+function familyHTML() {
+  const total = S.members.length * CHK.length;
+  const sum = S.members.reduce((a, m) => a + chCount(m), 0);
+  const jd = S.juz.filter(j => j.d).length;
+  const sadTotal = S.sadaqa.reduce((a, s) => a + s.a, 0);
+  const goal = 10000;
+  const t = times;
+  const sad = S.sadaqa.map((s, i) => Object.assign({ i: i }, s)).sort((a, b) => b.d - a.d || b.i - a.i);
+  return '<div class="pad">' +
+    '<section class="card" aria-labelledby="fam-h"><div class="sec-h"><div><h2 class="h" id="fam-h">আমাদের পরিবার</h2><p class="sub small">আজ সবার মিলে ' + bn(sum) + '/' + bn(total) + ' কাজ শেষ</p></div><span class="tag-n">নমুনা</span></div>' +
+    '<div class="members">' + S.members.map(m => '<button class="mem" data-act="member" data-arg="' + m.id + '" aria-label="' + esc(m.rel) + ', আজ ' + bn(chCount(m)) + '/' + bn(CHK.length) + ' সম্পন্ন">' + ring(m, 60) + '<span class="mem-rel">' + esc(m.rel) + '</span><span class="mem-p">' + bn(chCount(m)) + '/' + bn(CHK.length) + '</span></button>').join('') +
+    '<button class="mem" data-act="add-member"><span class="add-c">' + I.plus + '</span><span class="mem-rel">যোগ করুন</span></button></div>' +
+    '<div class="fam-foot"><p class="sub small">আপনি অ্যাডমিন, সবার হয়ে টিক দিতে পারেন</p><button class="btn ghost sm" data-act="toast" data-arg="আমন্ত্রণ লিংক তৈরি হবে (ডেমো)">' + I.send + 'আমন্ত্রণ</button></div></section>' +
+
+    '<section class="card" aria-labelledby="khatm-h"><div class="sec-h"><div><h2 class="h" id="khatm-h">পরিবারের খতম</h2><p class="sub small">পারা ভাগ করে নিন, শেষ হলে টিক দিন</p></div><b class="big-n">' + bn(jd) + '/৩০</b></div>' +
+    '<div class="bar" aria-hidden="true"><i style="width:' + (jd / 30 * 100).toFixed(1) + '%"></i></div>' +
+    '<p class="sub small">' + bn(jd) + '/৩০ পারা শেষ · বাকি ' + bn(30 - jd) + ' পারা, হাতে ' + bn(30 - DAY) + ' দিন</p>' +
+    '<div class="juz-grid">' + S.juz.map((j, i) => {
+      const m = mem(j.m);
+      const cls = j.d ? ' done' : (m ? ' asg' : '');
+      const lab = 'পারা ' + bn(i + 1) + ', ' + (j.d ? 'শেষ' : m ? esc(m.rel) + ' পড়ছেন' : 'কেউ নেয়নি');
+      return '<button class="juz' + cls + '" data-act="juz" data-arg="' + i + '" aria-label="' + lab + '"><span class="jn">' + bn(i + 1) + '</span><span class="jm">' + (m ? esc(m.ini) : '+') + '</span></button>';
+    }).join('') + '</div>' +
+    '<div class="legend"><span><i class="lg done"></i>শেষ</span><span><i class="lg asg"></i>দায়িত্ব দেওয়া</span><span><i class="lg"></i>কেউ নেয়নি</span></div></section>' +
+
+    '<section class="card" aria-labelledby="ift-h"><div class="sec-h"><div><h2 class="h" id="ift-h">ইফতার পরিকল্পনা</h2><p class="sub small">সামনের ৭ দিন · বদলাতে মেনুতে ট্যাপ করুন</p></div></div>' +
+    '<ul class="ift">' + S.iftar.map((r, i) => {
+      const m = mem(r.who);
+      return '<li class="ift-row' + (r.day === DAY ? ' today' : '') + '"><div class="ift-date"><b>' + bn(r.day) + '</b><span>' + (r.day === DAY ? 'আজ' : WD[i]) + '</span></div>' +
+        '<button class="ift-main" data-act="iftar" data-arg="' + i + '" aria-label="' + bn(r.day) + ' রমাদানের ইফতার এডিট করুন"><span class="ift-menu' + (r.menu ? '' : ' empty') + '">' + (r.menu ? esc(r.menu) : 'মেনু এখনো ঠিক হয়নি') + '</span>' +
+        '<span class="sub small">দায়িত্বে: ' + (m ? esc(m.rel) : 'কেউ না') + ' · ইফতার ' + fmtT(t(r.day).iftar) + '</span></button>' +
+        '<button class="sw" role="switch" aria-checked="' + !!r.dawat + '" aria-label="' + bn(r.day) + ' রমাদান দাওয়াত আছে" data-act="dawat" data-arg="' + i + '"><span class="sw-t"><i></i></span>দাওয়াত</button></li>';
+    }).join('') + '</ul></section>' +
+
+    '<section class="card" aria-labelledby="sad-h"><div class="sec-h"><div><h2 class="h" id="sad-h">পরিবারের সদকা বাক্স</h2><p class="sub small">সবাই মিলে জমানো সদকার হিসাব</p></div><button class="btn primary sm" data-act="add-sadaqa">' + I.plus + 'যোগ</button></div>' +
+    '<div class="sad-total"><b>' + money(sadTotal) + '</b><span class="sub small">লক্ষ্য ' + money(goal) + '</span></div>' +
+    '<div class="bar" aria-hidden="true"><i style="width:' + Math.min(100, sadTotal / goal * 100).toFixed(1) + '%"></i></div>' +
+    '<ul class="sad-list">' + sad.map(s => {
+      const m = mem(s.m);
+      return '<li>' + miniAv(m, 34) + '<span class="who"><b>' + (m ? esc(m.rel) : 'সদস্য') + '</b><span class="sub small">' + bn(s.d) + ' রমাদান</span></span><span class="amt">' + money(s.a) + '</span></li>';
+    }).join('') + '</ul>' +
+    '<p class="sub small" style="margin-top:8px">শুধু হিসাব রাখার জন্য, অ্যাপে কোনো টাকা লেনদেন হয় না।</p></section>' +
+    '<p class="foot-note">নমুনা ডেটা · ঢাকা</p></div>';
+}
+function renderFamily() { keepFocus(PF, () => { PF.innerHTML = familyHTML(); }); }
+
+/* ---------- saved ---------- */
+const PS = $('#p-saved');
+function snippet(it) {
+  if (it.kind === 'ayah') return AY[it.ref].bn;
+  if (it.kind === 'hadith') return HD[it.ref].bn;
+  if (it.kind === 'dua') return DU[it.ref].bn;
+  if (it.kind === 'challenge') return 'আজ অন্তত একজনকে ইফতার করান · ' + chalStatus();
+  if (it.kind === 'checklist') return bn(chCount(mem('me'))) + '/' + bn(CHK.length) + ' কাজ সম্পন্ন';
+  if (it.kind === 'reflect') return 'আজ কোন অভ্যাসটা ছাড়তে চেষ্টা করলেন?';
+  return '';
+}
+function refOf(it) {
+  if (it.kind === 'ayah') return AY[it.ref].ref;
+  if (it.kind === 'hadith') return HD[it.ref].ref;
+  if (it.kind === 'dua') return DU[it.ref].ref;
+  return '';
+}
+function savedHTML() {
+  const F = [['all', 'সব'], ['ayah', 'আয়াত'], ['hadith', 'হাদিস'], ['dua', 'দোয়া'], ['other', 'অন্যান্য']];
+  const items = S.bm.map(item).filter(Boolean);
+  const list = items.filter(it => S.filter === 'all' || (S.filter === 'other' ? ['challenge', 'checklist', 'reflect'].includes(it.kind) : it.kind === S.filter));
+  let body;
+  if (list.length) {
+    body = '<ul class="saved">' + list.map(it => {
+      const k = KIND[it.kind];
+      const r = refOf(it);
+      return '<li class="sv"><button class="sv-main" data-act="open-saved" data-arg="' + it.id + '"><span class="sv-ic t-' + k.tint + '">' + I[k.icon] + '</span><span class="sv-txt"><b>' + it.label + '</b><span class="sv-snip">' + snippet(it) + '</span><span class="sub small">' + bn(it.day) + ' রমাদান' + (r ? ' · ' + r : '') + '</span></span></button>' +
+        '<button class="icon-btn bm-on" data-act="bm" data-arg="' + it.id + '" aria-label="' + it.label + ' সংরক্ষণ থেকে সরান">' + I.bmFill + '</button></li>';
+    }).join('') + '</ul>';
+  } else {
+    body = '<div class="empty"><span class="e-ic">' + I.bm + '</span><b>' + (items.length ? 'এই ধরনের কোনো কার্ড নেই' : 'এখনো কিছু সংরক্ষণ করেননি') + '</b><p class="sub">আজ ট্যাবে কার্ডের বুকমার্ক আইকনে ট্যাপ করলে এখানে জমা হবে।</p><button class="btn ghost" data-act="tab" data-arg="today">আজকের কার্ডে যান</button></div>';
+  }
+  return '<div class="pad"><div class="sec-h" style="margin-bottom:0"><div><h2 class="h">সংরক্ষিত কার্ড</h2><p class="sub small">' + bn(items.length) + 'টা কার্ড · আবার পড়তে ট্যাপ করুন</p></div></div>' +
+    '<div class="filters" role="group" aria-label="ধরন দিয়ে ফিল্টার">' + F.map(f => '<button class="chip' + (S.filter === f[0] ? ' on' : '') + '" aria-pressed="' + (S.filter === f[0]) + '" data-act="filter" data-arg="' + f[0] + '">' + f[1] + '</button>').join('') + '</div>' +
+    body + '</div>';
+}
+function renderSaved() { keepFocus(PS, () => { PS.innerHTML = savedHTML(); }); }
+
+/* ---------- sheets ---------- */
+const wrap = $('#sheetWrap'), sheet = $('#sheet');
+let sheetFn = null, lastFocus = null, draft = {};
+function head(title, sub) {
+  return '<div class="sheet-h"><div><h3 id="sheet-title">' + title + '</h3>' + (sub ? '<p class="sub small">' + sub + '</p>' : '') + '</div><button class="icon-btn" data-act="close-sheet" aria-label="বন্ধ করুন">' + I.x + '</button></div>';
+}
+function setInert(v) { ['.statusbar', '.appbar', '.main', '.tabbar'].forEach(s => { const n = $(s); if (n) n.inert = v; }); }
+function openSheet(fn, opener) {
+  sheetFn = fn;
+  lastFocus = opener || document.activeElement;
+  sheet.innerHTML = '<div class="grab"></div>' + fn();
+  sheet.scrollTop = 0;
+  wrap.hidden = false;
+  setInert(true);
+  const c = sheet.querySelector('[data-act="close-sheet"]');
+  if (c) c.focus({ preventScroll: true });
+}
+function closeSheet() {
+  if (wrap.hidden) return;
+  wrap.hidden = true;
+  sheetFn = null;
+  setInert(false);
+  if (lastFocus && lastFocus.isConnected) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
+}
+function refreshSheet() {
+  if (!sheetFn || wrap.hidden) return;
+  const fn = sheetFn;
+  keepFocus(sheet, () => { sheet.innerHTML = '<div class="grab"></div>' + fn(); });
+}
+function pickChip(g, v, label) {
+  const on = (draft[g] || '') === v;
+  return '<button class="chip' + (on ? ' on' : '') + '" role="radio" aria-checked="' + on + '" data-act="pick" data-group="' + g + '" data-val="' + esc(v) + '">' + label + '</button>';
+}
+function markGroup(g, v) {
+  sheet.querySelectorAll('[data-group="' + cssq(g) + '"]').forEach(b => {
+    const on = b.dataset.val === v;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-checked', on);
+  });
+}
+
+function shareSheet(id) {
+  const it = item(id);
+  if (!it) return head('শেয়ার');
+  const k = KIND[it.kind];
+  return head('শেয়ার করুন', it.label + ' · ' + bn(it.day) + ' রমাদান') +
+    '<p class="cap">ছবির প্রিভিউ</p>' +
+    '<div class="share-img t-' + k.tint + '" role="img" aria-label="' + it.label + ' কার্ডের শেয়ার ছবি"><div class="si-top"><span class="si-brand">' + I.moon + 'One Ummah</span><span>' + it.label + '</span></div>' +
+    '<div class="si-body"><div class="sb-in">' + bodyHTML(it, 'share') + '</div></div>' +
+    '<div class="si-foot">' + bn(it.day) + ' রমাদান ১৪৪৮ · রমাদান প্ল্যানার</div></div>' +
+    '<div class="row-actions"><button class="btn primary" data-act="copy" data-arg="' + id + '">' + I.copy + 'টেক্সট কপি করুন</button>' +
+    '<button class="btn ghost" data-act="toast" data-arg="ছবি গ্যালারিতে সেভ হবে (ডেমো)">' + I.download + 'ছবি সেভ করুন</button></div>';
+}
+function shareText(id) {
+  const it = item(id);
+  const foot = '\n\n— ' + bn(it.day) + ' রমাদান · One Ummah রমাদান প্ল্যানার';
+  switch (it.kind) {
+    case 'ayah': { const a = AY[it.ref]; return a.ar + '\n\n“' + a.bn + '”\n(' + a.ref + ')' + foot; }
+    case 'hadith': { const h = HD[it.ref]; return (h.ar ? h.ar + '\n\n' : '') + '“' + h.bn + '”\n(' + h.ref + ')' + foot; }
+    case 'dua': { const d = DU[it.ref]; return d.title + '\n' + d.ar + '\n\nউচ্চারণ: ' + d.pr + '\nঅর্থ: “' + d.bn + '”\n(' + d.ref + ')' + foot; }
+    case 'challenge': return 'আজকের চ্যালেঞ্জ: আজ অন্তত একজনকে ইফতার করান।\n\n“' + HD.h4.bn + '”\n(' + HD.h4.ref + ')' + foot;
+    case 'checklist': { const m = mem('me'); return 'আজকের চেকলিস্ট: ' + bn(chCount(m)) + '/' + bn(CHK.length) + ' সম্পন্ন\n' + CHK.map(c => (m.ch[c.k] ? '[✓] ' : '[ ] ') + c.t).join('\n') + foot; }
+    case 'reflect': return 'আজকের প্রশ্ন: আজ কোন অভ্যাসটা ছাড়তে চেষ্টা করলেন?\n\n“' + HD.h5.bn + '”\n(' + HD.h5.ref + ')' + foot;
+  }
+  return '';
+}
+function copyText(id) {
+  const txt = shareText(id);
+  const fail = () => toast('কপি করা গেল না, এখানে ক্লিপবোর্ড বন্ধ');
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(() => toast('টেক্সট কপি হয়েছে'), fail);
+      return;
+    }
+  } catch (e) {}
+  fail();
+}
+function savedSheet(id) {
+  const it = item(id);
+  if (!it) return head('কার্ড পাওয়া যায়নি');
+  const k = KIND[it.kind];
+  const bm = S.bm.includes(id);
+  return head(it.label, bn(it.day) + ' রমাদান' + (it.today ? ' · আজ' : '')) +
+    '<div class="view t-' + k.tint + '">' + bodyHTML(it, 'view') + '</div>' +
+    '<div class="row-actions"><button class="btn ghost" data-act="share" data-arg="' + id + '">' + I.share + 'শেয়ার</button>' +
+    '<button class="btn ghost" data-act="bm" data-arg="' + id + '">' + (bm ? I.bmFill + 'সংরক্ষণ থেকে সরান' : I.bm + 'আবার সংরক্ষণ করুন') + '</button>' +
+    (it.today ? '<button class="btn primary block" data-act="open-in-deck" data-arg="' + id + '">' + I.cards + 'আজকের ডেকে খুলুন</button>' : '') + '</div>';
+}
+function memberSheet(id) {
+  const m = mem(id);
+  if (!m) return head('সদস্য পাওয়া যায়নি');
+  const n = chCount(m);
+  const juzs = S.juz.map((j, i) => j.m === id ? i : -1).filter(i => i >= 0);
+  const jDone = juzs.filter(i => S.juz[i].d).length;
+  const ift = S.iftar.filter(r => r.who === id).map(r => bn(r.day)).join(', ');
+  return head(esc(m.rel), esc(m.name) + (id === 'me' ? ' · আপনি' : '') + ' · নমুনা') +
+    '<div class="mem-top">' + ring(m, 72) + '<div><p class="mt-n">আজ ' + bn(n) + '/' + bn(CHK.length) + ' সম্পন্ন</p><p class="sub small">' + (id === 'me' ? 'আজকের চেকলিস্ট কার্ডের সাথে মিলে থাকে' : 'অ্যাডমিন হিসেবে আপনি ওনার হয়ে টিক দিতে পারেন') + '</p></div></div>' +
+    ckBlock(m, 'mck', id + '|') +
+    '<div class="duty"><p><b>খতমের দায়িত্ব:</b> ' + (juzs.length ? 'পারা ' + juzs.map(i => bn(i + 1)).join(', ') + ' (' + bn(jDone) + 'টা শেষ)' : 'এখনো নেই') + '</p>' +
+    '<p><b>ইফতারের দায়িত্ব:</b> ' + (ift ? ift + ' রমাদান' : 'এই সপ্তাহে নেই') + '</p></div>';
+}
+function juzSheet(i) {
+  const j = S.juz[i];
+  const m = mem(j.m);
+  const st = j.d ? 'পড়া শেষ' + (m ? ' · ' + esc(m.rel) : '') : (m ? esc(m.rel) + ' পড়ছেন' : 'কেউ এখনো নেয়নি');
+  return head('পারা ' + bn(i + 1), st) +
+    '<p class="lbl">কে পড়বে?</p><div class="chips" role="radiogroup" aria-label="কে পড়বে">' +
+    S.members.map(x => '<button class="chip' + (j.m === x.id ? ' on' : '') + '" role="radio" aria-checked="' + (j.m === x.id) + '" data-act="juz-m" data-arg="' + i + '|' + x.id + '">' + esc(x.rel) + '</button>').join('') +
+    '<button class="chip' + (!j.m ? ' on' : '') + '" role="radio" aria-checked="' + !j.m + '" data-act="juz-m" data-arg="' + i + '|">কেউ না</button></div>' +
+    '<div class="mt">' + ckRow(j.d, 'juz-d', String(i), 'এই পারা পড়া শেষ', 'টিক দিলে পরিবারের খতমে যোগ হবে') + '</div>' +
+    '<button class="btn primary block mt" data-act="close-sheet">ঠিক আছে</button>';
+}
+function iftarSheet(i) {
+  const r = S.iftar[i];
+  return head(bn(r.day) + ' রমাদান · ' + WDF[i], 'ইফতার ' + fmtT(times(r.day).iftar)) +
+    '<label class="fld"><span>মেনু</span><input class="inp" id="f-menu" maxlength="80" autocomplete="off" value="' + esc(r.menu) + '" placeholder="যেমন: ছোলা, পেঁয়াজু, খেজুর"></label>' +
+    '<p class="lbl mt">কে রান্না / দায়িত্বে?</p><div class="chips" role="radiogroup" aria-label="কে দায়িত্বে">' + S.members.map(x => pickChip('who', x.id, esc(x.rel))).join('') + pickChip('who', '', 'ঠিক হয়নি') + '</div>' +
+    '<div class="mt"><button class="ck-row" role="switch" aria-checked="' + !!draft.dawat + '" data-act="pick-toggle" data-group="dawat"><span class="ck-t"><b>দাওয়াত আছে</b><small>অতিথি এলে মেনু একটু বাড়িয়ে নিন</small></span><span class="sw-t"><i></i></span></button></div>' +
+    '<button class="btn primary block mt" data-act="save-iftar" data-arg="' + i + '">সংরক্ষণ করুন</button>';
+}
+function sadaqaSheet() {
+  return head('সদকা যোগ করুন', 'পরিবারের সদকা বাক্সে হিসাব রাখুন') +
+    '<p class="lbl">কে দিলেন?</p><div class="chips" role="radiogroup" aria-label="কে দিলেন">' + S.members.map(x => pickChip('m', x.id, esc(x.rel))).join('') + '</div>' +
+    '<label class="fld mt"><span>পরিমাণ (৳)</span><input class="inp" id="f-amt" inputmode="numeric" maxlength="9" autocomplete="off" placeholder="যেমন: ৫০০"></label>' +
+    '<div class="chips" style="margin-top:8px">' + [100, 250, 500, 1000].map(v => '<button class="chip" data-act="amt" data-arg="' + v + '">' + money(v) + '</button>').join('') + '</div>' +
+    '<p class="sub small mt">শুধু হিসাব রাখার জন্য, অ্যাপে কোনো টাকা লেনদেন হয় না।</p>' +
+    '<button class="btn primary block mt" data-act="save-sadaqa">যোগ করুন</button>';
+}
+function addMemberSheet() {
+  return head('সদস্য যোগ করুন', 'পরিবারের সবাই মিলে রমাদান প্ল্যান করুন') +
+    '<label class="fld"><span>নাম</span><input class="inp" id="f-name" maxlength="20" autocomplete="off" placeholder="যেমন: সুমাইয়া"></label>' +
+    '<label class="fld mt"><span>সম্পর্ক</span><input class="inp" id="f-rel" maxlength="16" autocomplete="off" placeholder="যেমন: বোন"></label>' +
+    '<div class="chips" style="margin-top:8px" role="radiogroup" aria-label="সম্পর্ক বেছে নিন">' + ['ভাই', 'বোন', 'দাদা', 'দাদি', 'নানা', 'নানি', 'চাচা', 'খালা'].map(r => pickChip('rel', r, r)).join('') + '</div>' +
+    '<p class="sub small mt">আসল অ্যাপে সদস্যের ফোনে একটা আমন্ত্রণ যাবে।</p>' +
+    '<button class="btn primary block mt" data-act="save-member">যোগ করুন</button>';
+}
+
+/* ---------- actions ---------- */
+function toggleBm(id) {
+  const i = S.bm.indexOf(id);
+  if (i >= 0) { S.bm.splice(i, 1); toast('সংরক্ষিত থেকে সরানো হলো'); }
+  else { S.bm.unshift(id); toast('সংরক্ষিত ট্যাবে রাখা হলো'); }
+  save();
+  if (CARDS.some(c => c.id === id)) rerenderSlide(id);
+  updateProgress();
+  renderSaved();
+  refreshSheet();
+}
+function toggleCk(mid, k) {
+  const m = mem(mid);
+  if (!m || !(k in m.ch || CHK.some(c => c.k === k))) return;
+  m.ch[k] = m.ch[k] ? 0 : 1;
+  if (mid === 'me') {
+    if (chCount(m) === CHK.length && !S.done.checklist) { S.done.checklist = true; toast('চেকলিস্ট পুরো হলো, কার্ড সম্পন্ন'); }
+    rerenderSlide('checklist');
+    updateProgress();
+  }
+  save();
+  renderFamily();
+  renderSaved();
+  refreshSheet();
+}
+function saveIftar(i) {
+  const r = S.iftar[i];
+  const f = $('#f-menu');
+  r.menu = (f ? f.value : '').trim().slice(0, 80);
+  r.who = draft.who || null;
+  r.dawat = !!draft.dawat;
+  save();
+  renderFamily();
+  closeSheet();
+  toast(bn(r.day) + ' রমাদানের ইফতার পরিকল্পনা সেভ হলো');
+}
+function saveSadaqa() {
+  const f = $('#f-amt');
+  const v = parseInt(unbn(f ? f.value : '').replace(/[^0-9]/g, ''), 10);
+  if (!mem(draft.m)) { toast('কে দিলেন, বেছে নিন'); return; }
+  if (!v || v <= 0 || v > 10000000) { toast('সঠিক পরিমাণ লিখুন'); if (f) f.focus(); return; }
+  S.sadaqa.push({ m: draft.m, a: v, d: DAY });
+  save();
+  renderFamily();
+  closeSheet();
+  toast('সদকা বাক্সে ' + money(v) + ' যোগ হলো');
+}
+function saveMember() {
+  const fn = $('#f-name'), fr = $('#f-rel');
+  const n = (fn ? fn.value : '').trim().slice(0, 20);
+  const r = (fr ? fr.value : '').trim().slice(0, 16) || 'সদস্য';
+  if (!n) { toast('নাম লিখুন'); if (fn) fn.focus(); return; }
+  if (S.members.length >= 10) { toast('ডেমোতে সর্বোচ্চ ১০ জন'); return; }
+  const id = 'n' + (S.nextId++);
+  S.members.push({ id: id, name: n, rel: r, ini: initial(n), col: COLORS[S.members.length % COLORS.length], ch: ch([]) });
+  save();
+  renderFamily();
+  closeSheet();
+  toast(n + ' পরিবারে যোগ হলেন');
+}
+function setTab(t) {
+  if (!['today', 'family', 'saved'].includes(t)) t = 'today';
+  S.tab = t;
+  save();
+  ['today', 'family', 'saved'].forEach(k => {
+    $('#p-' + k).hidden = k !== t;
+    $('#tab-' + k).setAttribute('aria-selected', k === t);
+  });
+  if (t === 'today') requestAnimationFrame(restoreScroll);
+}
+function showNotes() {
+  const n = $('#notes-title');
+  try { n.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); } catch (e) {}
+  n.focus({ preventScroll: true });
+}
+function resetDemo() {
+  try { localStorage.removeItem(KEY); } catch (e) {}
+  closeSheet();
+  S = defaults();
+  renderAll();
+  setTab('today');
+  toast('ডেমো রিসেট হয়েছে');
+}
+
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-act]');
+  if (!el) return;
+  const a = el.dataset.act, g = el.dataset.arg || '';
+  switch (a) {
+    case 'tab': closeSheet(); setTab(g); break;
+    case 'prev': go(S.idx - 1); break;
+    case 'next': go(S.idx + 1); break;
+    case 'goto': go(+g); break;
+    case 'done': { const v = !S.done[g]; setDone(g, v, v); break; }
+    case 'bm': toggleBm(g); break;
+    case 'share': openSheet(() => shareSheet(g), wrap.hidden ? el : lastFocus); break;
+    case 'copy': copyText(g); break;
+    case 'toast': toast(g); break;
+    case 'chal': setChal(g); break;
+    case 'ck': toggleCk('me', g); break;
+    case 'mck': { const p = g.split('|'); toggleCk(p[0], p[1]); break; }
+    case 'member': openSheet(() => memberSheet(g), el); break;
+    case 'add-member': draft = { rel: '' }; openSheet(addMemberSheet, el); break;
+    case 'juz': openSheet(() => juzSheet(+g), el); break;
+    case 'juz-m': { const p = g.split('|'); S.juz[+p[0]].m = p[1] || null; save(); renderFamily(); refreshSheet(); break; }
+    case 'juz-d': {
+      const j = S.juz[+g];
+      j.d = !j.d;
+      save(); renderFamily(); refreshSheet();
+      toast(j.d ? 'পারা ' + bn(+g + 1) + ' শেষ, পরিবারের খতমে যোগ হলো' : 'পারা ' + bn(+g + 1) + ' আবার বাকি');
+      break;
+    }
+    case 'iftar': { const r = S.iftar[+g]; draft = { who: r.who || '', dawat: !!r.dawat }; openSheet(() => iftarSheet(+g), el); break; }
+    case 'dawat': { const r = S.iftar[+g]; r.dawat = !r.dawat; save(); renderFamily(); toast(r.dawat ? bn(r.day) + ' রমাদানে দাওয়াত আছে' : bn(r.day) + ' রমাদানে দাওয়াত নেই'); break; }
+    case 'pick': {
+      const grp = el.dataset.group, val = el.dataset.val || '';
+      draft[grp] = val;
+      markGroup(grp, val);
+      if (grp === 'rel') { const f = $('#f-rel'); if (f) f.value = val; }
+      break;
+    }
+    case 'pick-toggle': { const k = el.dataset.group; draft[k] = !draft[k]; el.setAttribute('aria-checked', !!draft[k]); break; }
+    case 'save-iftar': saveIftar(+g); break;
+    case 'add-sadaqa': draft = { m: 'me' }; openSheet(sadaqaSheet, el); break;
+    case 'amt': { const f = $('#f-amt'); if (f) f.value = bn(g); break; }
+    case 'save-sadaqa': saveSadaqa(); break;
+    case 'save-member': saveMember(); break;
+    case 'filter': S.filter = g; save(); renderSaved(); break;
+    case 'open-saved': openSheet(() => savedSheet(g), el); break;
+    case 'open-in-deck': {
+      const i = CARDS.findIndex(c => c.id === g);
+      closeSheet();
+      setTab('today');
+      requestAnimationFrame(() => requestAnimationFrame(() => go(i)));
+      break;
+    }
+    case 'close-sheet': closeSheet(); break;
+    case 'back': toast('আগের স্ক্রিনে ফিরবে (ডেমো)'); break;
+    case 'info': showNotes(); break;
+    case 'reset': resetDemo(); break;
+  }
+});
+document.addEventListener('input', e => {
+  const t = e.target;
+  if (!t || !t.dataset || !t.dataset.bind) return;
+  const k = t.dataset.bind;
+  if (k !== 'reflect' && k !== 'chalNote') return;
+  S[k] = String(t.value).slice(0, 500);
+  save();
+  if (k === 'reflect') { const s = $('#refl-saved'); if (s) s.textContent = S.reflect.trim() ? 'অটো-সেভ হয়েছে' : 'লিখলে নিজে থেকেই সেভ হবে'; }
+});
+document.addEventListener('keydown', e => {
+  if (!wrap.hidden) {
+    if (e.key === 'Escape') { e.preventDefault(); closeSheet(); }
+    else if (e.key === 'Tab') {
+      const f = Array.from(sheet.querySelectorAll('button,input,textarea,a[href]')).filter(n => !n.disabled);
+      if (!f.length) return;
+      const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      else if (!sheet.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+    }
+    return;
+  }
+  if (S.tab !== 'today' || e.altKey || e.ctrlKey || e.metaKey) return;
+  const t = e.target;
+  if (t && t.closest && (t.closest('input,textarea,select,[contenteditable="true"]'))) return;
+  if (e.key === 'ArrowRight') { e.preventDefault(); go(S.idx + 1); }
+  else if (e.key === 'ArrowLeft') { e.preventDefault(); go(S.idx - 1); }
+});
+let rzRaf = 0;
+window.addEventListener('resize', () => {
+  if (rzRaf) cancelAnimationFrame(rzRaf);
+  const keep = S.idx;
+  rzRaf = requestAnimationFrame(() => { S.idx = keep; restoreScroll(); updateProgress(); });
+});
+
+/* ---------- clock ---------- */
+function tick() {
+  const n = nowSec();
+  const t = times(DAY);
+  let lab, left;
+  if (n < t.sehri) { lab = 'সেহরি শেষ হতে'; left = t.sehri - n; }
+  else if (n < t.iftar) { lab = 'ইফতার'; left = t.iftar - n; }
+  else { lab = 'সেহরি'; left = times(DAY + 1).sehri + 86400 - n; }
+  const cd = $('#cd');
+  if (cd) {
+    cd.innerHTML = I.clock + '<span>' + lab + ' <b>' + fmtDur(left) + '</b></span>';
+    cd.setAttribute('aria-label', lab + ' বাকি ' + fmtDur(left));
+  }
+  const sb = $('#sbTime');
+  if (sb) sb.textContent = fmtT(n);
+}
+
+function renderAll() { renderDeck(); renderFamily(); renderSaved(); tick(); }
+renderAll();
+setTab(S.tab);
+requestAnimationFrame(restoreScroll);
+setTimeout(restoreScroll, 120);
+setInterval(tick, 1000);
+}
+</script>
+</body>
+</html>

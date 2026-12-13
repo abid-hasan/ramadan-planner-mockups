@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>রমাদান প্ল্যানার কনসেপ্ট</title>
+<meta name="claude:search" content="One Ummah অ্যাপের রমাদান প্ল্যানার ফিচারের পাঁচটি আলাদা UX কনসেপ্টের গ্যালারি। প্রতিটি কার্ড থেকে একটি ইন্টারেক্টিভ ফোন-মকআপ ডেমো খোলে: দিনের টাইমলাইন, ৩০ দিনের সফর ম্যাপ, লক্ষ্য ও রিং ড্যাশবোর্ড, চাঁদের ক্যালেন্ডার ও কাযা খাতা, আর দৈনিক কার্ড ও পরিবার মোড। সবুজ ফ্ল্যাট রঙের পরিষ্কার ডিজাইন, তুলনার জন্য পছন্দ মার্ক করা যায়।">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#F4F4F4,#0C0C14);--card:light-dark(#FFFFFF,#1C1C28);--ink:light-dark(#282E29,#FFFFFF);--sub:light-dark(#686D69,#8A8AA0);
+--line:light-dark(#D4E6DF,#2A2A38);--p:#288061;--p10:light-dark(#EAF2EF,#12261E);--p20:light-dark(#D4E6DF,#183127);--on:#fff;--pt:light-dark(#1E6B50,#94C0B0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Hind Siliguri","Poppins",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding:clamp(28px,5vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.band{background:var(--p);color:var(--on);padding-bottom:clamp(36px,6vw,80px)}
+header .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:center}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.1;margin:0 0 14px;font-weight:700}
+header p{margin:0;max-width:60ch;font-size:17px;opacity:.95}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.meta span{background:rgba(255,255,255,.16);border-radius:20px;padding:6px 14px;font-size:14px}
+.moon{width:100%;max-width:340px;justify-self:end}
+@media(max-width:760px){header .wrap{grid-template-columns:1fr}.moon{justify-self:start;max-width:220px}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px;margin-top:-56px}
+.c{background:var(--card);border-radius:16px;box-shadow:0 1px 3px rgba(0,0,0,.10);display:flex;flex-direction:column;overflow:hidden;border:1px solid transparent}
+.c.fav{border-color:var(--p)}
+.thumb{background:var(--p10);aspect-ratio:16/9;display:grid;place-items:center}
+.thumb svg{width:78%;height:auto}
+.body{padding:18px 18px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.num{font:600 14px "Poppins",sans-serif;color:var(--pt)}
+h2{margin:0;font-size:21px;line-height:1.25}
+.body p{margin:0;color:var(--sub);font-size:15.5px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px}
+.tags span{background:var(--p10);color:var(--pt);border-radius:20px;padding:3px 10px;font-size:13px;font-weight:600}
+.row{display:flex;gap:10px;margin-top:auto;align-items:center}
+.open{flex:1;display:inline-flex;justify-content:center;align-items:center;min-height:46px;background:var(--p);color:var(--on);text-decoration:none;border-radius:8px;font-weight:600}
+.star{min-width:46px;min-height:46px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--sub);cursor:pointer;display:grid;place-items:center}
+.star[aria-pressed=true]{color:var(--pt);border-color:var(--p);background:var(--p10)}
+.star svg{width:22px;height:22px}
+:focus-visible{outline:3px solid var(--p);outline-offset:2px}
+h2.sh{font-size:clamp(24px,3vw,32px);line-height:1.15;margin:0 0 6px}
+.lead{color:var(--sub);margin:0 0 22px}
+.cmp{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))}
+.cmp section{background:var(--card);border-radius:16px;padding:18px;box-shadow:0 1px 3px rgba(0,0,0,.10)}
+.cmp h3{margin:0 0 12px;font-size:17px}
+.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:10px;align-items:center;font-size:14.5px;margin:8px 0}
+.track{height:12px;border-radius:6px;background:var(--p10);overflow:hidden}
+.track i{display:block;height:100%;background:var(--p);border-radius:6px}
+.note{font-size:13.5px;color:var(--sub);margin-top:14px}
+footer{color:var(--sub);font-size:14px}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <div>
+   <h1>রমাদান প্ল্যানার: পাঁচটা কনসেপ্ট</h1>
+   <p>One Ummah অ্যাপের জন্য একই ফিচারের পাঁচটা আলাদা ভাবনা। প্রতিটা ডেমো ইন্টারেক্টিভ, ট্যাপ করে চালিয়ে দেখুন। যেটা ভালো লাগে, তারা দিয়ে মার্ক করে রাখুন।</p>
+   <div class="meta"><span>ডেমো দিন: ১২ রমাদান ১৪৪৮</span><span>নমুনা ডেটা · ঢাকা</span><span>লাইট ও ডার্ক মোড</span></div>
+  </div>
+  <svg class="moon" viewBox="0 0 320 220" aria-hidden="true">
+   <circle cx="230" cy="70" r="46" fill="#fff"/><circle cx="252" cy="58" r="42" fill="#288061"/>
+   <g fill="#fff" opacity=".85"><circle cx="70" cy="40" r="2.5"/><circle cx="130" cy="24" r="2"/><circle cx="300" cy="140" r="2"/><circle cx="40" cy="110" r="1.8"/><circle cx="170" cy="70" r="1.6"/></g>
+   <g fill="#D4E6DF" opacity=".55"><rect x="20" y="150" width="280" height="70"/><path d="M110 150a50 50 0 0 1 100 0z"/><rect x="60" y="110" width="12" height="40"/><path d="M56 112l10-22 10 22z"/><rect x="248" y="110" width="12" height="40"/><path d="M244 112l10-22 10 22z"/></g>
+   <g fill="#94C0B0" opacity=".6"><rect x="140" y="176" width="40" height="44" rx="20"/></g>
+  </svg>
+ </div>
+</header>
+
+<main class="band" style="padding-top:0">
+ <div class="wrap">
+  <div class="grid" id="grid"></div>
+ </div>
+</main>
+
+<section class="band" style="padding-top:8px">
+ <div class="wrap">
+  <h2 class="sh">কোন কনসেপ্ট কীসে এগিয়ে</h2>
+  <p class="lead">টিমের প্রাথমিক মূল্যায়ন, ৫-এর মধ্যে। ডেমো দেখে নিজেরা মিলিয়ে নিন।</p>
+  <div class="cmp" id="cmp"></div>
+ </div>
+</section>
+
+<footer class="band" style="padding-top:0"><div class="wrap">সব ফাইল একই ফোল্ডারে আছে, তাই GitHub Pages বা লোকাল ব্রাউজারে সরাসরি খুলবে। কুরআন, হাদিস ও দোয়ার লিংকগুলো ডেমোতে শুধু একটা মেসেজ দেখায়।</div></footer>
+
+<script>
+{
+const C=[
+ {f:'concept-1-timeline.html',t:'দিনের ছন্দ',d:'আজকের দিনটা একটা টাইমলাইনে: তাহাজ্জুদ থেকে তারাবিহ। এখন কোন কাজ, পরেরটা কখন, সব এক নজরে।',tags:['টাইমলাইন','লাইভ কাউন্টডাউন','নিজের ব্লক'],
+  s:'<rect x="40" y="20" width="240" height="44" rx="10" fill="#288061"/><rect x="56" y="34" width="90" height="8" rx="4" fill="#fff"/><rect x="56" y="48" width="140" height="5" rx="2.5" fill="#94C0B0"/><line x1="70" y1="80" x2="70" y2="170" stroke="#94C0B0" stroke-width="3"/>'+[86,112,138,164].map((y,i)=>`<circle cx="70" cy="${y}" r="7" fill="${i<2?'#288061':'#fff'}" stroke="#288061" stroke-width="2"/><rect x="88" y="${y-9}" width="${150-i*14}" height="18" rx="6" fill="#fff"/>`).join('')+'<line x1="60" y1="125" x2="260" y2="125" stroke="#E53935" stroke-width="2" stroke-dasharray="4 4"/>'},
+ {f:'concept-2-journey.html',t:'৩০ দিনের সফর',d:'পুরো মাস একটা আঁকাবাঁকা পথ। প্রতিদিন ছোট কয়েকটা কাজ, পয়েন্ট, ধারাবাহিকতা আর ব্যাজ।',tags:['গেমিফাইড','ব্যাজ','কদরের রাত'],
+  s:'<path d="M50 170 C 120 170, 120 120, 170 120 S 260 70, 200 40" fill="none" stroke="#94C0B0" stroke-width="10" stroke-linecap="round"/>'+[[50,170,1],[95,160,1],[130,132,1],[170,120,2],[215,105,0],[240,75,0],[200,40,3]].map(([x,y,s])=>s==3?`<path d="M${x} ${y-12}l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="#fff" stroke="#288061" stroke-width="2"/>`:`<circle cx="${x}" cy="${y}" r="${s==2?11:8}" fill="${s==1?'#288061':'#fff'}" stroke="#288061" stroke-width="${s==2?4:2}"/>`).join('')},
+ {f:'concept-3-goals.html',t:'লক্ষ্য ও অগ্রগতি',d:'শুরুতে লক্ষ্য ঠিক করুন: খতম, সদকা, যিকির। অ্যাপ দৈনিক টার্গেট বানায়, পিছিয়ে গেলে নতুন হিসাব দেয়।',tags:['সেটআপ উইজার্ড','রিং প্রগ্রেস','রি-প্ল্যান'],
+  s:[[52,'#288061',.72],[38,'#8450EC',.85],[24,'#17B9A6',.55]].map(([r,c,p])=>{const L=2*Math.PI*r;return `<circle cx="110" cy="100" r="${r}" fill="none" stroke="${c}" stroke-opacity=".18" stroke-width="10"/><circle cx="110" cy="100" r="${r}" fill="none" stroke="${c}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${L*p} ${L}" transform="rotate(-90 110 100)"/>`}).join('')+[60,90,45,100,80,70,95].map((h,i)=>`<rect x="${190+i*14}" y="${150-h}" width="9" height="${h}" rx="3" fill="#288061" opacity="${i==6?1:.45}"/>`).join('')},
+ {f:'concept-4-moon-calendar.html',t:'চাঁদের খাতা',d:'চাঁদের দশা সহ মাসের ক্যালেন্ডার। দিনে ট্যাপ করে রোজা, সালাত, মুড ও জার্নাল লিখুন। কাযা, শেষ দশক আর ফিতরার হিসাবও এখানে।',tags:['হিজরি ক্যালেন্ডার','কাযা হিসাব','জার্নাল'],
+  s:'<rect x="30" y="16" width="260" height="40" rx="10" fill="#0C0C14"/><circle cx="262" cy="36" r="11" fill="#fff"/><circle cx="268" cy="32" r="10" fill="#0C0C14"/>'+Array.from({length:21},(_,i)=>{const x=30+(i%7)*38,y=66+Math.floor(i/7)*36,st=i<11?(i==6?2:1):(i==11?3:0);return `<rect x="${x}" y="${y}" width="32" height="30" rx="7" fill="${st==1?'#288061':'#fff'}" stroke="${st==2?'#FF6B35':st==3?'#288061':'#D4E6DF'}" stroke-width="${st==3?3:1.5}"/>`}).join('')},
+ {f:'concept-5-cards-family.html',t:'আজকের কার্ড ও পরিবার',d:'প্রতিদিন স্টোরির মতো কয়েকটা কার্ড: আয়াত, হাদিস, দোয়া, চ্যালেঞ্জ। সাথে পরিবার মিলে খতম, ইফতার প্ল্যান আর সদকা বাক্স।',tags:['স্টোরি কার্ড','পরিবার মোড','শেয়ার'],
+  s:'<g>'+[0,1,2,3,4,5].map(i=>`<rect x="${70+i*30}" y="18" width="24" height="5" rx="2.5" fill="${i<3?'#288061':'#94C0B0'}"/>`).join('')+'</g><rect x="96" y="34" width="128" height="140" rx="14" fill="#E0EDF8"/><rect x="40" y="48" width="48" height="112" rx="12" fill="#E9E6F9"/><rect x="232" y="48" width="48" height="112" rx="12" fill="#E0F7F4"/><rect x="116" y="70" width="88" height="10" rx="5" fill="#4989E9"/><rect x="112" y="92" width="96" height="6" rx="3" fill="#94C0B0"/><rect x="120" y="106" width="80" height="6" rx="3" fill="#94C0B0"/><rect x="120" y="146" width="80" height="16" rx="8" fill="#288061"/>'}
+];
+const SCORE=[
+ ['প্রতিদিনের কাজে গাইড',[5,3,3,2,4]],
+ ['মাসের পুরো ছবি',[2,4,4,5,2]],
+ ['মোটিভেশন',[3,5,4,2,4]],
+ ['রেকর্ড ও কাযা হিসাব',[2,2,3,5,2]],
+ ['শুরু করা সহজ',[4,4,2,4,5]],
+ ['বানানোর খরচ কম',[4,3,3,4,2]]
+];
+let fav={};try{fav=JSON.parse(localStorage.getItem('rpidx_fav')||'{}')}catch(e){}
+const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+const star='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z"/></svg>';
+const g=document.getElementById('grid');
+const draw=()=>{g.innerHTML=C.map((c,i)=>`<article class="c${fav[i]?' fav':''}"><div class="thumb"><svg viewBox="0 0 320 190" aria-hidden="true">${c.s}</svg></div><div class="body"><span class="num">কনসেপ্ট ${bn(i+1)}</span><h2>${c.t}</h2><p>${c.d}</p><div class="tags">${c.tags.map(t=>`<span>${t}</span>`).join('')}</div><div class="row"><a class="open" href="${c.f}">ডেমো খুলুন</a><button class="star" id="fav${i}" data-i="${i}" aria-pressed="${!!fav[i]}" aria-label="পছন্দে রাখুন">${star}</button></div></div></article>`).join('')};
+draw();
+g.addEventListener('click',e=>{const b=e.target.closest('.star');if(!b)return;const i=b.dataset.i;fav[i]=!fav[i];try{localStorage.setItem('rpidx_fav',JSON.stringify(fav))}catch(err){}draw();document.getElementById('fav'+i).focus()});
+document.getElementById('cmp').innerHTML=C.map((c,i)=>`<section><h3>${bn(i+1)} · ${c.t}</h3>${SCORE.map(([k,v])=>`<div class="bar"><span>${k}</span><div class="track"><i style="width:${v[i]*20}%"></i></div></div>`).join('')}</section>`).join('')+'';
+}
+</script>
+</body>
+</html>

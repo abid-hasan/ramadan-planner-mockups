@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>সফর রমাদান প্ল্যানার</title>
+<meta name="claude:search" content="রমাদান প্ল্যানারের একটা ইন্টারেক্টিভ ডেমো, যেখানে পুরো মাস ৩০টা স্টপের আঁকাবাঁকা পথ হিসেবে আঁকা। ইউজার প্রতিদিনের স্টপে ট্যাপ করে রোজা, সালাত, তারাবিহ, কুরআন, সদকা ও হাদিসের কাজ টিক দেয় আর নূর পয়েন্ট, ধারা ও ব্যাজ জমায়। ফোন ফ্রেমের ভেতরে সবুজ One Ummah স্টাইলের অ্যাপ স্ক্রিন, পাশে কনসেপ্ট নোট।">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --primary:#288061;
+  --pri-ink:light-dark(#206B51,#5DBB95);
+  --t10:light-dark(#EAF2EF,#12261E);
+  --t20:light-dark(#D4E6DF,#183127);
+  --t50:light-dark(#94C0B0,#144031);
+  --bg:light-dark(#F4F4F4,#0C0C14);
+  --card:light-dark(#FFFFFF,#1C1C28);
+  --title:light-dark(#282E29,#FFFFFF);
+  --sub:light-dark(#686D69,#8A8AA0);
+  --border:light-dark(#D4E6DF,#2A2A38);
+  --err:light-dark(#E53935,#FF7A7A);
+  --page:light-dark(#E3EDE8,#07070C);
+  --salat:light-dark(#8450EC,#A98BF3);--salat-bg:light-dark(#E9E6F9,#2A2342);
+  --blue:light-dark(#4989E9,#7AA9F0);--blue-bg:light-dark(#E0EDF8,#1B2840);
+  --book:light-dark(#C36839,#DB8A5F);--book-bg:light-dark(#F5E6DC,#33241C);
+  --red:light-dark(#E0144C,#F0607F);--red-bg:light-dark(#F7DCE1,#3A1B26);
+  --teal:light-dark(#17B9A6,#3FD0BE);--teal-bg:light-dark(#E0F7F4,#11302C);
+  --green:var(--pri-ink);--green-bg:var(--t10);
+  --z1:light-dark(#F2F7F4,#0F1A16);
+  --z2:light-dark(#EAF2EF,#12231D);
+  --z3:light-dark(#DDEBE4,#162E25);
+  --track:light-dark(#C7DCD2,#2C2C3C);
+  --sc:light-dark(#C2D9CE,#1D3A2F);
+  --fut:light-dark(#A9C3B8,#4A4A60);
+  --toast:light-dark(#282E29,#33334A);
+  --shadow:0 1px 3px rgba(0,0,0,.10);
+  --f:'Hind Siliguri','Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --ar:'Amiri','Traditional Arabic','Scheherazade New',serif;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--page);color:var(--title);font-family:var(--f);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:disabled{cursor:not-allowed}
+:focus-visible{outline:2.5px solid var(--primary);outline-offset:2px}
+svg.ic{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+h1,h2,h3,p{margin:0}
+
+/* ---------- stage ---------- */
+.stage{display:flex;gap:48px;justify-content:center;align-items:flex-start;padding:32px 24px 48px;min-height:100%}
+.phone{flex:none;width:414px;padding:12px;border-radius:56px;background:#14161A;box-shadow:0 0 0 1px light-dark(#C9D8D0,#2A2A38),0 18px 40px rgba(0,0,0,.18)}
+.screen{position:relative;width:390px;height:844px;border-radius:44px;overflow:hidden;background:var(--bg);isolation:isolate}
+.app{position:absolute;inset:0;display:flex;flex-direction:column}
+.sbar{height:44px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:4px 30px 0 34px;font:600 15px 'Poppins',var(--f);color:var(--title);position:relative}
+.island{position:absolute;left:50%;top:10px;width:110px;height:30px;margin-left:-55px;border-radius:20px;background:#000}
+.sb-ic{display:flex;gap:6px;align-items:center}
+.sb-ic svg{width:18px;height:14px;fill:currentColor}
+
+.appbar{height:56px;flex:none;display:flex;align-items:center;gap:4px;padding:0 6px;background:var(--bg);border-bottom:1px solid var(--border)}
+.appbar h1{flex:1;font-size:18px;font-weight:700;line-height:1.2;padding-left:2px}
+.icbtn{width:44px;height:44px;border:0;background:transparent;border-radius:22px;display:grid;place-items:center;color:var(--title);flex:none}
+.icbtn:hover{background:var(--t10)}
+.info-btn{display:none}
+
+/* ---------- header card ---------- */
+.hcard{flex:none;margin:10px 12px 8px;background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:10px 12px 10px}
+.hc-top{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--sub);line-height:1.4}
+.hc-row{display:flex;align-items:center;gap:10px;margin-top:4px}
+.pts{flex:1;display:flex;align-items:center;gap:10px;border:0;background:transparent;padding:0;text-align:left;min-height:44px;border-radius:10px}
+.chipic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;background:var(--cb,var(--t10));color:var(--c,var(--pri-ink))}
+.pts .lbl,.stk .lbl{display:block;font-size:13px;color:var(--sub);line-height:1.3}
+.pts b{display:inline-block;font:700 22px/1.15 var(--f);color:var(--title);transition:transform .2s}
+.pts b.bump{transform:scale(1.12)}
+.lvpill{display:inline-block;margin-left:6px;vertical-align:4px;font-size:13px;font-weight:600;color:var(--pri-ink);background:var(--t10);border-radius:20px;padding:1px 9px}
+.stk{display:flex;align-items:center;gap:8px;padding-left:12px;border-left:1px solid var(--border)}
+.stk b{display:block;font:700 17px/1.2 var(--f)}
+.lvrow{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:13px;color:var(--sub)}
+.lvbar{flex:1;height:6px;border-radius:6px;background:var(--t10);overflow:hidden}
+.lvbar i{display:block;height:100%;background:var(--primary);border-radius:6px;transition:width .3s}
+.cd{display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px;margin-top:8px;padding:7px 10px;border-radius:10px;background:var(--t10);font-size:14px;color:var(--title)}
+.cd svg.ic{width:18px;height:18px;color:var(--pri-ink)}
+.cd b{font:600 15px 'Poppins',var(--f);color:var(--pri-ink);font-variant-numeric:tabular-nums}
+.cd-other{margin-left:auto;color:var(--sub);font-size:13px}
+
+/* ---------- panels ---------- */
+.panels{flex:1;position:relative;min-height:0}
+.panel{position:absolute;inset:0;visibility:hidden}
+.panel.on{visibility:visible}
+.scroll{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.pbody{padding:6px 12px 24px}
+
+/* ---------- map ---------- */
+.mapsvg{display:block;width:100%;height:auto}
+.mapsvg text{font-family:var(--f);text-anchor:middle}
+.z1{fill:var(--z1)}.z2{fill:var(--z2)}.z3{fill:var(--z3)}
+.zline{stroke:var(--track);stroke-width:1.2;stroke-dasharray:3 6}
+.zl{fill:var(--card);stroke:var(--border)}
+.zlt{font-size:14px;font-weight:700;fill:var(--title)}
+.zls{font-size:13px;fill:var(--sub)}
+.sc{fill:var(--sc)}
+.sc-eid{fill:var(--t50)}
+.trk{fill:none;stroke:var(--track);stroke-width:12;stroke-linecap:round;stroke-linejoin:round}
+.trk-dash{fill:none;stroke:var(--card);stroke-width:2;stroke-dasharray:2 9;stroke-linecap:round}
+.trk-done{fill:none;stroke:var(--primary);stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.maplbl{font-size:13px;fill:var(--sub);font-weight:500}
+.maplbl-b{font-size:15px;fill:var(--title);font-weight:700;text-anchor:start!important}
+.maplbl-s{font-size:13px;fill:var(--sub);text-anchor:start!important}
+.nd{cursor:pointer;outline:none}
+.nhit{fill:transparent;stroke:none}
+.nd:focus-visible .nhit{stroke:var(--primary);stroke-width:2.5;stroke-dasharray:4 3}
+.nb-done{fill:var(--primary);stroke:var(--card);stroke-width:2.5}
+.nchk{fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.nb-part{fill:var(--card);stroke:var(--t20);stroke-width:4}
+polygon.nb-part{stroke-width:2.5;stroke:var(--t50)}
+.nb-today{stroke:var(--t20);stroke-width:5}
+.nring-tr{fill:none;stroke:var(--t20);stroke-width:3}
+.nring{fill:none;stroke:var(--primary);stroke-width:4;stroke-linecap:round}
+.nb-fut{fill:var(--card);stroke:var(--fut);stroke-width:2}
+polygon.nb-fut{fill:var(--t10);stroke:var(--pri-ink);stroke-width:1.8;stroke-dasharray:3 2.5}
+.nnum{font-size:15px;font-weight:700;fill:var(--title)}
+.nnum-today{font-size:19px;fill:var(--pri-ink)}
+.nnum-fut{font-weight:600;fill:var(--sub)}
+.pulse{fill:none;stroke:var(--primary);stroke-width:3;transform-box:fill-box;transform-origin:center;animation:pulse 2.2s ease-out infinite}
+@keyframes pulse{0%{transform:scale(1);opacity:.6}100%{transform:scale(1.55);opacity:0}}
+.tg{fill:var(--card);stroke:var(--border)}
+.tg-today{fill:var(--primary);stroke:none}
+.tgt{font-size:13px;font-weight:600;fill:var(--sub)}
+.tgt-today{fill:#fff}
+.tg-qadr{fill:var(--card);stroke:var(--t50)}
+.tgt-qadr{fill:var(--pri-ink);font-weight:600}
+.fab{position:absolute;right:12px;bottom:12px;height:44px;padding:0 14px 0 10px;border:0;border-radius:22px;background:var(--card);color:var(--pri-ink);font-weight:600;font-size:14px;display:flex;align-items:center;gap:6px;box-shadow:0 2px 8px rgba(0,0,0,.14);opacity:0;pointer-events:none;transform:translateY(6px);transition:opacity .2s,transform .2s}
+.fab.show{opacity:1;pointer-events:auto;transform:none}
+
+/* ---------- tab bar ---------- */
+.tabbar{flex:none;display:flex;background:var(--card);border-top:1px solid var(--border);padding:4px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+.tab{flex:1;border:0;background:transparent;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px;color:var(--sub);border-radius:12px}
+.tab .tic{display:grid;place-items:center;width:52px;height:28px;border-radius:14px}
+.tab[aria-selected=true]{color:var(--pri-ink);font-weight:600}
+.tab[aria-selected=true] .tic{background:var(--t10)}
+
+/* ---------- sheet ---------- */
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.38);opacity:0;pointer-events:none;transition:opacity .22s;z-index:20}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:88%;display:flex;flex-direction:column;background:var(--bg);border-radius:20px 20px 0 0;z-index:21;transform:translateY(100%);visibility:hidden;transition:transform .26s ease,visibility 0s linear .26s;box-shadow:0 -4px 20px rgba(0,0,0,.12)}
+.sheet.on{transform:none;visibility:visible;transition:transform .26s ease}
+.sh-scroll{overflow-y:auto;overscroll-behavior:contain;padding:0 12px calc(20px + env(safe-area-inset-bottom,0px))}
+.grab{width:40px;height:4px;border-radius:4px;background:var(--border);margin:8px auto 0}
+.sh-head{position:sticky;top:0;z-index:2;background:var(--bg);display:flex;align-items:flex-start;gap:8px;padding:8px 0 10px}
+.sh-head .tt{flex:1}
+.sh-head h2{font-size:18px;font-weight:700;line-height:1.3;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.sh-head p{font-size:14px;color:var(--sub)}
+.tag{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:600;border-radius:20px;padding:1px 10px;background:var(--primary);color:#fff}
+.tag-soft{background:var(--t10);color:var(--pri-ink)}
+.tag svg.ic{width:15px;height:15px}
+.card{background:var(--card);border-radius:12px;box-shadow:var(--shadow)}
+.sum{padding:12px;margin-bottom:10px}
+.sum-top{display:flex;align-items:baseline;gap:6px}
+.sum-top b{font:700 22px/1.2 var(--f)}
+.sum-top span{color:var(--sub);font-size:14px}
+.sum-top em{margin-left:auto;font-style:normal;font-size:14px;font-weight:600;color:var(--pri-ink)}
+.bar{height:8px;border-radius:8px;background:var(--t10);overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;border-radius:8px;background:var(--primary);transition:width .3s}
+.times{display:flex;gap:8px;margin-top:10px;font-size:14px;color:var(--sub);flex-wrap:wrap}
+.times span{display:flex;align-items:center;gap:5px}
+.times svg.ic{width:18px;height:18px;color:var(--pri-ink)}
+.times b{color:var(--title);font-weight:600}
+.ban{display:flex;gap:10px;align-items:flex-start;padding:12px;border-radius:12px;margin-bottom:10px;font-size:14px}
+.ban b{display:block;font-size:15px}
+.ban span{color:var(--sub)}
+.ban-lock{background:var(--card);box-shadow:var(--shadow)}
+.ban-lock svg.ic{color:var(--sub);margin-top:2px}
+.ban-past{background:var(--t10);color:var(--title)}
+.ql{display:flex;flex-direction:column;gap:8px}
+.q{background:var(--card);border-radius:12px;box-shadow:var(--shadow);padding:10px 12px}
+.q.is-locked{opacity:.62}
+.qh{display:flex;align-items:center;gap:10px;min-height:44px}
+.qic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;background:var(--cb);color:var(--c)}
+.qt{flex:1}
+.qt b{display:block;font-size:15px;font-weight:600;line-height:1.3}
+.qt span{font-size:13px;color:var(--sub)}
+.q.is-done .qt span{color:var(--pri-ink);font-weight:500}
+.qchk{width:44px;height:44px;border-radius:22px;border:2px solid var(--border);background:transparent;display:grid;place-items:center;color:transparent;flex:none;transition:background .15s,border-color .15s}
+.qchk svg.ic{width:22px;height:22px;stroke-width:2.4}
+.qchk[aria-pressed=true]{background:var(--primary);border-color:var(--primary);color:#fff}
+.qchk:disabled{border-style:dashed}
+.qcount{font:600 14px 'Poppins',var(--f);color:var(--sub);background:var(--bg);border-radius:20px;padding:3px 10px;flex:none}
+.q.is-done .qcount{background:var(--primary);color:#fff}
+.qb{margin-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:44px;padding:0 14px;border-radius:20px;border:1.5px solid var(--border);background:var(--card);font-size:14px;font-weight:500;color:var(--title);display:inline-flex;align-items:center;gap:5px}
+.chip.on{background:var(--t10);border-color:var(--primary);color:var(--pri-ink);font-weight:600}
+.chip svg.ic{width:16px;height:16px;stroke-width:2.4}
+.pchips{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.pchip{min-height:48px;border-radius:10px;border:1.5px solid var(--border);background:var(--card);font-size:14px;font-weight:500;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;line-height:1.2;padding:4px 2px}
+.pchip svg.ic{width:16px;height:16px;stroke-width:2.4;color:var(--border)}
+.pchip[aria-pressed=true]{background:var(--salat-bg);border-color:var(--salat);color:var(--title)}
+.pchip[aria-pressed=true] svg.ic{color:var(--salat)}
+.note{font-size:13px;color:var(--sub);margin-top:6px}
+.step{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sbtn{width:44px;height:44px;border-radius:8px;border:1.5px solid var(--border);background:var(--card);display:grid;place-items:center;color:var(--title)}
+.sval{min-width:84px;text-align:center;font-size:14px;color:var(--sub)}
+.sval b{font:700 20px 'Poppins',var(--f);color:var(--title);margin-right:3px}
+.lnk{min-height:44px;border:0;background:transparent;color:var(--pri-ink);font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:4px;padding:0 2px}
+.lnk svg.ic{width:18px;height:18px}
+.inp{width:100%;min-height:44px;border:1.5px solid var(--border);border-radius:8px;background:var(--bg);color:var(--title);font:16px var(--f);padding:8px 12px}
+.inp:focus{outline:none;border-color:var(--primary)}
+.inp::placeholder{color:var(--sub)}
+.ar{font-family:var(--ar);direction:rtl;text-align:right;font-size:22px;line-height:1.9;color:var(--title)}
+.hb{background:var(--bg);border-radius:10px;padding:10px 12px}
+.hb p{font-size:14.5px}
+cite{display:block;font-style:normal;font-size:13px;color:var(--sub);margin-top:4px}
+.qadr{background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:12px;margin-bottom:10px;border:1.5px solid var(--t50)}
+.qadr-h{display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px;color:var(--pri-ink)}
+.qadr .sm{font-size:13px;color:var(--sub);margin:2px 0 8px}
+.qadr .blk{background:var(--t10);border-radius:10px;padding:10px 12px;margin-top:8px}
+.qadr .blk p{font-size:14.5px}
+.qadr .blk .lb{font-size:13px;font-weight:600;color:var(--pri-ink);display:block;margin-bottom:2px}
+.sec-t{font-size:15px;font-weight:600;margin:14px 0 8px}
+
+/* ---------- badges ---------- */
+.bsum{display:flex;align-items:center;gap:10px;padding:12px;margin:4px 0 12px}
+.bsum b{font:700 22px var(--f)}
+.bsum span{font-size:14px;color:var(--sub)}
+.shelf{background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:12px 6px 0;margin-bottom:14px;display:grid;grid-template-columns:repeat(4,1fr)}
+.shelf::after{content:"";grid-column:1/-1;height:8px;margin:2px -6px 0;border-radius:0 0 16px 16px;background:var(--t20)}
+.bdg{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 2px 10px;border-radius:12px;min-height:44px}
+.bdg span{font-size:13px;line-height:1.3;text-align:center;font-weight:500}
+.bdg.lock span{color:var(--sub)}
+.bdg em{font-style:normal;font-size:13px;color:var(--sub);font-family:'Poppins',var(--f)}
+.medal{display:block}
+.m-ok .m-out{fill:var(--primary)}
+.m-ok .m-in{fill:none;stroke:rgba(255,255,255,.45);stroke-width:1.5}
+.m-ok .m-g{fill:none;stroke:#fff;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.m-ok .m-rib{fill:var(--t50)}
+.m-lock .m-out{fill:var(--card);stroke:var(--border);stroke-width:2}
+.m-lock .m-in{fill:none;stroke:var(--border);stroke-width:1.4;stroke-dasharray:2 3}
+.m-lock .m-g{fill:none;stroke:var(--fut);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.m-lock .m-rib{fill:var(--border)}
+.m-prog{fill:none;stroke:var(--pri-ink);stroke-width:3;stroke-linecap:round}
+.m-txt{fill:#fff;stroke:none!important;font:700 17px var(--f);text-anchor:middle}
+.m-lock .m-txt{fill:var(--fut)}
+.m-lockbg{fill:var(--sub)}
+.m-lockic{fill:none;stroke:var(--card);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.priv{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--sub);padding:0 4px}
+.priv svg.ic{width:18px;height:18px;margin-top:1px}
+.bdet{display:flex;flex-direction:column;align-items:center;text-align:center;padding:4px 4px 8px}
+.bst{margin:8px 0 6px}
+.bdet p{font-size:15px;max-width:300px}
+.bprog{width:100%;max-width:300px;margin-top:12px;text-align:left}
+.bprog .row{display:flex;justify-content:space-between;font-size:14px;color:var(--sub)}
+.bprog .row b{color:var(--title)}
+
+/* ---------- stats ---------- */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 6px}
+.tile{padding:10px 12px}
+.tile span{display:block;font-size:13px;color:var(--sub)}
+.tile b{display:block;font:700 20px/1.3 var(--f)}
+.tile em{font-style:normal;font-size:13px;color:var(--sub)}
+.rows{padding:6px 4px}
+.srow{width:100%;border:0;background:transparent;display:flex;align-items:center;gap:8px;min-height:30px;padding:2px 8px;border-radius:8px;text-align:left;font-size:13px}
+.srow:hover{background:var(--t10)}
+.srow .sl{width:56px;flex:none;color:var(--sub)}
+.srow.today .sl{color:var(--pri-ink);font-weight:700}
+.dbar{flex:1;height:10px;border-radius:6px;background:var(--t10);overflow:hidden}
+.dbar i{display:block;height:100%;border-radius:6px;background:var(--primary)}
+.dbar i.ex{background:var(--fut)}
+.srow .sv{width:34px;flex:none;text-align:right;font:600 13px 'Poppins',var(--f);font-variant-numeric:tabular-nums}
+.legend{font-size:13px;color:var(--sub);padding:2px 12px 8px}
+.dec{padding:12px}
+.dec + .dec{border-top:1px solid var(--border)}
+.dec .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.dec .row b{font-size:15px}
+.dec .row strong{font:700 17px 'Poppins',var(--f);color:var(--pri-ink)}
+.dec .row span{font-size:13px;color:var(--sub)}
+
+/* ---------- toast + confetti ---------- */
+.toast{position:absolute;left:50%;bottom:100px;z-index:40;max-width:calc(100% - 48px);transform:translate(-50%,8px);background:var(--toast);color:#fff;font-size:14px;font-weight:500;line-height:1.4;padding:9px 16px;border-radius:20px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.confetti{position:absolute;inset:0;z-index:30;pointer-events:none;overflow:hidden;display:none}
+.confetti.on{display:block}
+.cf{position:absolute;top:-16px;border-radius:2px;animation:fall 1.8s cubic-bezier(.3,.6,.5,1) forwards}
+.cf1{border-radius:50%}
+.cf2{clip-path:polygon(50% 0,100% 100%,0 100%);border-radius:0}
+@keyframes fall{0%{transform:translate(0,0) rotate(0);opacity:1}85%{opacity:1}100%{transform:translate(var(--dx),760px) rotate(var(--r));opacity:0}}
+.cf-card{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);background:var(--card);border-radius:16px;box-shadow:0 6px 24px rgba(0,0,0,.18);padding:16px 22px;text-align:center;animation:pop 2.4s ease forwards}
+.cf-card b{display:block;font-size:18px}
+.cf-card span{font-size:14px;color:var(--pri-ink);font-weight:600}
+@keyframes pop{0%{opacity:0;transform:translate(-50%,-40%) scale(.9)}12%{opacity:1;transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0}}
+
+/* ---------- notes ---------- */
+.notes{width:400px;flex:none;padding-top:8px;color:var(--title)}
+.notes .eyebrow{font-size:14px;color:var(--pri-ink);font-weight:600}
+.notes h2{font-size:26px;font-weight:700;line-height:1.3;margin:2px 0 10px}
+.notes h3{font-size:16px;font-weight:700;margin:18px 0 6px}
+.notes p,.notes li{font-size:15px}
+.notes ul{margin:0;padding-left:20px}
+.notes li{margin:3px 0}
+.notes .pc{display:grid;gap:8px}
+.notes .pc div{background:var(--card);border-radius:12px;padding:10px 12px;box-shadow:var(--shadow);font-size:14.5px}
+.notes .pc b{display:block;font-size:14px;color:var(--pri-ink)}
+.notes .pc .risk b{color:var(--err)}
+.nbtns{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px}
+.btn{min-height:44px;padding:0 16px;border-radius:8px;border:1.5px solid var(--primary);background:transparent;color:var(--pri-ink);font-weight:600;font-size:15px;display:inline-flex;align-items:center;gap:6px}
+.btn svg.ic{width:18px;height:18px}
+.back{display:inline-flex;align-items:center;min-height:44px;color:var(--pri-ink);font-weight:600;text-decoration:none;font-size:15px}
+
+/* ---------- narrow ---------- */
+@media (max-width:899px){
+  .stage{display:block;padding:0;height:100%;min-height:0}
+  .phone{width:100%;height:100%;min-height:560px;padding:0;border-radius:0;background:none;box-shadow:none}
+  .screen{width:100%;height:100%;border-radius:0}
+  .sbar{display:none}
+  .info-btn{display:grid}
+  .toast{position:fixed}
+  .notes{width:auto;padding:24px 16px 40px;border-top:1px solid var(--border)}
+}
+@media (prefers-reduced-motion:reduce){
+  .pulse{animation:none;opacity:.35;transform:scale(1.25)}
+  .sheet,.sheet.on,.scrim,.toast,.fab,.lvbar i,.bar i,.pts b,.qchk{transition:none}
+  .cf,.cf-card{animation:none}
+}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="phone">
+    <div class="screen" id="screen">
+      <div class="app" id="appMain">
+        <div class="sbar" aria-hidden="true">
+          <span id="sbTime">৪:১২</span>
+          <i class="island"></i>
+          <span class="sb-ic">
+            <svg viewBox="0 0 18 14"><rect x="0" y="9" width="3" height="5" rx="1"/><rect x="5" y="6" width="3" height="8" rx="1"/><rect x="10" y="3" width="3" height="11" rx="1"/><rect x="15" y="0" width="3" height="14" rx="1"/></svg>
+            <svg viewBox="0 0 26 14" style="width:26px"><rect x="0.75" y="0.75" width="21" height="12.5" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".5"/><rect x="3" y="3" width="15" height="8" rx="2"/><rect x="23.5" y="4.5" width="2" height="5" rx="1" opacity=".5"/></svg>
+          </span>
+        </div>
+        <header class="appbar">
+          <button class="icbtn" id="backBtn" aria-label="ফিরে যান"><svg class="ic" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button>
+          <h1>রমাদান প্ল্যানার</h1>
+          <button class="icbtn info-btn" id="infoBtn" aria-label="কনসেপ্ট নোট দেখুন"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.1"/></svg></button>
+        </header>
+
+        <section class="hcard" aria-label="আজকের অবস্থা">
+          <div class="hc-top"><span>১২ রমাদান ১৪৪৮ · শনিবার</span><span>নমুনা ডেটা · ঢাকা</span></div>
+          <div class="hc-row">
+            <button class="pts" id="ptsBtn" aria-label="পরিসংখ্যান দেখুন">
+              <span class="chipic"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></span>
+              <span><span class="lbl">নূর পয়েন্ট</span><b id="ptsVal">০</b><span class="lvpill" id="lvPill">স্তর ১</span></span>
+            </button>
+            <div class="stk">
+              <span class="chipic"><svg class="ic" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.6 6.6 0 0 0 10.5 10.5z"/></svg></span>
+              <div><b id="streakVal">০ দিন</b><span class="lbl">রোজার ধারা</span></div>
+            </div>
+          </div>
+          <div class="lvrow"><div class="lvbar"><i id="lvBar" style="width:0"></i></div><span id="lvNext">পরের স্তরে ০</span></div>
+          <div class="cd" aria-live="off">
+            <svg class="ic" viewBox="0 0 24 24"><path d="M3 16h18M7 16a5 5 0 0 1 10 0M12 4v5M9.5 7 12 9.5 14.5 7M8 20h8"/></svg>
+            <span id="cdLbl">ইফতার</span><b id="cdVal">০:০০:০০</b><span>বাকি</span>
+            <span class="cd-other" id="cdOther"></span>
+          </div>
+        </section>
+
+        <main class="panels">
+          <section class="panel on" id="p-map" role="tabpanel" aria-labelledby="tab-map">
+            <div class="scroll" id="mapScroll"><svg class="mapsvg" id="mapSvg" role="group" aria-label="৩০ দিনের সফরের ম্যাপ"></svg></div>
+            <button class="fab" id="todayFab"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/></svg>আজকে যান</button>
+          </section>
+          <section class="panel" id="p-badges" role="tabpanel" aria-labelledby="tab-badges">
+            <div class="scroll"><div class="pbody" id="badgesBody"></div></div>
+          </section>
+          <section class="panel" id="p-stats" role="tabpanel" aria-labelledby="tab-stats">
+            <div class="scroll"><div class="pbody" id="statsBody"></div></div>
+          </section>
+        </main>
+
+        <nav class="tabbar" role="tablist" aria-label="প্ল্যানার ট্যাব">
+          <button class="tab" role="tab" id="tab-map" data-tab="map" aria-selected="true" aria-controls="p-map"><span class="tic"><svg class="ic" viewBox="0 0 24 24"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h7.5a3 3 0 0 0 0-6h-7a3 3 0 0 1 0-6H16"/></svg></span>সফর</button>
+          <button class="tab" role="tab" id="tab-badges" data-tab="badges" aria-selected="false" aria-controls="p-badges"><span class="tic"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.6 13.9 7 22l5-3 5 3-1.6-8.1"/></svg></span>ব্যাজ</button>
+          <button class="tab" role="tab" id="tab-stats" data-tab="stats" aria-selected="false" aria-controls="p-stats"><span class="tic"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20h16M7 16v-5M12 16V6M17 16v-8"/></svg></span>পরিসংখ্যান</button>
+        </nav>
+      </div>
+
+      <div class="scrim" id="scrim"></div>
+      <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shTitle" aria-hidden="true">
+        <div class="sh-scroll" id="shScroll"><div class="grab"></div><div id="shBody"></div></div>
+      </div>
+      <div class="confetti" id="confetti" aria-hidden="true"></div>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <aside class="notes" id="notes" aria-label="কনসেপ্ট নোট">
+    <p class="eyebrow">কনসেপ্ট ২ · রমাদান প্ল্যানার</p>
+    <h2>৩০ দিনের সফর</h2>
+    <p>পুরো রমাদান একটা আঁকাবাঁকা পথ, তাতে ৩০টা স্টপ। প্রতিটা স্টপে ছোট কয়েকটা কাজ: রোজা, পাঁচ ওয়াক্ত সালাত, তারাবিহ, কুরআন, সদকা আর একটা হাদিস। কাজ শেষ হলে নূর পয়েন্ট, ধারা আর ব্যাজ জমে। এক নজরে বোঝা যায় মাসের কোথায় আছি, সামনে কী বাকি।</p>
+
+    <h3>যা আছে</h3>
+    <ul>
+      <li>তিন দশকে ভাগ করা ৩০ স্টপের ম্যাপ, খুললেই আজকের স্টপে চলে যায়</li>
+      <li>স্টপের অবস্থা: পূর্ণ, অর্ধেক (রিং), আজ, সামনে (লক)</li>
+      <li>২১/২৩/২৫/২৭/২৯ তারা-আকৃতির স্টপ, কদরের দোয়া ও আয়াতসহ</li>
+      <li>দিনের শিটে ৬টা কাজ, পয়েন্ট লাইভ বাড়ে; সব শেষ হলে ছোট উদযাপন</li>
+      <li>ওজরের দিনে ধারা ভাঙে না, কাযা হিসেবে গোনা হয়</li>
+      <li>৮টা ব্যাজের তাক, পরিসংখ্যানে দিনভিত্তিক পয়েন্ট ও দশকভিত্তিক পূর্ণতা</li>
+      <li>হেডারে সেহরি/ইফতার কাউন্টডাউন</li>
+    </ul>
+
+    <h3>কীভাবে ট্রাই করবেন</h3>
+    <ul>
+      <li>ম্যাপে বড় "আজ" স্টপে (দিন ১২) ট্যাপ করুন, কাজ টিক দিন। হেডারের পয়েন্ট সাথে সাথে বাড়বে।</li>
+      <li>আজকের ৬টা কাজই শেষ করুন, উদযাপন দেখবেন।</li>
+      <li>ওপরে স্ক্রল করে তারা-আকৃতির স্টপে ট্যাপ করুন: কদরের দোয়া।</li>
+      <li>সামনের যেকোনো দিনে ট্যাপ করুন: লক করা প্রিভিউ।</li>
+      <li>নিচে "ব্যাজ" আর "পরিসংখ্যান" ট্যাব। ব্যাজে ট্যাপ করলে কীভাবে পাবেন দেখায়।</li>
+    </ul>
+
+    <h3>সুবিধা ও ঝুঁকি</h3>
+    <div class="pc">
+      <div><b>সুবিধা</b>অগ্রগতি চোখে দেখা যায়, তাই রোজ ফিরে আসার টান থাকে। তরুণ ইউজারদের কাছে খুব আকর্ষণীয়। পুরো মাস এক স্ক্রিনে।</div>
+      <div class="risk"><b>ঝুঁকি</b>ইবাদতের সাথে পয়েন্ট-ব্যাজ কারো কাছে হালকা লাগতে পারে। তাই পয়েন্ট পুরোপুরি ব্যক্তিগত, কোনো লিডারবোর্ড বা তুলনা নেই, আর ধারা ভাঙলেও কোনো বকাঝকা নেই। লম্বা SVG ম্যাপ কম দামের ফোনে ভারী হতে পারে।</div>
+    </div>
+
+    <div class="nbtns">
+      <button class="btn" id="resetBtn"><svg class="ic" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.2L3 16M3 21v-5h5"/></svg>রিসেট ডেমো</button>
+      <a class="back" href="index.html">← সব কনসেপ্ট</a>
+    </div>
+  </aside>
+</div>
+
+<script>
+{
+  const $ = s => document.querySelector(s);
+  const BN = '০১২৩৪৫৬৭৮৯';
+  const bn = v => String(v).replace(/[0-9]/g, c => BN[+c]);
+  const bnc = n => bn(Math.round(n).toLocaleString('en-US'));
+  const pad = n => String(n).padStart(2, '0');
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const reduce = () => !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  const TODAY = 12, MAXP = 135, LV = 400, KEY = 'rp2_state_v1', PAGES = 604;
+  const PR = ['ফজর', 'যোহর', 'আসর', 'মাগরিব', 'এশা'];
+  const WEEK = ['শনিবার', 'রবিবার', 'সোমবার', 'মঙ্গলবার', 'বুধবার', 'বৃহস্পতিবার', 'শুক্রবার'];
+  const ODD = [21, 23, 25, 27, 29];
+  const WHY = ['অসুস্থতা', 'সফর', 'মাসিক'];
+
+  const HADITH = [
+    {ar: 'مَنْ صَامَ رَمَضَانَ إِيمَانًا وَاحْتِسَابًا غُفِرَ لَهُ مَا تَقَدَّمَ مِنْ ذَنْبِهِ', bn: 'যে ঈমানের সাথে ও সওয়াবের আশায় রমাদানের রোজা রাখে, তার আগের গুনাহ মাফ করে দেওয়া হয়।', ref: 'সহিহ বুখারি ৩৮'},
+    {bn: 'যে ঈমানের সাথে ও সওয়াবের আশায় রমাদানের রাতে নামাজে দাঁড়ায়, তার আগের গুনাহ মাফ করে দেওয়া হয়।', ref: 'সহিহ বুখারি ৩৭'},
+    {ar: 'تَسَحَّرُوا فَإِنَّ فِي السَّحُورِ بَرَكَةً', bn: 'তোমরা সেহরি খাও, কারণ সেহরিতে বরকত আছে।', ref: 'সহিহ বুখারি ১৯২৩'},
+    {bn: 'যে রোজাদারকে ইফতার করায়, সে রোজাদারের সমান সওয়াব পায়, আর রোজাদারের সওয়াব একটুও কমে না।', ref: 'জামে তিরমিজি ৮০৭'},
+    {bn: 'যে মিথ্যা কথা ও সে অনুযায়ী কাজ ছাড়তে পারে না, তার খাবার-পানীয় ছেড়ে দেওয়ায় আল্লাহর কোনো প্রয়োজন নেই।', ref: 'সহিহ বুখারি ১৯০৩'},
+    {bn: 'তোমরা রমাদানের শেষ দশকের বিজোড় রাতগুলোতে লাইলাতুল কদর খোঁজো।', ref: 'সহিহ বুখারি ২০১৭'}
+  ];
+  const hadithFor = d => d > 20 ? HADITH[5] : HADITH[(d - 1) % 5];
+
+  /* ---------- icons ---------- */
+  const IC = {
+    check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+    close: '<path d="M6 6l12 12M18 6 6 18"/>',
+    lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+    moon: '<path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.6 6.6 0 0 0 10.5 10.5z"/>',
+    moonstar: '<path d="M17 15.5A7 7 0 1 1 8.5 7a5.4 5.4 0 0 0 8.5 8.5z"/><path d="M17.5 3.5l.9 1.9 1.9.9-1.9.9-.9 1.9-.9-1.9-1.9-.9 1.9-.9z"/>',
+    mosque: '<path d="M12 3.5c-2.8 2.6-5.5 3.8-5.5 7V12h11v-1.5c0-3.2-2.7-4.4-5.5-7z"/><path d="M4 21v-9h16v9M10 21v-3.5a2 2 0 0 1 4 0V21M3 21h18"/>',
+    book: '<path d="M2.5 5h6a3.5 3.5 0 0 1 3.5 3.5V20a2.6 2.6 0 0 0-2.6-2.6H2.5zM21.5 5h-6A3.5 3.5 0 0 0 12 8.5V20a2.6 2.6 0 0 1 2.6-2.6h6.9z"/>',
+    heart: '<path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/>',
+    scroll: '<path d="M6 4h11a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H7a3 3 0 0 1-3-3V6a2 2 0 0 1 2-2z"/><path d="M8 9h7M8 12.5h7M8 16h4"/>',
+    minus: '<path d="M5 12h14"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>',
+    chev: '<path d="M9 6l6 6-6 6"/>',
+    sunrise: '<path d="M3 17h18M7 17a5 5 0 0 1 10 0M12 3v5M5.6 9.6l1.4 1.4M18.4 9.6 17 11M8 21h8"/>',
+    sunset: '<path d="M3 16h18M7 16a5 5 0 0 1 10 0M12 4v5M9.5 7 12 9.5 14.5 7M8 20h8"/>',
+    star8: '<path d="M12 2.5l2.7 3.8 4.6-.6-.6 4.6 3.8 2.7-3.8 2.7.6 4.6-4.6-.6L12 23.5l-2.7-3.8-4.6.6.6-4.6L1.5 13l3.8-2.7-.6-4.6 4.6.6z" transform="translate(0 -1)"/>'
+  };
+  const ic = (n, cls) => `<svg class="ic${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
+
+  /* ---------- state ---------- */
+  const blank = () => ({fast: '', why: '', pr: [0, 0, 0, 0, 0], tr: 0, pg: 0, sd: 0, sdt: '', hd: 0});
+  const SEED = [
+    ['yes', '', '11111', 1, 20, 1, 'মসজিদের ইফতার ফান্ডে দান', 1],
+    ['yes', '', '11111', 1, 20, 0, '', 0],
+    ['yes', '', '11110', 1, 20, 1, 'প্রতিবেশীকে ইফতার পাঠালাম', 1],
+    ['yes', '', '11111', 1, 16, 1, 'রিকশাচালক চাচাকে খাবার', 1],
+    ['yes', '', '11111', 1, 20, 0, '', 1],
+    ['excuse', 'সফর', '11111', 0, 8, 0, '', 1],
+    ['yes', '', '11111', 1, 20, 1, 'আম্মুর জন্য বাজার করে দিলাম', 1],
+    ['yes', '', '01111', 1, 20, 0, '', 1],
+    ['yes', '', '11111', 1, 20, 1, 'মাদরাসায় কুরআন শরিফ দিলাম', 1],
+    ['yes', '', '11111', 1, 24, 1, 'এতিমখানায় খেজুর', 1],
+    ['yes', '', '11011', 1, 20, 0, '', 1],
+    ['yes', '', '11100', 0, 8, 0, '', 0]
+  ];
+
+  const D = (d, s) => (s || S).days[d] || blank();
+  const ensure = d => (S.days[d] = S.days[d] || blank());
+  const pts = x => {
+    let p = 0;
+    if (x.fast === 'yes') p += 30;
+    x.pr.forEach(v => { if (v) p += 5; });
+    if (x.tr) p += 20;
+    p += Math.round(Math.min(x.pg, 20) * 1.5);
+    if (x.sd) p += 20;
+    if (x.hd) p += 10;
+    return p;
+  };
+  const flags = x => [!!x.fast, x.pr.every(Boolean), !!x.tr, x.pg >= 20, !!x.sd, !!x.hd];
+  const complete = x => flags(x).every(Boolean);
+  const ratio = x => ((x.fast ? 1 : 0) + x.pr.filter(Boolean).length / 5 + (x.tr ? 1 : 0) + Math.min(x.pg, 20) / 20 + (x.sd ? 1 : 0) + (x.hd ? 1 : 0)) / 6;
+  const sumDays = (s, fn, a, b) => { let t = 0; for (let d = a || 1; d <= (b || 30); d++) t += fn(D(d, s), d); return t; };
+  const totalPts = s => sumDays(s, pts);
+  const pagesT = s => sumDays(s, x => x.pg);
+  const cntFast = s => sumDays(s, x => x.fast === 'yes' ? 1 : 0);
+  const cntSd = s => sumDays(s, x => x.sd ? 1 : 0);
+  const streak = s => {
+    let c = 0, d = TODAY;
+    if (!D(TODAY, s).fast) d = TODAY - 1;
+    for (; d >= 1; d--) {
+      const f = D(d, s).fast;
+      if (f === 'yes') c++;
+      else if (f === 'excuse') continue;
+      else break;
+    }
+    return c;
+  };
+  const maxStreak = s => {
+    let best = 0, c = 0;
+    for (let d = 1; d <= TODAY; d++) {
+      const f = D(d, s).fast;
+      if (f === 'yes') { c++; best = Math.max(best, c); } else if (f !== 'excuse') c = 0;
+    }
+    return best;
+  };
+  const maxTr = s => {
+    let best = 0, c = 0;
+    for (let d = 1; d <= 30; d++) { if (D(d, s).tr) { c++; best = Math.max(best, c); } else c = 0; }
+    return best;
+  };
+
+  const BADGES = [
+    {id: 'first', name: 'প্রথম রোজা', g: 'moon', u: 'রোজা', how: 'রমাদানের প্রথম রোজাটা রাখলেই এই ব্যাজ।', prog: s => [Math.min(cntFast(s), 1), 1]},
+    {id: 'streak7', name: '৭ দিনের ধারা', g: 'seven', u: 'দিন', how: 'টানা ৭ দিন রোজা রাখুন। অসুস্থতা, সফর বা মাসিকের ওজরের দিনে ধারা ভাঙে না।', prog: s => [Math.min(maxStreak(s), 7), 7]},
+    {id: 'para10', name: '১০ পারা', g: 'book', u: 'পৃষ্ঠা', how: 'মোট ২০০ পৃষ্ঠা (প্রায় ১০ পারা) পড়ুন। প্রতিদিনের কুরআন কাজের পৃষ্ঠা এখানে যোগ হয়।', prog: s => [Math.min(pagesT(s), 200), 200]},
+    {id: 'dec1', name: 'প্রথম দশক শেষ', g: 'flag', u: 'দিন', how: '১ থেকে ১০ রমাদান, প্রতিটা দিনের রোজা লিখে রাখুন (রেখেছি বা ওজর)।', prog: s => [sumDays(s, x => x.fast ? 1 : 0, 1, 10), 10]},
+    {id: 'tarawih', name: 'তারাবিহ ধারাবাহিক', g: 'moonstar', u: 'রাত', how: 'টানা ১০ রাত তারাবিহ পড়ুন।', prog: s => [Math.min(maxTr(s), 10), 10]},
+    {id: 'sadaqa', name: 'সদকা ১০ বার', g: 'heart', u: 'বার', how: '১০টা দিনে একটা করে সদকা বা ভালো কাজ লিখে রাখুন। ছোট কাজও গোনা হয়।', prog: s => [Math.min(cntSd(s), 10), 10]},
+    {id: 'qadr', name: 'শেষ দশকের রাত', g: 'star', u: 'রাত', how: '২১, ২৩, ২৫, ২৭ ও ২৯, শেষ দশকের পাঁচটা বিজোড় রাতেই তারাবিহ চেক করুন।', prog: s => [ODD.filter(d => D(d, s).tr).length, 5]},
+    {id: 'khatm', name: 'খতম পূর্ণ', g: 'khatm', u: 'পৃষ্ঠা', how: '৬০৪ পৃষ্ঠা, মানে পুরো কুরআন একবার পড়া শেষ করুন।', prog: s => [Math.min(pagesT(s), PAGES), PAGES]}
+  ];
+  const earned = (b, s) => { const p = b.prog(s); return p[0] >= p[1]; };
+
+  function seed() {
+    const days = {};
+    SEED.forEach((r, i) => {
+      days[i + 1] = {fast: r[0], why: r[1], pr: r[2].split('').map(Number), tr: r[3], pg: r[4], sd: r[5], sdt: r[6], hd: r[7]};
+    });
+    const s = {v: 1, days, got: []};
+    s.got = BADGES.filter(b => earned(b, s)).map(b => b.id);
+    return s;
+  }
+  function load() {
+    try {
+      const raw = localStorage.getItem(KEY);
+      if (raw) {
+        const o = JSON.parse(raw);
+        if (o && o.v === 1 && o.days && Array.isArray(o.got)) return o;
+      }
+    } catch (e) {}
+    return seed();
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+  let S = load();
+
+  /* ---------- time ---------- */
+  const times = d => ({se: 5 * 60 + 12 - Math.floor(d * 0.5), ift: 17 * 60 + 54 + Math.floor(d * 0.4)});
+  const hm = m => { const h = Math.floor(m / 60) % 24; return bn((h % 12 || 12) + ':' + pad(m % 60)); };
+  const dateStr = d => { const dd = 8 + d; return WEEK[((d - TODAY) % 7 + 7) % 7] + ', ' + (dd <= 28 ? bn(dd) + ' ফেব্রুয়ারি' : bn(dd - 28) + ' মার্চ'); };
+  const T0 = Date.now(), START = 16 * 3600 + 12 * 60;
+  const fmtDur = r => bn(Math.floor(r / 3600) + ':' + pad(Math.floor(r % 3600 / 60)) + ':' + pad(r % 60));
+  function tickClock() {
+    const s = (START + Math.floor((Date.now() - T0) / 1000)) % 86400;
+    const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60);
+    $('#sbTime').textContent = bn((h % 12 || 12) + ':' + pad(m));
+    const tm = times(TODAY), ift = tm.ift * 60;
+    if (s < ift) {
+      $('#cdLbl').textContent = 'ইফতার ' + hm(tm.ift);
+      $('#cdVal').textContent = fmtDur(ift - s);
+      $('#cdOther').textContent = 'সেহরি শেষ ছিল ' + hm(tm.se);
+    } else {
+      const nx = times(TODAY + 1).se;
+      $('#cdLbl').textContent = 'সেহরি শেষ ' + hm(nx);
+      $('#cdVal').textContent = fmtDur(nx * 60 + 86400 - s);
+      $('#cdOther').textContent = 'ইফতার হয়েছে ' + hm(tm.ift);
+    }
+  }
+
+  /* ---------- header ---------- */
+  let lastP = null;
+  function renderHeader() {
+    const p = totalPts(S), lvl = Math.floor(p / LV) + 1, into = p % LV;
+    const el = $('#ptsVal');
+    el.textContent = bnc(p);
+    if (lastP !== null && p > lastP && !reduce()) {
+      el.classList.add('bump');
+      setTimeout(() => el.classList.remove('bump'), 220);
+    }
+    lastP = p;
+    $('#lvPill').textContent = 'স্তর ' + bn(lvl);
+    $('#lvBar').style.width = (into / LV * 100).toFixed(1) + '%';
+    $('#lvNext').textContent = 'স্তর ' + bn(lvl + 1) + ' আসতে ' + bnc(LV - into) + ' পয়েন্ট';
+    $('#streakVal').textContent = bn(streak(S)) + ' দিন';
+  }
+
+  /* ---------- map ---------- */
+  const W = 360, SP = 68, TOP = 170, BOT = 100, H = TOP + 29 * SP + BOT;
+  const nx = t => 180 + 98 * Math.sin(t * Math.PI / 5);
+  const ny = t => H - BOT - t * SP;
+  function pathD(t0, t1) {
+    const n = Math.max(1, Math.round((t1 - t0) / 0.1));
+    let s = '';
+    for (let i = 0; i <= n; i++) {
+      const t = t0 + (t1 - t0) * i / n;
+      s += (i ? 'L' : 'M') + nx(t).toFixed(1) + ' ' + ny(t).toFixed(1);
+    }
+    return s;
+  }
+  function starPts(R, r, cx, cy) {
+    const p = [];
+    for (let i = 0; i < 16; i++) {
+      const a = Math.PI / 8 * i - Math.PI / 2, rr = i % 2 ? r : R;
+      p.push(((cx || 0) + rr * Math.cos(a)).toFixed(1) + ',' + ((cy || 0) + rr * Math.sin(a)).toFixed(1));
+    }
+    return p.join(' ');
+  }
+  const mosque = (x, y, s, cls) => `<g class="${cls || 'sc'}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s})"><rect x="-22" y="-20" width="44" height="20"/><path d="M-16 -20a16 16 0 0 1 32 0z"/><rect x="-1" y="-45" width="2" height="10"/><rect x="-33" y="-46" width="7" height="46"/><path d="M-33 -46l3.5-9 3.5 9z"/><rect x="26" y="-46" width="7" height="46"/><path d="M26 -46l3.5-9 3.5 9z"/></g>`;
+  const minaret = (x, y, s) => `<g class="sc" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s})"><rect x="-5" y="-58" width="10" height="58"/><rect x="-8" y="-40" width="16" height="4"/><path d="M-5 -58l5-12 5 12z"/><rect x="12" y="-24" width="26" height="24"/><path d="M12 -24l13-11 13 11z"/><rect x="-36" y="-18" width="24" height="18"/><path d="M-36 -18l12-9 12 9z"/></g>`;
+  const crescent = (x, y, s) => `<g class="sc" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s})"><path d="M8 -12A13 13 0 1 0 8 12A10.5 10.5 0 0 1 8 -12z"/><circle cx="22" cy="-14" r="2"/><circle cx="-18" cy="-22" r="1.6"/><circle cx="26" cy="10" r="1.4"/></g>`;
+
+  function node(d) {
+    const t = d - 1, x = nx(t), y = ny(t), v = D(d), odd = ODD.includes(d);
+    const st = d > TODAY ? 'fut' : d === TODAY ? 'today' : complete(v) ? 'done' : 'part';
+    const R = st === 'today' ? 25 : st === 'fut' ? 17 : 19;
+    const shp = cls => odd ? `<polygon class="${cls}" points="${starPts(R + 4, (R + 4) * 0.8)}"/>` : `<circle class="${cls}" r="${R}"/>`;
+    const r0 = ratio(v);
+    let g = '';
+    if (st === 'today') g += `<circle class="pulse" r="${R + 2}"/>`;
+    if (st === 'done') {
+      g += shp('nb-done') + '<path class="nchk" d="M-7 .5l4.5 4.5 9-9"/>';
+    } else if (st === 'fut') {
+      g += shp('nb-fut') + `<text class="nnum nnum-fut" y="5">${bn(d)}</text>`;
+    } else {
+      const rr = odd ? R - 4 : R, c = 2 * Math.PI * rr;
+      g += shp('nb-part' + (st === 'today' && !odd ? ' nb-today' : ''));
+      if (odd) g += `<circle class="nring-tr" r="${rr}"/>`;
+      if (r0 > 0) g += `<circle class="nring" r="${rr}" stroke-dasharray="${(c * r0).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90)"/>`;
+      g += `<text class="nnum${st === 'today' ? ' nnum-today' : ''}" y="${st === 'today' ? 6.5 : 5}">${bn(d)}</text>`;
+    }
+    if (st === 'today') {
+      const sd = x >= 200 ? -1 : 1;
+      g += `<g transform="translate(${sd * (R + 32)} 0)"><rect class="tg tg-today" x="-22" y="-13" width="44" height="26" rx="13"/><text class="tgt tgt-today" y="5">আজ</text></g>`;
+    }
+    if (v.fast === 'excuse' && st !== 'fut') {
+      g += `<g transform="translate(0 ${R + 15})"><rect class="tg" x="-22" y="-11" width="44" height="22" rx="11"/><text class="tgt" y="4.5">ওজর</text></g>`;
+    }
+    if (odd) {
+      const ls = x > 185 ? -1 : 1, lx = ls * (R + 12), w = 142;
+      g += `<rect class="tg-qadr" x="${ls > 0 ? lx : lx - w}" y="-13" width="${w}" height="26" rx="13"/><text class="tgt tgt-qadr" x="${lx + ls * w / 2}" y="5">সম্ভাব্য কদরের রাত</text>`;
+    }
+    g += '<circle class="nhit" r="31"/>';
+    const stTxt = st === 'fut' ? 'সামনের দিন, লক করা' : st === 'done' ? 'সব কাজ শেষ' : bn(Math.round(r0 * 100)) + ' শতাংশ শেষ';
+    const lab = `দিন ${bn(d)}${st === 'today' ? ', আজ' : ''}${odd ? ', সম্ভাব্য কদরের রাত' : ''}, ${stTxt}`;
+    return `<g class="nd nd-${st}" data-day="${d}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})" role="button" tabindex="0" aria-label="${lab}">${g}</g>`;
+  }
+
+  function renderMap() {
+    const ZN = ['প্রথম দশক', 'দ্বিতীয় দশক', 'শেষ দশক'], ZR = ['দিন ১–১০', 'দিন ১১–২০', 'দিন ২১–৩০'];
+    let s = '';
+    for (let k = 0; k < 3; k++) {
+      const top = k === 2 ? 0 : ny(10 * k + 9) - SP / 2, bot = k === 0 ? H : ny(10 * k) + SP / 2;
+      s += `<rect class="z${k + 1}" x="0" y="${top}" width="${W}" height="${bot - top}"/>`;
+      if (k > 0) s += `<line class="zline" x1="10" x2="${W - 10}" y1="${bot}" y2="${bot}"/>`;
+    }
+    // scenery
+    s += mosque(62, ny(2.5) + 18, 0.9);
+    s += minaret(300, ny(7.5) + 22, 0.9);
+    s += mosque(60, ny(12.5) + 18, 0.75);
+    s += minaret(298, ny(17.5) + 22, 0.8);
+    s += crescent(58, ny(22.5), 1);
+    s += mosque(300, ny(27.5) + 16, 0.75);
+    const ex = nx(29.9), ey = ny(29.9);
+    s += crescent(ex - 88, ey - 62, 1.2);
+    // track
+    s += `<path class="trk" d="${pathD(-0.6, 29.9)}"/>`;
+    s += `<path class="trk-dash" d="${pathD(TODAY - 1, 29.9)}"/>`;
+    s += `<path class="trk-done" d="${pathD(-0.6, TODAY - 1)}"/>`;
+    s += mosque(ex, ey + 6, 1.25, 'sc-eid');
+    s += `<text class="maplbl-b" x="${(ex + 50).toFixed(1)}" y="${(ey - 26).toFixed(1)}">ঈদুল ফিতর</text><text class="maplbl-s" x="${(ex + 50).toFixed(1)}" y="${(ey - 7).toFixed(1)}">সফরের শেষ স্টপ</text>`;
+    s += `<text class="maplbl" x="${nx(-0.6).toFixed(1)}" y="${(ny(-0.6) + 30).toFixed(1)}">শুরু · ১ রমাদান</text>`;
+    // zone labels
+    for (let k = 0; k < 3; k++) {
+      const ly = ny(10 * k + 9) - SP / 2 + 10;
+      s += `<g transform="translate(${W - 10} ${ly})"><rect class="zl" x="-112" y="0" width="112" height="46" rx="12"/><text class="zlt" x="-56" y="20">${ZN[k]}</text><text class="zls" x="-56" y="38">${ZR[k]}</text></g>`;
+    }
+    for (let d = 1; d <= 30; d++) s += node(d);
+    const svg = $('#mapSvg');
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    svg.innerHTML = s;
+    updateFab();
+  }
+  function todayPx() {
+    const svg = $('#mapSvg'), sc = svg.getBoundingClientRect().width / W;
+    return ny(TODAY - 1) * sc;
+  }
+  function goToday(smooth) {
+    const sc = $('#mapScroll');
+    const top = Math.max(0, todayPx() - sc.clientHeight / 2);
+    if (sc.scrollTo) sc.scrollTo({top, behavior: smooth && !reduce() ? 'smooth' : 'auto'});
+    else sc.scrollTop = top;
+  }
+  function updateFab() {
+    const sc = $('#mapScroll'), y = todayPx();
+    const vis = y > sc.scrollTop + 30 && y < sc.scrollTop + sc.clientHeight - 30;
+    $('#todayFab').classList.toggle('show', !vis && sc.clientHeight > 0);
+  }
+
+  /* ---------- badges ---------- */
+  const GLYPH = {
+    moon: IC.moon,
+    seven: '<text class="m-txt" x="12" y="18.5">৭</text>',
+    book: IC.book,
+    flag: '<path d="M6 21V3.5M6 4h11l-2.5 4.5L17 13H6"/>',
+    moonstar: IC.moonstar,
+    heart: IC.heart,
+    star: `<polygon points="${starPts(9.5, 7.4, 12, 12)}"/>`,
+    khatm: '<path d="M5 5.5a2.5 2.5 0 0 1 2.5-2.5H19v15H7.5A2.5 2.5 0 0 0 5 20.5z"/><path d="M5 20.5A2.5 2.5 0 0 0 7.5 23H19M9 10.5l2 2 4-4"/>'
+  };
+  function medal(b, size) {
+    const p = b.prog(S), ok = p[0] >= p[1], c = 2 * Math.PI * 29;
+    return `<svg class="medal ${ok ? 'm-ok' : 'm-lock'}" viewBox="0 0 72 80" width="${size}" height="${Math.round(size * 80 / 72)}" aria-hidden="true">
+      <path class="m-rib" d="M24 52 18 77l9-5 6 6 4-20z"/><path class="m-rib" d="M48 52l6 25-9-5-6 6-4-20z"/>
+      <circle class="m-out" cx="36" cy="34" r="26"/>
+      ${ok ? '' : `<circle class="m-prog" cx="36" cy="34" r="29" stroke-dasharray="${(c * p[0] / p[1]).toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 36 34)"/>`}
+      <circle class="m-in" cx="36" cy="34" r="20"/>
+      <g class="m-g" transform="translate(24 22)">${GLYPH[b.g]}</g>
+      ${ok ? '' : '<g transform="translate(55 52)"><circle class="m-lockbg" r="8.5"/><path class="m-lockic" d="M-3.5-.5h7v4.5h-7zM-2-.5v-1.8a2 2 0 0 1 4 0v1.8"/></g>'}
+    </svg>`;
+  }
+  function renderBadges() {
+    const got = BADGES.filter(b => earned(b, S)).length;
+    const cell = b => {
+      const p = b.prog(S), ok = p[0] >= p[1];
+      return `<button class="bdg${ok ? '' : ' lock'}" data-badge="${b.id}" aria-label="${b.name}, ${ok ? 'অর্জিত' : 'এখনো বাকি'}">${medal(b, 60)}<span>${b.name}</span>${ok ? '' : `<em>${bn(p[0])}/${bn(p[1])}</em>`}</button>`;
+    };
+    $('#badgesBody').innerHTML = `
+      <div class="bsum card"><span class="chipic">${ic('star8')}</span><div><b>${bn(got)}/${bn(BADGES.length)}</b> <span>ব্যাজ পেয়েছেন</span><br><span>ট্যাপ করে দেখুন কোনটা কীভাবে পাবেন</span></div></div>
+      <div class="shelf">${BADGES.slice(0, 4).map(cell).join('')}</div>
+      <div class="shelf">${BADGES.slice(4).map(cell).join('')}</div>
+      <p class="priv">${ic('lock')}<span>পয়েন্ট আর ব্যাজ শুধু আপনার ফোনে থাকে। কোনো লিডারবোর্ড বা অন্যের সাথে তুলনা নেই। এগুলো শুধু নিজের অগ্রগতি দেখার জন্য।</span></p>`;
+  }
+  function badgeSheet(id) {
+    const b = BADGES.find(x => x.id === id), p = b.prog(S), ok = p[0] >= p[1];
+    return `<div class="sh-head"><div class="tt"><h2 id="shTitle">${b.name}</h2><p>${ok ? 'এই ব্যাজটা আপনার' : 'এখনো লক করা'}</p></div><button class="icbtn" data-act="close" aria-label="বন্ধ করুন">${ic('close')}</button></div>
+      <div class="card bdet">${medal(b, 112)}
+        <span class="tag bst${ok ? '' : ' tag-soft'}">${ok ? ic('check') + 'অর্জিত' : ic('lock') + 'এখনো বাকি'}</span>
+        <p><b>কীভাবে পাবেন:</b> ${b.how}</p>
+        <div class="bprog"><div class="row"><span>অগ্রগতি</span><b>${bn(p[0])}/${bn(p[1])} ${b.u}</b></div><div class="bar"><i style="width:${(p[0] / p[1] * 100).toFixed(1)}%"></i></div></div>
+      </div>
+      <p class="priv" style="margin-top:12px">${ic('lock')}<span>ব্যাজ কাউকে দেখানো হয় না, কোনো র‍্যাংকিং নেই।</span></p>`;
+  }
+
+  /* ---------- stats ---------- */
+  function renderStats() {
+    let done = 0, kept = 0, qaza = 0;
+    for (let d = 1; d <= TODAY; d++) {
+      const x = D(d);
+      if (complete(x)) done++;
+      if (x.fast === 'yes') kept++;
+      if (x.fast === 'excuse') qaza++;
+    }
+    let rows = '';
+    for (let d = 1; d <= TODAY; d++) {
+      const x = D(d), p = pts(x);
+      rows += `<button class="srow${d === TODAY ? ' today' : ''}" data-open="${d}" aria-label="দিন ${bn(d)}, ${bn(p)} পয়েন্ট"><span class="sl">${d === TODAY ? 'আজ' : 'দিন ' + bn(d)}</span><span class="dbar"><i class="${x.fast === 'excuse' ? 'ex' : ''}" style="width:${(p / MAXP * 100).toFixed(1)}%"></i></span><span class="sv">${bn(p)}</span></button>`;
+    }
+    const ZN = ['প্রথম দশক', 'দ্বিতীয় দশক', 'শেষ দশক'];
+    let decs = '';
+    for (let k = 0; k < 3; k++) {
+      const a = 10 * k + 1, b = 10 * k + 10;
+      let r = 0;
+      for (let d = a; d <= Math.min(b, TODAY); d++) r += ratio(D(d));
+      const pct = Math.round(r / 10 * 100), passed = Math.max(0, Math.min(10, TODAY - a + 1));
+      const sub = passed === 0 ? 'এখনো শুরু হয়নি' : passed === 10 ? '১০ দিনই পার হয়েছে' : `${bn(passed)}/১০ দিন চলছে`;
+      decs += `<div class="dec"><div class="row"><b>${ZN[k]}</b><strong>${bn(pct)}%</strong></div><div class="bar"><i style="width:${pct}%"></i></div><div class="row" style="margin-top:4px"><span>দিন ${bn(a)}–${bn(b)}</span><span>${sub}</span></div></div>`;
+    }
+    $('#statsBody').innerHTML = `
+      <div class="tiles">
+        <div class="card tile"><span>মোট নূর পয়েন্ট</span><b>${bnc(totalPts(S))}</b><em>দিনে সর্বোচ্চ ${bn(MAXP)}</em></div>
+        <div class="card tile"><span>পূর্ণ দিন</span><b>${bn(done)}/${bn(TODAY)}</b><em>৬টা কাজই শেষ</em></div>
+        <div class="card tile"><span>কুরআন</span><b>${bn(pagesT(S))} পৃষ্ঠা</b><em>${bn(PAGES)} পৃষ্ঠার মধ্যে</em></div>
+        <div class="card tile"><span>রোজা</span><b>${bn(kept)} রাখা</b><em>কাযা বাকি ${bn(qaza)}টা</em></div>
+      </div>
+      <h3 class="sec-t">দিনভিত্তিক পয়েন্ট</h3>
+      <div class="card rows">${rows}</div>
+      <p class="legend">হালকা বার মানে ওজরের দিন। সারিতে ট্যাপ করলে সেই দিন খুলবে।</p>
+      <h3 class="sec-t">দশকভিত্তিক পূর্ণতা</h3>
+      <div class="card">${decs}</div>
+      <p class="priv" style="margin-top:12px">${ic('lock')}<span>সব হিসাব শুধু আপনার জন্য। কোনো লিডারবোর্ড নেই।</span></p>`;
+  }
+
+  /* ---------- day sheet ---------- */
+  function daySheet(d) {
+    const x = D(d), fut = d > TODAY, isT = d === TODAY, odd = ODD.includes(d), tm = times(d);
+    const p = pts(x), f = flags(x), n = f.filter(Boolean).length, dis = fut ? ' disabled' : '';
+    const Q = (c, icon, title, sub, done, right, body) => `<div class="q${done && !fut ? ' is-done' : ''}${fut ? ' is-locked' : ''}"><div class="qh"><span class="qic" style="--c:var(--${c});--cb:var(--${c}-bg)">${ic(icon)}</span><div class="qt"><b>${title}</b><span>${sub}</span></div>${right}</div>${body ? `<div class="qb">${body}</div>` : ''}</div>`;
+    const chk = (act, on, label) => `<button class="qchk" data-act="${act}" aria-pressed="${!!on}" aria-label="${label}"${dis}>${ic('check')}</button>`;
+
+    let h = `<div class="sh-head"><div class="tt"><h2 id="shTitle">দিন ${bn(d)}${isT ? ' <span class="tag">আজ</span>' : ''}</h2><p>${dateStr(d)} · ${bn(d)} রমাদান</p></div><button class="icbtn" data-act="close" aria-label="বন্ধ করুন">${ic('close')}</button></div>`;
+
+    if (fut) h += `<div class="ban ban-lock">${ic('lock')}<div><b>এই দিন এখনো আসেনি</b><span>${dateStr(d)} এলে কাজগুলো খুলবে। এখন শুধু দেখে রাখুন।</span></div></div>`;
+    else if (!isT) h += `<div class="ban ban-past"><div><b>আগের দিন</b><span>কিছু বাদ পড়লে এখন লিখে রাখতে পারেন।</span></div></div>`;
+
+    h += `<div class="card sum">${fut ? `<div class="sum-top"><b>${bn(MAXP)}</b><span>নূর পয়েন্ট পাওয়া যাবে</span></div>` : `<div class="sum-top"><b>${bn(p)}</b><span>/ ${bn(MAXP)} নূর পয়েন্ট</span><em>${bn(n)}/৬ কাজ</em></div><div class="bar"><i style="width:${(p / MAXP * 100).toFixed(1)}%"></i></div>`}
+      <div class="times"><span>${ic('sunrise')}সেহরি শেষ <b>${hm(tm.se)}</b></span><span>${ic('sunset')}ইফতার <b>${hm(tm.ift)}</b></span></div></div>`;
+
+    if (odd) {
+      h += `<section class="qadr"><div class="qadr-h">${ic('star8')}সম্ভাব্য কদরের রাত</div>
+        <p class="sm">${bn(d - 1)} রমাদান ইফতারের পর থেকে এই রাত শুরু।</p>
+        <div class="blk"><p class="ar" lang="ar">لَيْلَةُ الْقَدْرِ خَيْرٌ مِّنْ أَلْفِ شَهْرٍ</p><p>"কদরের রাত হাজার মাসের চেয়েও উত্তম।"</p><cite>সূরা কদর ৯৭:৩</cite></div>
+        <div class="blk"><span class="lb">কদরের রাতের দোয়া</span><p class="ar" lang="ar">اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي</p><p><b>উচ্চারণ:</b> আল্লাহুম্মা ইন্নাকা আফুউন তুহিব্বুল আফওয়া ফা'ফু আন্নি।</p><p><b>অর্থ:</b> "হে আল্লাহ! আপনি ক্ষমাশীল, ক্ষমা করতে ভালোবাসেন, তাই আমাকে ক্ষমা করুন।"</p><cite>জামে তিরমিজি ৩৫১৩</cite></div>
+        <button class="lnk" data-act="toast" data-msg="দোয়া মডিউল খুলবে (ডেমো)">দোয়া মডিউলে দেখুন${ic('chev')}</button></section>`;
+    }
+
+    h += `<h3 class="sec-t">${isT ? 'আজকের কাজ' : 'এই দিনের কাজ'}</h3><div class="ql">`;
+
+    // roza
+    let fb = `<div class="chips"><button class="chip${x.fast === 'yes' ? ' on' : ''}" data-act="fast" data-v="yes" aria-pressed="${x.fast === 'yes'}"${dis}>${x.fast === 'yes' ? ic('check') : ''}রেখেছি</button><button class="chip${x.fast === 'excuse' ? ' on' : ''}" data-act="fast" data-v="excuse" aria-pressed="${x.fast === 'excuse'}"${dis}>${x.fast === 'excuse' ? ic('check') : ''}ওজরে বাদ</button></div>`;
+    if (x.fast === 'excuse') {
+      fb += `<div class="chips" style="margin-top:6px">${WHY.map(w => `<button class="chip${x.why === w ? ' on' : ''}" data-act="why" data-v="${w}" aria-pressed="${x.why === w}"${dis}>${w}</button>`).join('')}</div><p class="note">কাযা হিসেবে গোনা হবে। ওজরের দিনে ধারা ভাঙে না।</p>`;
+    }
+    h += Q('green', 'moon', 'রোজা', x.fast === 'excuse' ? 'ওজর · কাযা বাকি' : '+৩০ পয়েন্ট', f[0], f[0] && !fut ? `<span class="qcount">${x.fast === 'yes' ? '+৩০' : 'ওজর'}</span>` : '', fb);
+
+    // prayers
+    const pc = x.pr.filter(Boolean).length;
+    h += Q('salat', 'mosque', '৫ ওয়াক্ত সালাত', `প্রতি ওয়াক্ত +৫ · ${bn(pc * 5)}/২৫`, f[1], `<span class="qcount">${bn(pc)}/৫</span>`,
+      `<div class="pchips">${PR.map((nm, i) => `<button class="pchip" data-act="pr" data-i="${i}" aria-pressed="${!!x.pr[i]}"${dis}>${ic('check')}${nm}</button>`).join('')}</div>`);
+
+    // taraweeh
+    h += Q('salat', 'moonstar', 'তারাবিহ', '+২০ পয়েন্ট', f[2], chk('tr', x.tr, 'তারাবিহ পড়েছি'), '');
+
+    // quran
+    let qb = `<div class="step"><button class="sbtn" data-act="pg" data-v="-1" aria-label="এক পৃষ্ঠা কমান"${dis}>${ic('minus')}</button><div class="sval" aria-live="polite"><b>${bn(x.pg)}</b>পৃষ্ঠা</div><button class="sbtn" data-act="pg" data-v="1" aria-label="এক পৃষ্ঠা বাড়ান"${dis}>${ic('plus')}</button>${x.pg < 20 ? `<button class="chip" data-act="pgfull"${dis}>পুরো পারা</button>` : ''}</div><div class="bar"><i style="width:${(Math.min(x.pg, 20) / 20 * 100).toFixed(1)}%"></i></div>`;
+    if (isT) {
+      const before = sumDays(S, y => y.pg, 1, TODAY - 1), need = Math.ceil(Math.max(0, PAGES - before) / (30 - TODAY + 1));
+      qb += `<p class="note">খতম প্ল্যান: বাকি ${bn(Math.max(0, PAGES - pagesT(S)))} পৃষ্ঠা। দিনে ${bn(need)} পৃষ্ঠা পড়লে ৩০ রমাদানে খতম হবে।</p>`;
+    }
+    qb += `<button class="lnk" data-act="toast" data-msg="কুরআন রিডার খুলবে (ডেমো)">কুরআন রিডারে পড়ুন${ic('chev')}</button>`;
+    h += Q('blue', 'book', 'কুরআন ১ পারা', '২০ পৃষ্ঠায় +৩০ পয়েন্ট', f[3], `<span class="qcount">${bn(Math.min(x.pg, 20))}/২০</span>`, qb);
+
+    // sadaqa
+    h += Q('red', 'heart', 'একটি সদকা বা ভালো কাজ', '+২০ পয়েন্ট', f[4], chk('sd', x.sd, 'সদকা বা ভালো কাজ করেছি'),
+      `<input class="inp" type="text" data-act="sdt" maxlength="80" value="${esc(x.sdt)}" placeholder="কী করলেন? যেমন: প্রতিবেশীকে ইফতার" aria-label="কী ভালো কাজ করলেন"${dis}>`);
+
+    // hadith
+    const hd = hadithFor(d);
+    h += Q('book', 'scroll', 'আজকের হাদিস পড়ুন', '+১০ পয়েন্ট', f[5], chk('hd', x.hd, 'হাদিস পড়েছি'),
+      `<div class="hb">${hd.ar ? `<p class="ar" lang="ar">${hd.ar}</p>` : ''}<p>"${hd.bn}"</p><cite>${hd.ref}</cite></div><button class="lnk" data-act="toast" data-msg="হাদিস মডিউল খুলবে (ডেমো)">হাদিস মডিউলে দেখুন${ic('chev')}</button>`);
+
+    h += '</div>';
+    return h;
+  }
+
+  /* ---------- sheet control ---------- */
+  const sheet = $('#sheet'), shBody = $('#shBody'), shScroll = $('#shScroll'), scrim = $('#scrim'), appMain = $('#appMain');
+  let kind = null, curDay = null, curBadge = null, retDay = null, retEl = null;
+  function renderSheet() { shBody.innerHTML = kind === 'day' ? daySheet(curDay) : kind === 'badge' ? badgeSheet(curBadge) : ''; }
+  function openSheet(k, arg, from) {
+    kind = k; curDay = k === 'day' ? arg : null; curBadge = k === 'badge' ? arg : null;
+    retDay = from && from.dataset && from.dataset.day ? from.dataset.day : null;
+    retEl = retDay ? null : (from || document.activeElement);
+    renderSheet();
+    shScroll.scrollTop = 0;
+    scrim.classList.add('on');
+    sheet.classList.add('on');
+    sheet.setAttribute('aria-hidden', 'false');
+    appMain.setAttribute('inert', '');
+    setTimeout(() => { const c = sheet.querySelector('[data-act="close"]'); if (c) c.focus({preventScroll: true}); }, 40);
+  }
+  function closeSheet() {
+    if (!kind) return;
+    kind = null;
+    scrim.classList.remove('on');
+    sheet.classList.remove('on');
+    appMain.removeAttribute('inert');
+    // move focus out of the sheet before hiding it from assistive tech
+    const el = retDay ? document.querySelector(`.nd[data-day="${retDay}"]`) : retEl;
+    if (el && el.focus && document.contains(el)) el.focus({preventScroll: true});
+    if (sheet.contains(document.activeElement)) document.activeElement.blur();
+    sheet.setAttribute('aria-hidden', 'true');
+  }
+  function rerenderSheet() {
+    const a = document.activeElement;
+    let key = null;
+    if (a && sheet.contains(a) && a.dataset && a.dataset.act) {
+      key = `[data-act="${a.dataset.act}"]` + (a.dataset.i != null ? `[data-i="${a.dataset.i}"]` : '') + (a.dataset.v != null ? `[data-v="${a.dataset.v}"]` : '');
+    }
+    const st = shScroll.scrollTop;
+    renderSheet();
+    shScroll.scrollTop = st;
+    if (key) {
+      const el = sheet.querySelector(key) || sheet.querySelector('[data-act="close"]');
+      if (el) el.focus({preventScroll: true});
+    }
+  }
+  scrim.addEventListener('click', closeSheet);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
+
+  shBody.addEventListener('click', e => {
+    const b = e.target.closest('[data-act]');
+    if (!b || b.disabled) return;
+    const a = b.dataset.act;
+    if (a === 'close') { closeSheet(); return; }
+    if (a === 'toast') { toast(b.dataset.msg); return; }
+    if (kind !== 'day' || curDay > TODAY) return;
+    const x = ensure(curDay), wasC = complete(x);
+    switch (a) {
+      case 'fast': x.fast = x.fast === b.dataset.v ? '' : b.dataset.v; if (x.fast === 'excuse') { if (!x.why) x.why = WHY[0]; } else x.why = ''; break;
+      case 'why': x.why = b.dataset.v; break;
+      case 'pr': { const i = +b.dataset.i; x.pr[i] = x.pr[i] ? 0 : 1; break; }
+      case 'tr': x.tr = x.tr ? 0 : 1; break;
+      case 'pg': x.pg = Math.max(0, Math.min(60, x.pg + (+b.dataset.v))); break;
+      case 'pgfull': x.pg = Math.max(x.pg, 20); break;
+      case 'sd': x.sd = x.sd ? 0 : 1; break;
+      case 'hd': x.hd = x.hd ? 0 : 1; break;
+      default: return;
+    }
+    commit(curDay, wasC);
+  });
+  shBody.addEventListener('input', e => {
+    const t = e.target;
+    if (t.dataset && t.dataset.act === 'sdt' && kind === 'day' && curDay <= TODAY) {
+      ensure(curDay).sdt = t.value.slice(0, 80);
+      save();
+    }
+  });
+
+  function commit(d, wasC) {
+    save();
+    renderAll();
+    rerenderSheet();
+    if (!wasC && complete(D(d))) celebrate(d);
+    checkBadges();
+  }
+  function checkBadges() {
+    const now = BADGES.filter(b => earned(b, S)).map(b => b.id);
+    const fresh = now.filter(id => S.got.indexOf(id) < 0);
+    S.got = now;
+    save();
+    fresh.forEach(id => toast('নতুন ব্যাজ পেয়েছেন: ' + BADGES.find(b => b.id === id).name));
+  }
+
+  /* ---------- toast + celebration ---------- */
+  const tq = [];
+  let tBusy = false;
+  function toast(m) { if (!m) return; tq.push(m); if (!tBusy) nextToast(); }
+  function nextToast() {
+    const m = tq.shift(), el = $('#toast');
+    if (!m) { tBusy = false; return; }
+    tBusy = true;
+    el.textContent = m;
+    el.classList.add('show');
+    setTimeout(() => { el.classList.remove('show'); setTimeout(nextToast, 260); }, 2000);
+  }
+  let cfT = null;
+  function celebrate(d) {
+    toast(`মাশাআল্লাহ! দিন ${bn(d)}-এর সব কাজ শেষ`);
+    if (reduce()) return;
+    const lay = $('#confetti');
+    const cols = ['#288061', '#94C0B0', '#8450EC', '#4989E9', '#17B9A6', '#C36839', '#D4E6DF'];
+    let h = '';
+    for (let i = 0; i < 44; i++) {
+      const sz = 6 + Math.random() * 6, sh = i % 3;
+      h += `<i class="cf cf${sh}" style="left:${(Math.random() * 100).toFixed(1)}%;width:${sz.toFixed(1)}px;height:${(sh === 0 ? sz * 0.5 : sz).toFixed(1)}px;background:${cols[i % cols.length]};animation-delay:${(Math.random() * 0.4).toFixed(2)}s;animation-duration:${(1.4 + Math.random() * 0.9).toFixed(2)}s;--r:${Math.round(180 + Math.random() * 540)}deg;--dx:${Math.round((Math.random() - 0.5) * 90)}px"></i>`;
+    }
+    h += `<div class="cf-card"><b>দিন ${bn(d)} পূর্ণ</b><span>+${bn(pts(D(d)))} নূর পয়েন্ট</span></div>`;
+    lay.innerHTML = h;
+    lay.classList.add('on');
+    clearTimeout(cfT);
+    cfT = setTimeout(() => { lay.classList.remove('on'); lay.innerHTML = ''; }, 2700);
+  }
+
+  /* ---------- tabs ---------- */
+  function setTab(name) {
+    document.querySelectorAll('.tab').forEach(t => t.setAttribute('aria-selected', String(t.dataset.tab === name)));
+    ['map', 'badges', 'stats'].forEach(n => $('#p-' + n).classList.toggle('on', n === name));
+    if (name === 'map') updateFab();
+  }
+  document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => setTab(t.dataset.tab)));
+
+  /* ---------- wiring ---------- */
+  function renderAll() { renderHeader(); renderMap(); renderBadges(); renderStats(); }
+
+  const mapSvg = $('#mapSvg');
+  mapSvg.addEventListener('click', e => {
+    const g = e.target.closest('.nd');
+    if (g) openSheet('day', +g.dataset.day, g);
+  });
+  mapSvg.addEventListener('keydown', e => {
+    const g = e.target.closest && e.target.closest('.nd');
+    if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openSheet('day', +g.dataset.day, g); }
+  });
+  let userScrolled = false;
+  $('#mapScroll').addEventListener('scroll', updateFab, {passive: true});
+  ['wheel', 'touchstart', 'keydown'].forEach(ev => $('#mapScroll').addEventListener(ev, () => { userScrolled = true; }, {passive: true}));
+  $('#todayFab').addEventListener('click', () => goToday(true));
+  $('#badgesBody').addEventListener('click', e => {
+    const b = e.target.closest('[data-badge]');
+    if (b) openSheet('badge', b.dataset.badge, b);
+  });
+  $('#statsBody').addEventListener('click', e => {
+    const r = e.target.closest('[data-open]');
+    if (r) openSheet('day', +r.dataset.open, r);
+  });
+  $('#ptsBtn').addEventListener('click', () => setTab('stats'));
+  $('#backBtn').addEventListener('click', () => toast('আগের স্ক্রিনে ফিরবে (ডেমো)'));
+  $('#infoBtn').addEventListener('click', () => {
+    const n = $('#notes');
+    if (n.scrollIntoView) n.scrollIntoView({behavior: reduce() ? 'auto' : 'smooth', block: 'start'});
+  });
+  $('#resetBtn').addEventListener('click', () => {
+    closeSheet();
+    S = seed();
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    save();
+    lastP = null;
+    renderAll();
+    setTab('map');
+    goToday(true);
+    toast('ডেমো রিসেট হয়েছে');
+  });
+  window.addEventListener('resize', updateFab);
+
+  renderAll();
+  tickClock();
+  setInterval(tickClock, 1000);
+  requestAnimationFrame(() => { goToday(false); updateFab(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (!userScrolled) goToday(false); updateFab(); });
+}
+</script>
+</body>
+</html>

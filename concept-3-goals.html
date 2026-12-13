@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>লক্ষ্য ও অগ্রগতি প্ল্যানার</title>
+<meta name="claude:search" content="One Ummah অ্যাপের রমাদান প্ল্যানারের একটা ইন্টারেক্টিভ ডিজাইন ডেমো, যেখানে ইউজার একবার মাপা যায় এমন লক্ষ্য ঠিক করে। অ্যাপ সেটা দৈনিক টার্গেটে ভাগ করে, তিনটা প্রগ্রেস রিং দিয়ে আজকের অগ্রগতি দেখায় আর পিছিয়ে পড়লে নতুন হিসাব দেয়। ফোন মকআপের ভেতরে চার ধাপের সেটআপ উইজার্ড, পৃষ্ঠা স্টেপার, সালাত চিপ, সদকা ফর্ম, যিকির কাউন্টার আর সাপ্তাহিক চার্ট আছে; ডানে কনসেপ্টের নোট।">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --primary:#288061;
+  --ptext:light-dark(#288061,#4FB48C);
+  --t10:light-dark(#EAF2EF,#12261E);
+  --t20:light-dark(#D4E6DF,#183127);
+  --t50:light-dark(#94C0B0,#144031);
+  --bg:light-dark(#F4F4F4,#0C0C14);
+  --card:light-dark(#FFFFFF,#1C1C28);
+  --title:light-dark(#282E29,#FFFFFF);
+  --sub:light-dark(#686D69,#8A8AA0);
+  --border:light-dark(#D4E6DF,#2A2A38);
+  --err:light-dark(#E53935,#FF7A7A);
+  --err-s:light-dark(#FDECEC,#3A1E22);
+  --q:#288061;
+  --purple:#8450EC;
+  --purple-t:light-dark(#6F3FD6,#A886F5);
+  --purple-s:light-dark(#E9E6F9,#2A2140);
+  --teal:#17B9A6;
+  --teal-t:light-dark(#0F8577,#3FD3C0);
+  --teal-s:light-dark(#E0F7F4,#10302C);
+  --brown:#C36839;
+  --brown-t:light-dark(#A9562B,#E3925F);
+  --brown-s:light-dark(#F6E6DC,#3A2418);
+  --page:light-dark(#E3EEE9,#07070C);
+  --sh:light-dark(rgba(0,0,0,.10),rgba(0,0,0,.45));
+  --toast:light-dark(#282E29,#3A3A50);
+  --bezel:light-dark(#16181A,#000000);
+  --sb:44px;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background:var(--page);color:var(--title);font-family:'Hind Siliguri','Poppins',system-ui,sans-serif;font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--ptext);outline-offset:2px}
+h1,h2,h3,p{margin:0}
+.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.i.sm{width:18px;height:18px}
+.ar{font-family:'Amiri','Traditional Arabic','Scheherazade New',serif;direction:rtl;text-align:right;font-size:20px;line-height:1.9;color:var(--title)}
+
+/* page layout */
+.page{min-height:100%;display:flex;justify-content:center;align-items:flex-start;gap:48px;padding:32px 24px}
+.phone{flex:none;width:410px;height:864px;padding:10px;border-radius:54px;background:var(--bezel);box-shadow:0 0 0 1px rgba(0,0,0,.25),0 24px 60px var(--sh)}
+.screen{position:relative;width:390px;height:844px;border-radius:44px;overflow:hidden;display:flex;flex-direction:column;background:var(--bg)}
+.status{flex:none;height:var(--sb);display:flex;align-items:center;justify-content:space-between;padding:0 30px 0 36px;font:600 15px 'Poppins','Hind Siliguri',sans-serif;color:var(--title);position:relative}
+.island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:118px;height:32px;border-radius:20px;background:#000}
+.sb-icons{display:flex;gap:6px;align-items:center}
+.sb-icons svg{width:18px;height:18px;fill:currentColor;stroke:none}
+
+.appbar{flex:none;display:flex;align-items:center;gap:4px;padding:4px 8px;min-height:56px;border-bottom:1px solid var(--border);background:var(--bg)}
+.appbar h1{flex:1;font-size:18px;font-weight:700;padding-left:4px}
+.icon-btn{width:44px;height:44px;border:0;background:none;border-radius:22px;display:inline-flex;align-items:center;justify-content:center;color:var(--title)}
+.icon-btn:hover{background:var(--t10)}
+.info-btn{display:none}
+
+.daystrip{flex:none;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 16px;font-size:13px;color:var(--sub);background:var(--bg)}
+.daystrip b{color:var(--title);font-weight:600}
+.cd{display:inline-flex;align-items:center;gap:6px;background:var(--t10);color:var(--ptext);border-radius:20px;padding:3px 10px;font-weight:600;white-space:nowrap}
+.cd span{font-variant-numeric:tabular-nums}
+
+.content{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:4px 16px 24px;scrollbar-width:thin}
+.tabs{flex:none;display:flex;background:var(--card);border-top:1px solid var(--border);padding:0 8px 14px}
+.tab{flex:1;min-height:56px;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--sub);font-size:13px;font-weight:500}
+.tab[aria-selected=true]{color:var(--ptext);font-weight:600}
+.tab[aria-selected=true] .i{stroke-width:2.1}
+
+/* shared parts */
+.card{background:var(--card);border-radius:16px;box-shadow:0 1px 3px var(--sh);padding:16px}
+.card.sm{border-radius:12px;padding:14px}
+.stack>*+*{margin-top:12px}
+.sec-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:22px 2px 10px}
+.sec-h h2{font-size:17px;font-weight:700}
+.sec-h span{font-size:13px;color:var(--sub)}
+.sub{color:var(--sub);font-size:13px}
+.btn{min-height:44px;border-radius:8px;padding:0 16px;border:1px solid transparent;font-size:15px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn.primary{background:var(--primary);color:#fff}
+.btn.primary:hover{filter:brightness(1.06)}
+.btn.ghost{background:var(--card);border-color:var(--border);color:var(--ptext)}
+.btn.ghost:hover{background:var(--t10)}
+.btn.block{width:100%}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.link{min-height:44px;border:0;background:none;color:var(--ptext);font-weight:600;font-size:14px;padding:0 4px;display:inline-flex;align-items:center;gap:4px}
+.chip{min-height:44px;padding:0 14px;border-radius:20px;border:1px solid var(--border);background:var(--card);color:var(--title);font-size:14px;font-weight:500;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.chip[aria-pressed=true]{background:var(--t10);border-color:var(--primary);color:var(--ptext);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.bar{height:6px;border-radius:3px;background:var(--t10);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:3px;background:var(--c,var(--primary));transition:width .4s ease}
+.ico{width:40px;height:40px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.ico.q{background:var(--t10);color:var(--ptext)}
+.ico.purple{background:var(--purple-s);color:var(--purple-t)}
+.ico.teal{background:var(--teal-s);color:var(--teal-t)}
+.ico.brown{background:var(--brown-s);color:var(--brown-t)}
+.foot-note{text-align:center;font-size:13px;color:var(--sub);margin:20px 0 4px}
+
+/* hero */
+.hero-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.hero-head h2{font-size:17px;font-weight:700}
+.hero-body{display:flex;align-items:center;gap:14px;margin-top:8px}
+.rings{width:168px;height:168px;flex:none}
+.rings .trk{fill:none;stroke-width:13;opacity:.16}
+.rings .arc{fill:none;stroke-width:13;stroke-linecap:round;transition:stroke-dashoffset .7s cubic-bezier(.2,.8,.2,1)}
+.r-small{font-size:13px;fill:var(--sub);text-anchor:middle;font-family:'Hind Siliguri',sans-serif}
+.r-big{font-size:26px;font-weight:700;fill:var(--title);text-anchor:middle;font-family:'Hind Siliguri',sans-serif}
+.ring-labels{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;flex:1}
+.ring-labels li{display:grid;grid-template-columns:12px 1fr;column-gap:8px;align-items:start}
+.ring-labels .mk{width:12px;height:12px;border-radius:50%;border:3px solid var(--c);margin-top:5px}
+.rl-name{font-size:13px;color:var(--sub);display:block}
+.rl-name b{color:var(--c2,var(--title));font-weight:600}
+.rl-val{font-size:15px;font-weight:600;display:block;line-height:1.3}
+.month-nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px;padding-top:14px;border-top:1px solid var(--border)}
+.mn b{display:block;font-size:22px;font-weight:700;line-height:1.2;letter-spacing:-.2px}
+.mn span{display:block;font-size:13px;font-weight:600;color:var(--title)}
+.mn small{display:block;font-size:13px;color:var(--sub);line-height:1.35}
+
+/* replan */
+.plan-card{border-radius:16px;padding:14px 16px;margin-top:12px;border:1px solid var(--border);background:var(--card)}
+.plan-card.warn{background:var(--brown-s);border-color:transparent}
+.plan-card.ok{background:var(--t10);border-color:transparent}
+.pc-top{display:flex;gap:12px;align-items:flex-start}
+.pc-top .i{margin-top:2px}
+.warn .pc-top .i{color:var(--brown-t)}
+.ok .pc-top .i{color:var(--ptext)}
+.pc-top h3{font-size:15px;font-weight:700;line-height:1.4}
+.pc-top p{font-size:14px;color:var(--sub);margin-top:2px}
+.pc-meter{position:relative;margin:12px 0 4px 34px}
+.pc-meter .bar{height:8px;background:var(--card)}
+.pc-meter .exp{position:absolute;top:-3px;width:2px;height:14px;background:var(--title);border-radius:1px}
+.pc-legend{display:flex;justify-content:space-between;font-size:13px;color:var(--sub);margin-left:34px;margin-top:6px}
+.pc-legend b{color:var(--title)}
+.pc-actions{display:flex;gap:8px;margin-top:12px;margin-left:34px;flex-wrap:wrap}
+.pc-actions .btn{flex:1 1 auto}
+
+/* targets */
+.tgt-head{display:flex;gap:12px;align-items:center}
+.tgt-t{flex:1}
+.tgt-t h3{font-size:15px;font-weight:600}
+.tgt-t p{font-size:13px;color:var(--sub);line-height:1.4}
+.tgt-num{font-size:22px;font-weight:700;white-space:nowrap}
+.tgt-num small{font-size:14px;color:var(--sub);font-weight:500}
+.tgt-num.done{color:var(--ptext)}
+.tgt .bar{margin:12px 0}
+.tgt-ctrl{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.stepper{display:inline-flex;align-items:center;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:var(--card)}
+.stepper button{width:44px;height:44px;border:0;background:none;display:inline-flex;align-items:center;justify-content:center;color:var(--ptext)}
+.stepper button:hover{background:var(--t10)}
+.stepper button:disabled{opacity:.35}
+.stepper output{min-width:62px;text-align:center;font-weight:600;font-size:15px}
+.chip-btn{min-height:44px;padding:0 14px;border-radius:20px;border:0;background:var(--t10);color:var(--ptext);font-weight:600;font-size:14px}
+.chip-btn:hover{background:var(--t20)}
+.ctrl-spacer{flex:1}
+
+.salat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.s-chip{min-height:52px;border-radius:12px;border:1px solid var(--border);background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.25;padding:4px;position:relative}
+.s-chip b{font-size:14px;font-weight:600}
+.s-chip small{font-size:13px;color:var(--sub)}
+.s-chip[aria-pressed=true]{background:var(--purple-s);border-color:var(--purple);color:var(--purple-t)}
+.s-chip[aria-pressed=true] small{color:var(--purple-t)}
+.s-chip .ck{position:absolute;top:4px;right:6px;width:16px;height:16px;stroke-width:2.4}
+.row-toggle{display:flex;align-items:center;gap:10px;margin-top:10px;padding-top:10px;border-top:1px solid var(--border)}
+.row-toggle .txt{flex:1;font-size:14px}
+.row-toggle .txt small{display:block;color:var(--sub);font-size:13px}
+
+.sform{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;margin-top:4px}
+.field{position:relative}
+.field input{width:100%;min-height:46px;border:1px solid var(--border);border-radius:8px;background:var(--bg);padding:0 12px;font-size:16px;color:var(--title)}
+.field.money input{padding-left:28px}
+.field.money::before{content:'৳';position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--sub);font-weight:600}
+.field input:focus{outline:2px solid var(--ptext);outline-offset:0;border-color:transparent}
+.sform-row{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.mini-chip{min-height:44px;padding:0 12px;border-radius:20px;border:1px solid var(--border);background:var(--card);font-size:14px;font-weight:500}
+.mini-chip:hover{background:var(--t10)}
+.slist{list-style:none;margin:10px 0 0;padding:0}
+.slist li{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--border);font-size:14px}
+.slist li .n{flex:1;color:var(--title)}
+.slist li .n small{display:block;color:var(--sub);font-size:13px}
+.slist li .a{font-weight:600}
+.slist .del{width:44px;height:44px;border:0;background:none;border-radius:22px;color:var(--sub);display:inline-flex;align-items:center;justify-content:center;margin-right:-10px}
+.slist .del:hover{background:var(--err-s);color:var(--err)}
+
+.zk-names{margin-top:12px}
+.zk-names .chip{min-height:44px;font-size:14px;padding:0 12px}
+.zk-area{display:flex;flex-direction:column;align-items:center;margin-top:14px}
+.zk-wrap{position:relative;width:164px;height:164px}
+.zk-wrap svg{position:absolute;inset:0;width:100%;height:100%}
+.zk-wrap .trk{fill:none;stroke:var(--teal);opacity:.16;stroke-width:6}
+.zk-wrap .arc{fill:none;stroke:var(--teal);stroke-width:6;stroke-linecap:round}
+.zk-btn{position:absolute;inset:16px;border-radius:50%;border:0;background:var(--teal-s);color:var(--teal-t);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;touch-action:manipulation;user-select:none}
+.zk-btn b{font-size:38px;font-weight:700;color:var(--title)}
+.zk-btn span{font-size:13px;margin-top:4px;font-weight:600}
+.zk-btn.pulse{animation:tap .2s ease-out}
+@keyframes tap{0%{transform:scale(1)}40%{transform:scale(.92)}100%{transform:scale(1)}}
+.zk-meta{display:flex;align-items:center;gap:12px;margin-top:6px;font-size:13px;color:var(--sub)}
+
+/* month */
+.fast-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:12px}
+.fd{min-height:48px;border-radius:10px;border:1px solid var(--border);background:var(--card);font-weight:600;font-size:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15;padding:2px}
+.fd small{font-size:13px;font-weight:500}
+.fd.k{background:var(--primary);border-color:var(--primary);color:#fff}
+.fd.o{background:var(--brown-s);border-color:transparent;color:var(--brown-t)}
+.fd.m{background:var(--err-s);border-color:transparent;color:var(--err)}
+.fd.today{border:2px dashed var(--ptext);color:var(--ptext);cursor:default}
+.fd.fut{color:var(--sub);opacity:.6;cursor:default}
+.fast-sum{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:12px;font-size:13px;color:var(--sub)}
+.fast-sum b{color:var(--title)}
+.sw{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:0}
+
+.chart{margin-top:14px}
+.plot{position:relative;height:150px;display:flex;align-items:flex-end;gap:8px;border-bottom:1px solid var(--border)}
+.bcol{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;position:relative;z-index:1}
+.bcol .v{font-size:13px;font-weight:600;color:var(--title);margin-bottom:2px}
+.bcol .b{width:100%;max-width:30px;border-radius:6px 6px 0 0;background:var(--t50);min-height:2px;transition:height .4s ease}
+.bcol .b.met{background:var(--primary)}
+.bcol.now .b{outline:2px solid var(--primary);outline-offset:1px}
+.tline{position:absolute;left:0;right:0;border-top:2px dashed var(--title);opacity:.55;z-index:2;pointer-events:none}
+.tlabel{position:absolute;left:0;font-size:13px;font-weight:600;color:var(--title);background:var(--card);padding:0 6px 1px 0;z-index:3}
+.blabels{display:flex;gap:8px;margin-top:6px}
+.blabels span{flex:1;text-align:center;font-size:13px;color:var(--sub)}
+.blabels span.now{color:var(--ptext);font-weight:600}
+.chart-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.chart-sum div{font-size:13px;color:var(--sub)}
+.chart-sum b{display:block;font-size:17px;color:var(--title)}
+
+.drow+.drow{margin-top:14px}
+.drow-h{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px}
+.drow-h b{font-weight:600}
+.drow-h span{color:var(--sub);font-size:13px}
+.dots{display:grid;grid-template-columns:repeat(30,1fr);row-gap:2px;align-items:center;justify-items:center}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--border)}
+.dot.on{background:var(--c)}
+.dot.off{background:transparent;box-shadow:inset 0 0 0 1.5px var(--sub);opacity:.6}
+.dot.today{width:9px;height:9px;box-shadow:0 0 0 2px var(--card),0 0 0 3.5px var(--c);background:var(--card)}
+.dot.today.on{background:var(--c)}
+.dot.fut{opacity:.6}
+.dticks{display:grid;grid-template-columns:repeat(30,1fr);margin-top:10px;font-size:13px;color:var(--sub)}
+.dticks span{text-align:center;white-space:nowrap;justify-self:center}
+.dticks .now{color:var(--ptext);font-weight:600}
+
+/* goals tab */
+.grow{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--border)}
+.grow:first-of-type{border-top:0;padding-top:4px}
+.grow .gt{flex:1}
+.grow h3{font-size:15px;font-weight:600}
+.grow .gv{font-size:14px;color:var(--title)}
+.grow .gs{font-size:13px;color:var(--sub)}
+.grow .bar{margin-top:8px}
+.memo-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}
+.memo-steps button{min-height:44px;border-radius:8px;border:1px solid var(--border);background:var(--card);font-size:14px;font-weight:500}
+.memo-steps button[aria-pressed=true]{background:var(--teal-s);border-color:var(--teal);color:var(--teal-t);font-weight:600}
+.sw-row{display:flex;align-items:center;gap:12px;min-height:56px;border-top:1px solid var(--border)}
+.sw-row:first-of-type{border-top:0}
+.sw-row .txt{flex:1;font-size:14px}
+.sw-row .txt small{display:block;color:var(--sub);font-size:13px}
+.switch{width:52px;height:44px;border:0;background:none;padding:0;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.switch i{width:44px;height:26px;border-radius:13px;background:var(--border);position:relative;transition:background .2s}
+.switch i::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:transform .2s}
+.switch[aria-checked=true] i{background:var(--primary)}
+.switch[aria-checked=true] i::after{transform:translateX(18px)}
+
+/* wizard */
+.wizard{position:absolute;left:0;right:0;bottom:0;top:var(--sb);z-index:20;background:var(--bg);display:flex;flex-direction:column;animation:rise .25s ease-out}
+@keyframes rise{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+.wz-bar{flex:none;display:flex;align-items:center;gap:4px;padding:4px 8px;min-height:56px;border-bottom:1px solid var(--border)}
+.wz-bar h2{flex:1;font-size:18px;font-weight:700;padding-left:4px}
+.wz-count{font-size:13px;color:var(--sub);padding-right:8px}
+.wz-dots{flex:none;display:flex;justify-content:center;gap:8px;padding:14px 0 4px}
+.wz-dots i{width:8px;height:8px;border-radius:4px;background:var(--border);transition:width .2s,background .2s}
+.wz-dots i.done{background:var(--t50)}
+.wz-dots i.cur{width:24px;background:var(--primary)}
+.wz-body{flex:1;overflow-y:auto;padding:12px 16px 20px}
+.wz-body h3{font-size:20px;font-weight:700;margin-top:4px}
+.wz-q{font-size:15px;font-weight:600;margin:20px 0 10px}
+.wz-hint{font-size:13px;color:var(--sub);margin-top:8px}
+.wz-hint b{color:var(--title)}
+.kchips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.kchip{min-height:64px;border-radius:12px;border:1px solid var(--border);background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;padding:4px}
+.kchip b{font-size:20px;font-weight:700}
+.kchip small{font-size:13px;color:var(--sub)}
+.kchip[aria-pressed=true]{background:var(--t10);border-color:var(--primary);color:var(--ptext)}
+.kchip[aria-pressed=true] small{color:var(--ptext)}
+.verse{margin-top:22px;padding:14px;border-radius:12px;background:var(--card);box-shadow:0 1px 3px var(--sh)}
+.verse p{font-size:14px;color:var(--title)}
+.verse small{display:block;font-size:13px;color:var(--sub);margin-top:4px}
+.range-wrap{display:flex;align-items:center;gap:12px}
+.range-wrap input{flex:1;height:44px;accent-color:var(--purple)}
+.range-val{min-width:64px;text-align:right;font-size:17px;font-weight:700;color:var(--purple-t)}
+.rticks{display:flex;justify-content:space-between;font-size:13px;color:var(--sub);margin-top:-4px}
+.wz-foot{flex:none;display:flex;gap:10px;padding:12px 16px 18px;border-top:1px solid var(--border);background:var(--bg)}
+.wz-foot .btn{flex:1}
+.sum-head{background:var(--t10);border-radius:16px;padding:16px;margin-top:12px}
+.sum-head small{font-size:13px;color:var(--sub)}
+.sum-head p{font-size:19px;font-weight:700;line-height:1.45;color:var(--title);margin-top:4px}
+.sum-list{margin-top:12px}
+.sum-row{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--border)}
+.sum-row:first-child{border-top:0}
+.sum-row b{display:block;font-size:15px;font-weight:600}
+.sum-row span{font-size:13px;color:var(--sub)}
+
+/* sheet, toast */
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.42);z-index:30}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:31;background:var(--card);border-radius:16px 16px 0 0;padding:8px 16px 22px;max-height:80%;overflow-y:auto;animation:rise .22s ease-out}
+.sheet .grab{width:40px;height:4px;border-radius:2px;background:var(--border);margin:4px auto 12px}
+.sheet h3{font-size:17px;font-weight:700}
+.sheet .lead{font-size:14px;color:var(--sub);margin-top:4px}
+.opt{width:100%;display:flex;align-items:center;gap:12px;min-height:56px;padding:10px 12px;margin-top:8px;border-radius:12px;border:1px solid var(--border);background:var(--card);text-align:left}
+.opt[aria-checked=true]{border-color:var(--primary);background:var(--t10)}
+.opt .radio{width:20px;height:20px;border-radius:50%;border:2px solid var(--sub);flex:none;position:relative}
+.opt[aria-checked=true] .radio{border-color:var(--primary)}
+.opt[aria-checked=true] .radio::after{content:'';position:absolute;inset:3px;border-radius:50%;background:var(--primary)}
+.opt .ot{flex:1}
+.opt .ot b{display:block;font-size:15px;font-weight:600}
+.opt .ot small{font-size:13px;color:var(--sub)}
+.opt .or{font-size:14px;font-weight:600;color:var(--ptext);white-space:nowrap}
+.sheet .btn.block{margin-top:16px}
+.toast{position:absolute;left:50%;bottom:100px;transform:translate(-50%,8px);z-index:40;background:var(--toast);color:#fff;font-size:14px;padding:9px 16px;border-radius:20px;max-width:calc(100% - 48px);text-align:center;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* notes column */
+.notes{width:380px;flex:none;padding-top:8px;color:var(--title)}
+.notes .eyebrow{font-size:14px;color:var(--ptext);font-weight:600}
+.notes h2{font-size:26px;font-weight:700;line-height:1.3;margin:2px 0 10px}
+.notes h3{font-size:16px;font-weight:700;margin:22px 0 8px}
+.notes p,.notes li{font-size:15px;line-height:1.65;color:var(--title)}
+.notes ul,.notes ol{padding-left:20px;margin:0}
+.notes li+li{margin-top:4px}
+.notes .muted{color:var(--sub)}
+.pro-con{display:grid;gap:10px}
+.pro-con div{background:var(--card);border-radius:12px;padding:12px 14px;box-shadow:0 1px 3px var(--sh)}
+.pro-con b{display:block;font-size:14px;margin-bottom:2px}
+.pro-con p{font-size:14px;line-height:1.55}
+.note-actions{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.back-link{display:inline-flex;align-items:center;min-height:44px;margin-top:18px;color:var(--ptext);font-weight:600;text-decoration:none}
+.back-link:hover{text-decoration:underline}
+
+@media (max-width:899px){
+  :root{--sb:0px}
+  .page{display:block;padding:0}
+  .phone{width:auto;height:auto;padding:0;border-radius:0;background:none;box-shadow:none}
+  .screen{width:100%;height:640px;height:100dvh;border-radius:0}
+  .status{display:none}
+  .info-btn{display:inline-flex}
+  .tabs{padding-bottom:max(8px,env(safe-area-inset-bottom))}
+  .notes{width:auto;padding:28px 16px 48px;max-width:640px;margin:0 auto}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="phone">
+    <div class="screen" id="screen">
+      <div class="status" aria-hidden="true">
+        <span id="sbTime">৪:১২</span>
+        <span class="island"></span>
+        <span class="sb-icons">
+          <svg viewBox="0 0 24 24"><rect x="2" y="15" width="3.5" height="6" rx="1"/><rect x="7.5" y="11" width="3.5" height="10" rx="1"/><rect x="13" y="7" width="3.5" height="14" rx="1"/><rect x="18.5" y="3" width="3.5" height="18" rx="1"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 20.5l3.2-3.6a4.6 4.6 0 0 0-6.4 0zM5.4 13.4a9.4 9.4 0 0 1 13.2 0l-1.9 2.1a6.6 6.6 0 0 0-9.4 0zM1.8 9.6a14.4 14.4 0 0 1 20.4 0l-1.9 2.1a11.6 11.6 0 0 0-16.6 0z"/></svg>
+          <svg viewBox="0 0 28 24"><rect x="1" y="6" width="22" height="12" rx="3.5" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".5"/><rect x="3" y="8" width="15" height="8" rx="2"/><rect x="24.5" y="10" width="2" height="4" rx="1" opacity=".5"/></svg>
+        </span>
+      </div>
+      <header class="appbar">
+        <button class="icon-btn" type="button" data-act="back" aria-label="ফিরে যান"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></button>
+        <h1>রমাদান প্ল্যানার</h1>
+        <button class="icon-btn" type="button" data-act="wizard" aria-label="লক্ষ্য বদলান"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg></button>
+        <button class="icon-btn info-btn" type="button" data-act="info" aria-label="কনসেপ্টের নোট দেখুন"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></button>
+      </header>
+      <div class="daystrip" id="dayStrip"></div>
+      <main class="content" id="content" tabindex="-1"></main>
+      <nav class="tabs" id="tabs" role="tablist" aria-label="প্ল্যানারের ভাগ"></nav>
+      <div class="wizard" id="wizard" role="dialog" aria-modal="true" aria-label="লক্ষ্য সেটআপ" hidden></div>
+      <div class="scrim" id="scrim" data-act="closeSheet" hidden></div>
+      <div class="sheet" id="sheet" role="dialog" aria-modal="true" hidden></div>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <aside class="notes" id="notes" aria-label="কনসেপ্টের নোট">
+    <p class="eyebrow">কনসেপ্ট ৩</p>
+    <h2>লক্ষ্য ও অগ্রগতি</h2>
+    <p>ইউজার মাসের শুরুতে একবার মাপা যায় এমন লক্ষ্য ঠিক করে: কতবার খতম, কত রাকাত তারাবিহ, কত টাকা সদকা, দিনে কতবার যিকির। অ্যাপ এগুলোকে দৈনিক টার্গেটে ভাগ করে দেয়, তিনটা রিং দিয়ে আজকের অগ্রগতি দেখায়, আর পিছিয়ে পড়লে বাকি দিনগুলোতে নতুন করে ভাগ করে দেয়। সংখ্যাই এখানে মূল চালিকা।</p>
+
+    <h3>যা যা আছে</h3>
+    <ul>
+      <li>৪ ধাপের সেটআপ উইজার্ড, শেষে নিজে থেকে বানানো প্ল্যানের সারাংশ</li>
+      <li>আজকের তিন রিং: কুরআন, সালাত, সদকা ও যিকির — সব লাইভ আপডেট হয়</li>
+      <li>খতম, রোজা আর সদকার মাসিক হিসাব বড় করে</li>
+      <li>পিছিয়ে পড়লে আসল সংখ্যা থেকে নতুন হিসাব, বা লক্ষ্য কমানোর অপশন</li>
+      <li>পৃষ্ঠা স্টেপার, সালাত চিপ, সদকা যোগ করা, যিকির কাউন্টার</li>
+      <li>সাপ্তাহিক বার চার্ট আর প্রতিটা লক্ষ্যের ৩০ দিনের ধারা</li>
+      <li>রোজা ট্র্যাকার (ওজর ধরে কাযা হিসাব), মুখস্থের ধাপ, রিমাইন্ডার</li>
+    </ul>
+
+    <h3>কীভাবে ট্রাই করবেন</h3>
+    <ol>
+      <li>“আজ” ট্যাবে কুরআনের <b>+৫</b> কয়েকবার চাপুন — রিং আর পিছিয়ে থাকার কার্ড বদলাবে।</li>
+      <li>পিছিয়ে থাকার কার্ডে “নতুন হিসাব নিন” বা “লক্ষ্য কমান” চাপুন।</li>
+      <li>সালাত চিপ টিক দিন, সদকা যোগ করুন, যিকির বাটনে ট্যাপ করুন।</li>
+      <li>“মাস” ট্যাবে চার্ট দেখুন, রোজার কোনো আগের দিনে ট্যাপ করে অবস্থা বদলান।</li>
+      <li>ওপরের টার্গেট আইকন বা “লক্ষ্য” ট্যাব থেকে উইজার্ড খুলুন।</li>
+    </ol>
+
+    <h3>সুবিধা ও ঝুঁকি</h3>
+    <div class="pro-con">
+      <div><b>সুবিধা</b><p>লক্ষ্য পরিষ্কার আর মাপা যায়। পিছিয়ে পড়লে অ্যাপ নিজেই হিসাব করে বলে দেয় দিনে কত লাগবে।</p></div>
+      <div><b>ঝুঁকি</b><p>শুরুতে সেটআপের ঝামেলা, আর ফিটনেস অ্যাপের মতো লাগতে পারে। সাজানো ডিফল্ট দিয়ে এটা কমানো হয়েছে — শুধু “পরের ধাপ” চাপলেই প্ল্যান হয়ে যায়।</p></div>
+    </div>
+
+    <div class="note-actions">
+      <button class="btn primary" type="button" data-act="wizard">উইজার্ড দেখুন</button>
+      <button class="btn ghost" type="button" data-act="reset">রিসেট ডেমো</button>
+    </div>
+    <a class="back-link" href="index.html">← সব কনসেপ্ট</a>
+  </aside>
+</div>
+
+<script>
+{
+  const $ = (s) => document.querySelector(s);
+  const BN = '০১২৩৪৫৬৭৮৯';
+  const bn = (v) => String(v).replace(/[0-9]/g, (d) => BN[+d]);
+  const toEn = (s) => String(s).replace(/[০-৯]/g, (c) => String(BN.indexOf(c)));
+  const money = (n) => '৳' + bn(Math.round(n).toLocaleString('en-IN'));
+  const pctTxt = (p) => bn(Math.round(p * 100)) + '%';
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const DAY = 12, DAYS = 30, LEFT = DAYS - DAY + 1, KEY = 'rp3_state', PAGES = 604;
+
+  const I = {
+    book: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M9 8h6"/>',
+    mosque: '<path d="M12 3c-2.6 2-4 3.6-4 6h8c0-2.4-1.4-4-4-6z"/><path d="M5 21V11h14v10"/><path d="M10 21v-3.5a2 2 0 0 1 4 0V21"/><path d="M3 21h18"/>',
+    heart: '<path d="M12 20s-7-4.4-7-9.6A3.6 3.6 0 0 1 12 8.2a3.6 3.6 0 0 1 7 2.2C19 15.6 12 20 12 20z"/>',
+    beads: '<circle cx="12" cy="10.5" r="6.5" stroke-width="3" stroke-dasharray="0 3.4"/><path d="M12 17.5V22"/>',
+    moon: '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>',
+    minus: '<path d="M5 12h14"/>',
+    close: '<path d="M6 6l12 12M18 6L6 18"/>',
+    check: '<path d="M5 12.5l4.5 4.5L19 7"/>',
+    alert: '<path d="M10.3 3.9L2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4.5M12 17h.01"/>',
+    okc: '<circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.8 2.8L16.5 9.5"/>',
+    refresh: '<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/>',
+    trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
+    today: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="12" cy="15.5" r="1.6" fill="currentColor"/>',
+    chart: '<path d="M3 20h18M6.5 16v-5M11.5 16V7M16.5 16v-8"/>',
+    target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/>',
+    bell: '<path d="M6 9.5a6 6 0 0 1 12 0c0 5.5 2 7 2 7H4s2-1.5 2-7"/><path d="M10 20a2 2 0 0 0 4 0"/>',
+    open: '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+    users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18.5 14a6.5 6.5 0 0 1 3 6"/>',
+    edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/>'
+  };
+  const ic = (n, cls) => `<svg class="i ${cls || ''}" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
+
+  // prayer times for day 12 (minutes since midnight)
+  const T = { sehri: 306, fajr: 312, zuhr: 734, asr: 967, maghrib: 1078, isha: 1152 };
+  const SALAT = [['fajr', 'ফজর', T.fajr], ['zuhr', 'যোহর', T.zuhr], ['asr', 'আসর', T.asr], ['maghrib', 'মাগরিব', T.maghrib], ['isha', 'এশা', T.isha], ['taraweeh', 'তারাবিহ', null]];
+  const WAQT = ['fajr', 'zuhr', 'asr', 'maghrib', 'isha'];
+  const TIMES = { sehri: 'সেহরির পর', zuhr: 'যোহরের পর', taraweeh: 'তারাবিহর পর' };
+  const MEMO = { qadr_sura: 'সূরা কদর', qadr_dua: 'কদরের রাতের দোয়া', iftar_dua: 'ইফতারের দোয়া' };
+  const MEMO_STEPS = ['পড়া', 'অর্থ বোঝা', 'মুখস্থ'];
+  const ZIKR = ['সুবহানাল্লাহ', 'আলহামদুলিল্লাহ', 'আল্লাহু আকবার', 'আস্তাগফিরুল্লাহ', 'লা ইলাহা ইল্লাল্লাহ'];
+  const OZOR = { o1: 'অসুস্থতা', o2: 'সফর', o3: 'মাসিক' };
+  const H = { salat: [1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1], taraweeh: [1, 1, 1, 1, 0, 1, 0, 1, 1, 1, 1], zikr: [1, 1, 0, 1, 1, 1, 0, 1, 1, 1, 1] };
+  const fmt = (m) => { const h = Math.floor(m / 60) % 24; const mm = m % 60; return bn((h % 12) || 12) + ':' + bn(String(mm).padStart(2, '0')); };
+
+  const defaults = () => ({
+    v: 1,
+    goals: { khatm: 1, times: ['sehri', 'taraweeh'], taraweeh: 8, tahajjud: 10, sadaqa: 5000, iftar: 5, zikr: 100, memo: 'qadr_dua' },
+    goalPages: 604, quranTarget: 21, sadaqaDaily: 167, planFromToday: false, prev: null, setupDay: 1,
+    pagesHist: [24, 22, 20, 18, 21, 10, 0, 15, 20, 26, 10],
+    todayPages: 15,
+    salat: { fajr: true, zuhr: true, asr: true, maghrib: false, isha: false, taraweeh: false },
+    tahajjudDone: 4, tahajjudTonight: false,
+    sadaqa: [
+      { d: 1, a: 500, n: 'মসজিদের ফান্ড' }, { d: 3, a: 300, n: 'ইফতার আয়োজন' }, { d: 5, a: 1000, n: 'এতিমখানা' },
+      { d: 7, a: 200, n: 'পথশিশুদের খাবার' }, { d: 8, a: 500, n: 'প্রতিবেশী পরিবার' }, { d: 10, a: 700, n: 'মাদরাসা' },
+      { d: 12, a: 200, n: 'ইফতারের খেজুর' }
+    ],
+    iftarDone: 2, zikr: 88, zikrName: 'সুবহানাল্লাহ', memoStep: 1,
+    fasts: ['k', 'k', 'k', 'k', 'k', 'o2', 'k', 'k', 'k', 'k', 'k'],
+    reminders: { sehri: true, iftar: true, quran: true },
+    tab: 'today'
+  });
+
+  let st = defaults();
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (raw) { const s = JSON.parse(raw); if (s && s.v === 1 && s.goals && Array.isArray(s.sadaqa)) st = Object.assign(defaults(), s); }
+  } catch (e) { /* storage unavailable */ }
+  if (!MEMO[st.goals.memo]) st.goals.memo = Object.keys(MEMO)[0]; // e.g. a removed option in old saved state
+  const save =() => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { /* ignore */ } };
+
+  // ---------- derived numbers ----------
+  const readBefore = () => st.pagesHist.reduce((a, b) => a + b, 0);
+  const totalRead = () => readBefore() + st.todayPages;
+  const need = (g) => g > 0 ? Math.max(0, Math.ceil((g - readBefore()) / LEFT)) : 5;
+  const baseTarget = (g) => g > 0 ? Math.ceil(g / DAYS) : 5;
+  const expectedYesterday = () => Math.round(st.goalPages * (DAY - 1) / DAYS);
+  const behind = () => st.goalPages > 0 ? expectedYesterday() - totalRead() : 0;
+  const sadToday = () => st.sadaqa.filter((x) => x.d === DAY).reduce((a, x) => a + x.a, 0);
+  const sadTotal = () => st.sadaqa.reduce((a, x) => a + x.a, 0);
+  const sadBefore = () => sadTotal() - sadToday();
+  const salatDone = () => SALAT.filter((s) => st.salat[s[0]]).length;
+  const waqtDone = () => WAQT.filter((k) => st.salat[k]).length;
+  const kept = () => st.fasts.filter((f) => f === 'k').length;
+  const kaza = () => st.fasts.filter((f) => f !== 'k').length;
+  const tahDone = () => st.tahajjudDone + (st.tahajjudTonight ? 1 : 0);
+  const goalLabel = (p) => p > 0 && p % PAGES === 0 ? (p === PAGES ? 'খতম' : bn(p / PAGES) + ' খতম') : bn(p) + ' পৃষ্ঠার লক্ষ্য';
+
+  const rings = () => {
+    const q = st.quranTarget > 0 ? Math.min(1, st.todayPages / st.quranTarget) : 1;
+    const s = salatDone() / SALAT.length;
+    const z = Math.min(1, st.zikr / Math.max(1, st.goals.zikr));
+    const sd = st.sadaqaDaily > 0 ? Math.min(1, sadToday() / st.sadaqaDaily) : null;
+    const t = sd === null ? z : (sd + z) / 2;
+    return { q, s, t, all: (q + s + t) / 3 };
+  };
+  let prevRing = null;
+
+  // ---------- clock ----------
+  const START = 16 * 3600 + 12 * 60;
+  const t0 = Date.now();
+  const nowSec = () => START + Math.floor((Date.now() - t0) / 1000);
+  const two = (n) => bn(String(n).padStart(2, '0'));
+  const hms = (s) => bn(Math.floor(s / 3600)) + ':' + two(Math.floor(s % 3600 / 60)) + ':' + two(s % 60);
+  const renderStrip = () => {
+    $('#dayStrip').innerHTML = `<span><b>${bn(DAY)} রমাদান</b> · শনিবার</span><span class="cd" id="cd"></span>`;
+    tick();
+  };
+  const tick = () => {
+    const n = nowSec();
+    const m = Math.floor(n / 60) % 1440;
+    $('#sbTime').textContent = fmt(m);
+    const cd = $('#cd');
+    if (!cd) return;
+    const ift = T.maghrib * 60;
+    if (n < ift) cd.innerHTML = `ইফতার ${fmt(T.maghrib)} · বাকি <span>${hms(ift - n)}</span>`;
+    else {
+      const next = 86400 + T.sehri * 60;
+      cd.innerHTML = `সেহরি শেষ ${fmt(T.sehri)} · বাকি <span>${hms(Math.max(0, next - n))}</span>`;
+    }
+  };
+
+  // ---------- toast ----------
+  let toastTimer = null;
+  const showMessage = (msg) => {
+    if (!msg) return;
+    const t = $('#toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove('show'), 2000);
+  };
+
+  // ---------- views: today ----------
+  const ringSvg = (R) => {
+    const defs = [{ r: 74, c: 'var(--q)', p: R.q }, { r: 56, c: 'var(--purple)', p: R.s }, { r: 38, c: 'var(--teal)', p: R.t }];
+    const prev = prevRing || [R.q, R.s, R.t];
+    return `<svg class="rings" viewBox="0 0 168 168" role="img" aria-label="আজকের অগ্রগতি ${pctTxt(R.all)}">
+      ${defs.map((d, i) => {
+        const C = 2 * Math.PI * d.r;
+        return `<circle class="trk" cx="84" cy="84" r="${d.r}" stroke="${d.c}"/>
+        <circle class="arc" data-c="${C.toFixed(2)}" data-p="${d.p}" cx="84" cy="84" r="${d.r}" stroke="${d.c}" stroke-dasharray="${C.toFixed(2)}" stroke-dashoffset="${(C * (1 - prev[i])).toFixed(2)}" transform="rotate(-90 84 84)" ${d.p <= 0 && prev[i] <= 0 ? 'opacity="0"' : ''}/>`;
+      }).join('')}
+      <text class="r-small" x="84" y="78">আজ</text>
+      <text class="r-big" x="84" y="104">${pctTxt(R.all)}</text>
+    </svg>`;
+  };
+
+  const monthNums = () => {
+    const g = st.goalPages;
+    const q = g > 0
+      ? `<b>${pctTxt(Math.min(1, totalRead() / g))}</b><span>${g % PAGES === 0 ? (g === PAGES ? 'খতম' : bn(g / PAGES) + ' খতম') : 'কুরআন লক্ষ্য'}</span><small>${bn(totalRead())}/${bn(g)} পৃষ্ঠা</small>`
+      : `<b>${bn(totalRead())}</b><span>পৃষ্ঠা পড়েছেন</span><small>খতমের লক্ষ্য নেই</small>`;
+    return `<div class="month-nums">
+      <div class="mn">${q}</div>
+      <div class="mn"><b>${bn(kept())}/${bn(DAY - 1)}</b><span>রোজা</span><small>${kaza() ? 'কাযা ' + bn(kaza()) : 'কাযা নেই'}</small></div>
+      <div class="mn"><b>${money(sadTotal())}</b><span>সদকা</span><small>${st.goals.sadaqa > 0 ? 'লক্ষ্য ' + money(st.goals.sadaqa) : 'লক্ষ্য নেই'}</small></div>
+    </div>`;
+  };
+
+  const planCard = () => {
+    if (st.goalPages <= 0) return '';
+    const g = st.goalPages, b = behind(), n = need(g), exp = expectedYesterday(), tot = totalRead();
+    const meter = `<div class="pc-meter"><div class="bar" style="--c:var(--primary)"><i style="width:${Math.min(100, tot / g * 100).toFixed(1)}%"></i></div><span class="exp" style="left:${Math.min(100, exp / g * 100).toFixed(1)}%" aria-hidden="true"></span></div>
+      <div class="pc-legend"><span>পড়েছেন <b>${bn(tot)}</b></span><span>১১ রমাদান পর্যন্ত পড়ার কথা <b>${bn(exp)}</b></span></div>`;
+    if (st.prev) {
+      return `<section class="plan-card ok"><div class="pc-top">${ic('refresh')}<div><h3>নতুন হিসাব চলছে</h3><p>${bn(DAY)}–৩০ রমাদান দিনে ${bn(st.quranTarget)} পৃষ্ঠা পড়লে ৩০ রমাদানে ${goalLabel(g)} শেষ হবে।</p></div></div>
+        <div class="pc-actions"><button class="btn ghost" type="button" id="undoPlan" data-act="undoPlan">আগের হিসাবে ফিরুন</button></div></section>`;
+    }
+    if (st.planFromToday) {
+      return `<section class="plan-card ok"><div class="pc-top">${ic('okc')}<div><h3>আপনার প্ল্যান চালু আছে</h3><p>আজ থেকে দিনে ${bn(st.quranTarget)} পৃষ্ঠা পড়লে ৩০ রমাদানে ${goalLabel(g)} শেষ হবে। পিছিয়ে পড়লে এখানেই নতুন হিসাব দেখাবে।</p></div></div></section>`;
+    }
+    if (b > 0) {
+      return `<section class="plan-card warn" aria-live="polite"><div class="pc-top">${ic('alert')}<div><h3>আপনি ${bn(b)} পৃষ্ঠা পিছিয়ে আছেন</h3><p>বাকি ${bn(LEFT)} দিনে দিনে ${bn(n)} পৃষ্ঠা পড়লে ${g === PAGES ? 'খতম হবে' : goalLabel(g) + ' পূরণ হবে'}। এখন আপনার টার্গেট দিনে ${bn(st.quranTarget)} পৃষ্ঠা।</p></div></div>
+        ${meter}
+        <div class="pc-actions"><button class="btn primary" type="button" id="replan" data-act="replan">নতুন হিসাব নিন</button><button class="btn ghost" type="button" id="reduce" data-act="reduce">লক্ষ্য কমান</button></div></section>`;
+    }
+    return `<section class="plan-card ok" aria-live="polite"><div class="pc-top">${ic('okc')}<div><h3>আপনি ঠিক পথে আছেন</h3><p>এভাবে দিনে ${bn(st.quranTarget)} পৃষ্ঠা চালিয়ে গেলে ৩০ রমাদানের আগেই ${goalLabel(g)} শেষ হবে।</p></div></div>${meter}</section>`;
+  };
+
+  const quranCard = () => {
+    const done = st.todayPages >= st.quranTarget;
+    const times = st.goals.times.map((k) => TIMES[k]).join(', ') || 'সময় ঠিক করা নেই';
+    return `<article class="card tgt">
+      <div class="tgt-head"><span class="ico q">${ic('book')}</span>
+        <div class="tgt-t"><h3>কুরআন</h3><p>দিনে ${bn(st.quranTarget)} পৃষ্ঠা · ${esc(times)}</p></div>
+        <span class="tgt-num ${done ? 'done' : ''}">${bn(st.todayPages)}<small>/${bn(st.quranTarget)}</small></span></div>
+      <div class="bar" style="--c:var(--q)"><i style="width:${(st.quranTarget ? Math.min(1, st.todayPages / st.quranTarget) : 1) * 100}%"></i></div>
+      <div class="tgt-ctrl">
+        <div class="stepper" role="group" aria-label="আজ পড়া পৃষ্ঠা">
+          <button type="button" id="qMinus" data-act="q" data-arg="-1" aria-label="এক পৃষ্ঠা কমান" ${st.todayPages <= 0 ? 'disabled' : ''}>${ic('minus')}</button>
+          <output aria-live="polite">${bn(st.todayPages)} পৃষ্ঠা</output>
+          <button type="button" id="qPlus" data-act="q" data-arg="1" aria-label="এক পৃষ্ঠা বাড়ান">${ic('plus')}</button>
+        </div>
+        <button class="chip-btn" type="button" id="qPlus5" data-act="q" data-arg="5">+৫ পৃষ্ঠা</button>
+        <span class="ctrl-spacer"></span>
+        <button class="link" type="button" data-act="toast" data-arg="কুরআন রিডার খুলবে (ডেমো)">পড়ুন ${ic('open', 'sm')}</button>
+      </div>
+    </article>`;
+  };
+
+  const salatCard = () => {
+    const n = salatDone();
+    return `<article class="card tgt">
+      <div class="tgt-head"><span class="ico purple">${ic('mosque')}</span>
+        <div class="tgt-t"><h3>সালাত</h3><p>৫ ওয়াক্ত + তারাবিহ ${bn(st.goals.taraweeh)} রাকাত</p></div>
+        <span class="tgt-num ${n === 6 ? 'done' : ''}">${bn(n)}<small>/৬</small></span></div>
+      <div class="salat-grid">
+        ${SALAT.map(([k, name, t]) => `<button type="button" class="s-chip" id="s_${k}" data-act="salat" data-arg="${k}" aria-pressed="${!!st.salat[k]}">
+          ${st.salat[k] ? ic('check', 'ck') : ''}<b>${name}</b><small>${t ? fmt(t) : bn(st.goals.taraweeh) + ' রাকাত'}</small></button>`).join('')}
+      </div>
+      <div class="row-toggle"><span class="ico purple" style="width:36px;height:36px">${ic('moon', 'sm')}</span>
+        <span class="txt">তাহাজ্জুদ আজ রাতে<small>${bn(tahDone())}/${bn(st.goals.tahajjud)} রাত হয়েছে</small></span>
+        <button type="button" class="switch" id="tahSw" role="switch" aria-checked="${st.tahajjudTonight}" aria-label="আজ রাতে তাহাজ্জুদ পড়েছি" data-act="tah"><i></i></button></div>
+    </article>`;
+  };
+
+  const sadaqaCard = () => {
+    const today = st.sadaqa.map((x, i) => ({ ...x, i })).filter((x) => x.d === DAY);
+    const tgt = st.sadaqaDaily;
+    return `<article class="card tgt">
+      <div class="tgt-head"><span class="ico teal">${ic('heart')}</span>
+        <div class="tgt-t"><h3>সদকা</h3><p>${tgt > 0 ? 'দিনে ' + money(tgt) : 'দৈনিক লক্ষ্য নেই'} · মাসে ${money(sadTotal())}/${money(st.goals.sadaqa)}</p></div>
+        <span class="tgt-num ${tgt > 0 && sadToday() >= tgt ? 'done' : ''}">${money(sadToday())}</span></div>
+      <div class="bar" style="--c:var(--teal)"><i style="width:${tgt > 0 ? Math.min(1, sadToday() / tgt) * 100 : 100}%"></i></div>
+      <div class="sform">
+        <label class="field money"><span class="sr" hidden>টাকা</span><input id="sAmt" type="text" inputmode="numeric" autocomplete="off" placeholder="পরিমাণ" aria-label="সদকার পরিমাণ (টাকা)"></label>
+        <label class="field"><input id="sNote" type="text" autocomplete="off" maxlength="40" placeholder="কাকে / কোথায় (ঐচ্ছিক)" aria-label="সদকার নোট"></label>
+      </div>
+      <div class="sform-row">
+        ${[50, 100, 500].map((v) => `<button type="button" class="mini-chip" data-act="sPreset" data-arg="${v}">${money(v)}</button>`).join('')}
+        <span class="ctrl-spacer"></span>
+        <button type="button" class="btn primary" id="sAdd" data-act="sAdd">${ic('plus', 'sm')} যোগ করুন</button>
+      </div>
+      ${today.length ? `<ul class="slist">${today.map((x) => `<li><span class="n">${esc(x.n || 'সদকা')}<small>আজ</small></span><span class="a">${money(x.a)}</span><button type="button" class="del" data-act="sDel" data-arg="${x.i}" aria-label="${esc(x.n || 'সদকা')} মুছুন">${ic('trash', 'sm')}</button></li>`).join('')}</ul>` : ''}
+      <div class="row-toggle"><span class="ico teal" style="width:36px;height:36px">${ic('users', 'sm')}</span>
+        <span class="txt">ইফতার করিয়েছি<small>${bn(st.iftarDone)}/${bn(st.goals.iftar)} জন</small></span>
+        <div class="stepper" role="group" aria-label="ইফতার করানো">
+          <button type="button" id="ifMinus" data-act="iftar" data-arg="-1" aria-label="একজন কমান" ${st.iftarDone <= 0 ? 'disabled' : ''}>${ic('minus')}</button>
+          <button type="button" id="ifPlus" data-act="iftar" data-arg="1" aria-label="একজন বাড়ান">${ic('plus')}</button>
+        </div></div>
+    </article>`;
+  };
+
+  let pulseZk = false;
+  const zikrCard = () => {
+    const tg = st.goals.zikr, p = Math.min(1, st.zikr / tg), C = 2 * Math.PI * 74;
+    return `<article class="card tgt">
+      <div class="tgt-head"><span class="ico teal">${ic('beads')}</span>
+        <div class="tgt-t"><h3>যিকির</h3><p>দিনে ${bn(tg)} বার · নাম বেছে নিন</p></div>
+        <span class="tgt-num ${st.zikr >= tg ? 'done' : ''}">${bn(st.zikr)}<small>/${bn(tg)}</small></span></div>
+      <div class="chips zk-names">${ZIKR.map((z, i) => `<button type="button" class="chip" id="zn${i}" data-act="zkName" data-arg="${i}" aria-pressed="${st.zikrName === z}">${z}</button>`).join('')}</div>
+      <div class="zk-area">
+        <div class="zk-wrap">
+          <svg viewBox="0 0 164 164" aria-hidden="true"><circle class="trk" cx="82" cy="82" r="74"/><circle class="arc" cx="82" cy="82" r="74" stroke-dasharray="${C.toFixed(2)}" stroke-dashoffset="${(C * (1 - p)).toFixed(2)}" transform="rotate(-90 82 82)" ${p <= 0 ? 'opacity="0"' : ''}/></svg>
+          <button type="button" class="zk-btn ${pulseZk ? 'pulse' : ''}" id="zkBtn" data-act="zk" aria-label="${esc(st.zikrName)} গুনুন, এখন ${bn(st.zikr)} বার"><b>${bn(st.zikr)}</b><span>${esc(st.zikrName)}</span></button>
+        </div>
+        <div class="zk-meta"><span>${st.zikr >= tg ? 'আজকের লক্ষ্য পূরণ হয়েছে' : 'আর ' + bn(tg - st.zikr) + ' বার বাকি'}</span><button type="button" class="link" id="zkReset" data-act="zkReset">শূন্য করুন</button></div>
+      </div>
+    </article>`;
+  };
+
+  const vToday = () => {
+    const R = rings();
+    const doneCount = [st.todayPages >= st.quranTarget, salatDone() === 6, st.sadaqaDaily <= 0 || sadToday() >= st.sadaqaDaily, st.zikr >= st.goals.zikr].filter(Boolean).length;
+    const labels = [
+      { n: 'কুরআন', v: `${bn(st.todayPages)}/${bn(st.quranTarget)} পৃষ্ঠা`, p: R.q, c: 'var(--q)', c2: 'var(--ptext)' },
+      { n: 'সালাত', v: `${bn(salatDone())}/৬ ওয়াক্ত`, p: R.s, c: 'var(--purple)', c2: 'var(--purple-t)' },
+      { n: 'সদকা ও যিকির', v: `${money(sadToday())} · ${bn(st.zikr)} বার`, p: R.t, c: 'var(--teal)', c2: 'var(--teal-t)' }
+    ];
+    return `<section class="card" style="margin-top:8px">
+        <div class="hero-head"><h2>আজকের অগ্রগতি</h2><span class="sub">${bn(DAY)} রমাদান</span></div>
+        <div class="hero-body">${ringSvg(R)}
+          <ul class="ring-labels">${labels.map((l) => `<li style="--c:${l.c};--c2:${l.c2}"><span class="mk"></span><span><span class="rl-name"><b>${l.n}</b> · ${pctTxt(l.p)}</span><span class="rl-val">${l.v}</span></span></li>`).join('')}</ul>
+        </div>
+        ${monthNums()}
+      </section>
+      ${planCard()}
+      <div class="sec-h"><h2>আজকের টার্গেট</h2><span>${bn(doneCount)}/৪ পূরণ</span></div>
+      <div class="stack">${quranCard()}${salatCard()}${sadaqaCard()}${zikrCard()}</div>
+      <p class="foot-note">নমুনা ডেটা · ঢাকা</p>`;
+  };
+
+  // ---------- views: month ----------
+  const vMonth = () => {
+    const g = st.goalPages;
+    const fastCells = Array.from({ length: DAYS }, (_, i) => {
+      const d = i + 1;
+      if (d < DAY) {
+        const f = st.fasts[i];
+        const cls = f === 'k' ? 'k' : f === 'm' ? 'm' : 'o';
+        const lab = f === 'k' ? 'রেখেছি' : f === 'm' ? 'রাখা হয়নি' : 'ওজর: ' + OZOR[f];
+        return `<button type="button" class="fd ${cls}" id="fd${d}" data-act="fastDay" data-arg="${d}" aria-label="${bn(d)} রমাদান, ${lab}">${bn(d)}${f !== 'k' ? `<small>${f === 'm' ? 'বাদ' : OZOR[f]}</small>` : ''}</button>`;
+      }
+      if (d === DAY) return `<div class="fd today" aria-label="আজ, ${bn(d)} রমাদান, রোজা চলছে">${bn(d)}<small>আজ</small></div>`;
+      return `<div class="fd fut" aria-hidden="true">${bn(d)}</div>`;
+    }).join('');
+    const ozorN = st.fasts.filter((f) => f.startsWith('o')).length, missN = st.fasts.filter((f) => f === 'm').length;
+
+    // weekly
+    const wk = [6, 7, 8, 9, 10, 11, 12].map((d) => ({ d, v: d === DAY ? st.todayPages : st.pagesHist[d - 1] }));
+    const tgt = st.quranTarget;
+    const max = Math.max(tgt, ...wk.map((w) => w.v)) * 1.25;
+    const sum = wk.reduce((a, w) => a + w.v, 0);
+    const met = wk.filter((w) => w.v >= tgt).length;
+
+    // dots
+    const HQ = baseTarget(g > 0 ? PAGES : 0);
+    const rows = [
+      { n: 'কুরআন', c: 'var(--q)', h: st.pagesHist.map((v) => v >= HQ), t: st.todayPages >= st.quranTarget },
+      { n: 'সালাত (৫ ওয়াক্ত)', c: 'var(--purple)', h: H.salat.map(Boolean), t: waqtDone() === 5 },
+      { n: 'তারাবিহ', c: 'var(--purple)', h: H.taraweeh.map(Boolean), t: !!st.salat.taraweeh },
+      { n: 'সদকা', c: 'var(--teal)', h: st.pagesHist.map((_, i) => st.sadaqa.some((x) => x.d === i + 1)), t: sadToday() > 0 },
+      { n: 'যিকির', c: 'var(--teal)', h: H.zikr.map(Boolean), t: st.zikr >= st.goals.zikr },
+      { n: 'রোজা', c: 'var(--brown)', h: st.fasts.map((f) => f === 'k'), t: null }
+    ];
+    const dotRow = (r) => {
+      const cnt = r.h.filter(Boolean).length + (r.t ? 1 : 0);
+      const dots = Array.from({ length: DAYS }, (_, i) => {
+        const d = i + 1;
+        if (d < DAY) return `<i class="dot ${r.h[i] ? 'on' : 'off'}"></i>`;
+        if (d === DAY) return `<i class="dot today ${r.t ? 'on' : ''}"></i>`;
+        return '<i class="dot fut"></i>';
+      }).join('');
+      return `<div class="drow" style="--c:${r.c}"><div class="drow-h"><b>${r.n}</b><span>${bn(cnt)}/${bn(r.t === null ? DAY - 1 : DAY)} দিন</span></div>
+        <div class="dots" role="img" aria-label="${r.n}: ${bn(cnt)} দিন পূরণ">${dots}</div></div>`;
+    };
+    const ticks = Array.from({ length: DAYS }, (_, i) => {
+      const d = i + 1;
+      const lab = d === 1 ? '১' : d === DAY ? 'আজ' : d === 21 ? '২১' : d === 30 ? '৩০' : '';
+      return `<span class="${d === DAY ? 'now' : ''}">${lab}</span>`;
+    }).join('');
+
+    const sList = st.sadaqa.map((x, i) => ({ ...x, i })).reverse();
+
+    return `<section class="card" style="margin-top:8px">
+        <div class="hero-head"><h2>মাসের হিসাব</h2><span class="sub">${bn(DAY - 1)} দিন পার · বাকি ${bn(LEFT)} দিন</span></div>
+        ${monthNums()}
+        <div class="stack" style="margin-top:16px">
+          ${g > 0 ? `<div><div class="drow-h"><b>কুরআন</b><span>${bn(totalRead())}/${bn(g)} পৃষ্ঠা</span></div><div class="bar" style="--c:var(--q)"><i style="width:${Math.min(100, totalRead() / g * 100)}%"></i></div></div>` : ''}
+          ${st.goals.sadaqa > 0 ? `<div><div class="drow-h"><b>সদকা</b><span>${money(sadTotal())}/${money(st.goals.sadaqa)}</span></div><div class="bar" style="--c:var(--teal)"><i style="width:${Math.min(100, sadTotal() / st.goals.sadaqa * 100)}%"></i></div></div>` : ''}
+          <div><div class="drow-h"><b>তাহাজ্জুদ</b><span>${bn(tahDone())}/${bn(st.goals.tahajjud)} রাত</span></div><div class="bar" style="--c:var(--purple)"><i style="width:${st.goals.tahajjud ? Math.min(100, tahDone() / st.goals.tahajjud * 100) : 100}%"></i></div></div>
+        </div>
+      </section>
+
+      <div class="sec-h"><h2>সাপ্তাহিক</h2><span>পড়া পৃষ্ঠা, ৬–১২ রমাদান</span></div>
+      <section class="card">
+        <div class="chart" role="img" aria-label="গত ৭ দিনে মোট ${bn(sum)} পৃষ্ঠা, দৈনিক লক্ষ্য ${bn(tgt)}">
+          <div class="plot">
+            ${wk.map((w) => `<div class="bcol ${w.d === DAY ? 'now' : ''}"><span class="v">${bn(w.v)}</span><div class="b ${w.v >= tgt ? 'met' : ''}" style="height:${(w.v / max * 100).toFixed(1)}%"></div></div>`).join('')}
+            <div class="tline" style="bottom:${(tgt / max * 100).toFixed(1)}%"></div>
+            <span class="tlabel" style="bottom:${(tgt / max * 100).toFixed(1)}%;margin-bottom:3px">লক্ষ্য ${bn(tgt)}</span>
+          </div>
+          <div class="blabels">${wk.map((w) => `<span class="${w.d === DAY ? 'now' : ''}">${w.d === DAY ? 'আজ' : bn(w.d)}</span>`).join('')}</div>
+        </div>
+        <div class="chart-sum">
+          <div><b>${bn(sum)}</b>পৃষ্ঠা এ সপ্তাহে</div>
+          <div><b>${bn(Math.round(sum / 7))}</b>দিনে গড়</div>
+          <div><b>${bn(met)}/৭</b>দিন লক্ষ্য পূরণ</div>
+        </div>
+      </section>
+
+      <div class="sec-h"><h2>৩০ দিনের ধারা</h2><span>ভরা = পূরণ, ফাঁকা = বাদ</span></div>
+      <section class="card">${rows.map(dotRow).join('')}<div class="dticks" aria-hidden="true">${ticks}</div></section>
+
+      <div class="sec-h"><h2>রোজা</h2><span>আগের দিনে ট্যাপ করে বদলান</span></div>
+      <section class="card">
+        <div class="fast-grid">${fastCells}</div>
+        <div class="fast-sum">
+          <span><i class="sw" style="background:var(--primary)"></i>রেখেছি <b>${bn(kept())}</b></span>
+          <span><i class="sw" style="background:var(--brown)"></i>ওজর <b>${bn(ozorN)}</b></span>
+          <span><i class="sw" style="background:var(--err)"></i>রাখা হয়নি <b>${bn(missN)}</b></span>
+          <span>কাযা বাকি <b>${bn(kaza())}</b></span>
+        </div>
+      </section>
+
+      <div class="sec-h"><h2>সদকার হিসাব</h2><span>${bn(st.sadaqa.length)}টা এন্ট্রি</span></div>
+      <section class="card sm"><ul class="slist" style="margin:0">${sList.map((x, k) => `<li style="${k === 0 ? 'border-top:0' : ''}"><span class="n">${esc(x.n || 'সদকা')}<small>${x.d === DAY ? 'আজ' : bn(x.d) + ' রমাদান'}</small></span><span class="a">${money(x.a)}</span>${x.d === DAY ? `<button type="button" class="del" data-act="sDel" data-arg="${x.i}" aria-label="${esc(x.n || 'সদকা')} মুছুন">${ic('trash', 'sm')}</button>` : ''}</li>`).join('')}</ul></section>
+      <p class="foot-note">নমুনা ডেটা · ঢাকা</p>`;
+  };
+
+  // ---------- views: goals ----------
+  const vGoals = () => {
+    const g = st.goalPages, G = st.goals;
+    const tarDone = H.taraweeh.filter(Boolean).length, zkDays = H.zikr.filter(Boolean).length;
+    const rows = [
+      { ic: 'book', c: 'q', n: 'কুরআন', v: g > 0 ? `${goalLabel(g)} · দিনে ${bn(st.quranTarget)} পৃষ্ঠা` : 'দিনে ৫ পৃষ্ঠা তিলাওয়াত', s: 'পড়ার সময়: ' + (G.times.map((k) => TIMES[k]).join(', ') || 'ঠিক করা নেই'), p: g > 0 ? totalRead() / g : null, col: 'var(--q)' },
+      { ic: 'mosque', c: 'purple', n: 'তারাবিহ', v: `প্রতি রাতে ${bn(G.taraweeh)} রাকাত`, s: `${bn(tarDone)}/${bn(DAY - 1)} রাত পড়েছেন`, p: tarDone / (DAY - 1), col: 'var(--purple)' },
+      { ic: 'moon', c: 'purple', n: 'তাহাজ্জুদ', v: `মাসে ${bn(G.tahajjud)} রাত`, s: `${bn(tahDone())} রাত হয়েছে`, p: G.tahajjud ? tahDone() / G.tahajjud : null, col: 'var(--purple)' },
+      { ic: 'heart', c: 'teal', n: 'সদকা', v: G.sadaqa > 0 ? `মাসে ${money(G.sadaqa)} · দিনে ${money(st.sadaqaDaily)}` : 'লক্ষ্য নেই', s: `দেওয়া হয়েছে ${money(sadTotal())}`, p: G.sadaqa > 0 ? sadTotal() / G.sadaqa : null, col: 'var(--teal)' },
+      { ic: 'users', c: 'teal', n: 'ইফতার করানো', v: `${bn(G.iftar)} জন`, s: `${bn(st.iftarDone)} জনকে করিয়েছেন`, p: G.iftar ? st.iftarDone / G.iftar : null, col: 'var(--teal)' },
+      { ic: 'beads', c: 'teal', n: 'যিকির', v: `দিনে ${bn(G.zikr)} বার`, s: `${bn(zkDays)}/${bn(DAY - 1)} দিন পূরণ`, p: zkDays / (DAY - 1), col: 'var(--teal)' }
+    ];
+    const sw = (k, t, s) => `<div class="sw-row"><span class="txt">${t}<small>${s}</small></span><button type="button" class="switch" id="rm_${k}" role="switch" aria-checked="${!!st.reminders[k]}" aria-label="${t}" data-act="remind" data-arg="${k}"><i></i></button></div>`;
+    return `<section class="card" style="margin-top:8px">
+        <div class="hero-head"><h2>আপনার লক্ষ্য</h2><span class="sub">সেটআপ ${bn(st.setupDay)} রমাদান</span></div>
+        <p class="sub" style="margin-top:4px">সংখ্যা বদলালে বাকি ${bn(LEFT)} দিনে নিজে থেকে ভাগ হয়ে যাবে।</p>
+        <button class="btn primary block" type="button" id="editGoals" data-act="wizard" style="margin-top:12px">${ic('edit', 'sm')} লক্ষ্য বদলান</button>
+      </section>
+      <div class="sec-h"><h2>মাসের লক্ষ্য</h2><span>এ পর্যন্ত অগ্রগতি</span></div>
+      <section class="card">${rows.map((r) => `<div class="grow"><span class="ico ${r.c}">${ic(r.ic)}</span><div class="gt"><h3>${r.n}</h3><p class="gv">${r.v}</p><p class="gs">${r.s}</p>${r.p !== null ? `<div class="bar" style="--c:${r.col}"><i style="width:${Math.min(100, r.p * 100).toFixed(1)}%"></i></div>` : ''}</div></div>`).join('')}</section>
+
+      <div class="sec-h"><h2>মুখস্থ</h2><span>${MEMO_STEPS[st.memoStep]} পর্যন্ত</span></div>
+      <section class="card">
+        <div class="tgt-head"><span class="ico teal">${ic('book')}</span><div class="tgt-t"><h3>${MEMO[G.memo]}</h3><p>ধাপ বেছে নিন, কোথায় আছেন</p></div>
+          <button class="link" type="button" data-act="toast" data-arg="${G.memo === 'qadr_sura' ? 'কুরআন রিডার খুলবে (ডেমো)' : 'দোয়া মডিউল খুলবে (ডেমো)'}">দেখুন</button></div>
+        <div class="memo-steps" role="group" aria-label="মুখস্থের ধাপ">${MEMO_STEPS.map((m, i) => `<button type="button" id="ms${i}" data-act="memo" data-arg="${i}" aria-pressed="${i <= st.memoStep}">${m}</button>`).join('')}</div>
+      </section>
+
+      <div class="sec-h"><h2>রিমাইন্ডার</h2><span>লক্ষ্য মনে করিয়ে দেবে</span></div>
+      <section class="card">
+        ${sw('sehri', 'সেহরি', `শেষ হওয়ার ৩০ মিনিট আগে (${fmt(T.sehri - 30)})`)}
+        ${sw('iftar', 'ইফতার', `১০ মিনিট আগে (${fmt(T.maghrib - 10)})`)}
+        ${sw('quran', 'কুরআন পড়া', G.times.map((k) => TIMES[k]).join(', ') || 'সময় বেছে নেওয়া হয়নি')}
+      </section>
+      <button class="btn ghost block" type="button" id="resetup" data-act="wizard" style="margin-top:16px">${ic('refresh', 'sm')} নতুন করে সেটআপ</button>
+      <p class="foot-note">নমুনা ডেটা · ঢাকা</p>`;
+  };
+
+  // ---------- render ----------
+  const TABS = [['today', 'আজ', 'today'], ['month', 'মাস', 'chart'], ['goals', 'লক্ষ্য', 'target']];
+  const renderTabs = () => {
+    $('#tabs').innerHTML = TABS.map(([k, n, i]) => `<button type="button" class="tab" role="tab" id="tab_${k}" aria-selected="${st.tab === k}" data-act="tab" data-arg="${k}">${ic(i)}<span>${n}</span></button>`).join('');
+  };
+  const render = () => {
+    const c = $('#content');
+    const sc = c.scrollTop;
+    const fid = document.activeElement && document.activeElement.id;
+    const keepAmt = $('#sAmt') ? $('#sAmt').value : '', keepNote = $('#sNote') ? $('#sNote').value : '';
+    c.innerHTML = st.tab === 'month' ? vMonth() : st.tab === 'goals' ? vGoals() : vToday();
+    renderTabs();
+    c.scrollTop = sc;
+    if ($('#sAmt')) { $('#sAmt').value = keepAmt; $('#sNote').value = keepNote; }
+    if (st.tab === 'today') {
+      const arcs = c.querySelectorAll('.rings .arc');
+      const R = rings();
+      arcs.forEach((a) => a.getBoundingClientRect());
+      requestAnimationFrame(() => {
+        arcs.forEach((a) => {
+          const C = +a.dataset.c, p = +a.dataset.p;
+          a.style.strokeDashoffset = (C * (1 - p)).toFixed(2);
+          a.style.opacity = p > 0 ? '1' : '0';
+        });
+      });
+      prevRing = [R.q, R.s, R.t];
+    }
+    pulseZk = false;
+    if (fid && $('#wizard').hidden) {
+      const el = document.getElementById(fid);
+      if (el && c.contains(el)) el.focus({ preventScroll: true });
+      else if (el && $('#tabs').contains(el)) el.focus({ preventScroll: true });
+    }
+    save();
+  };
+
+  // ---------- sheet ----------
+  let sheetSel = null, lastFocus = null;
+  const openSheet = (html, label) => {
+    lastFocus = document.activeElement;
+    const sh = $('#sheet');
+    sh.innerHTML = '<div class="grab"></div>' + html;
+    sh.setAttribute('aria-label', label || 'শিট');
+    sh.hidden = false; $('#scrim').hidden = false;
+    const f = sh.querySelector('button'); if (f) f.focus({ preventScroll: true });
+  };
+  const closeSheet = () => {
+    $('#sheet').hidden = true; $('#scrim').hidden = true;
+    if (lastFocus && document.body.contains(lastFocus)) lastFocus.focus({ preventScroll: true });
+  };
+  const reduceSheet = () => {
+    const base = st.goalPages, rb = readBefore();
+    const r10 = (v) => Math.round(v / 10) * 10;
+    const opts = [base, r10(base * 0.85), r10(base * 0.7), r10(base * 0.5)].filter((p, i, a) => a.indexOf(p) === i && p - rb > 0);
+    if (sheetSel === null || opts.indexOf(sheetSel) < 0) sheetSel = opts[1] || opts[0];
+    const html = `<h3>লক্ষ্য কমান</h3><p class="lead">এখন পর্যন্ত ${bn(totalRead())} পৃষ্ঠা পড়েছেন। নিচের যেকোনো একটা বেছে নিন — বাকি ${bn(LEFT)} দিনে ভাগ করে দেওয়া হবে।</p>
+      <div role="radiogroup" aria-label="কুরআনের লক্ষ্য">${opts.map((p) => `<button type="button" class="opt" role="radio" aria-checked="${p === sheetSel}" data-act="redSel" data-arg="${p}">
+        <span class="radio"></span><span class="ot"><b>${p % PAGES === 0 ? goalLabel(p) + ' (' + bn(p) + ' পৃষ্ঠা)' : bn(p) + ' পৃষ্ঠা'}${p === base ? ' · এখনকার' : ''}</b><small>প্রায় ${bn(Math.round(p / PAGES * 30))} পারা</small></span>
+        <span class="or">দিনে ${bn(need(p))} পৃ.</span></button>`).join('')}</div>
+      <button type="button" class="btn primary block" data-act="redApply">এই লক্ষ্য রাখুন</button>
+      <p class="sub" style="margin-top:10px;text-align:center">পরে চাইলে আবার বাড়াতে পারবেন।</p>`;
+    if ($('#sheet').hidden) openSheet(html, 'লক্ষ্য কমান');
+    else { $('#sheet').innerHTML = '<div class="grab"></div>' + html; const s = $('#sheet').querySelector('[aria-checked=true]'); if (s) s.focus({ preventScroll: true }); }
+  };
+  const fastSheet = (d) => {
+    const cur = st.fasts[d - 1];
+    const opts = [['k', 'রেখেছি', 'রোজা পূর্ণ হয়েছে'], ['m', 'রাখা হয়নি', 'কাযা হিসাবে যোগ হবে'], ['o1', 'ওজর: অসুস্থতা', 'পরে কাযা করতে হবে'], ['o2', 'ওজর: সফর', 'পরে কাযা করতে হবে'], ['o3', 'ওজর: মাসিক', 'পরে কাযা করতে হবে']];
+    openSheet(`<h3>${bn(d)} রমাদানের রোজা</h3><p class="lead">অবস্থা বেছে নিন</p>
+      <div role="radiogroup" aria-label="রোজার অবস্থা">${opts.map(([k, t, s]) => `<button type="button" class="opt" role="radio" aria-checked="${cur === k}" data-act="fastSet" data-arg="${d}:${k}"><span class="radio"></span><span class="ot"><b>${t}</b><small>${s}</small></span></button>`).join('')}</div>`, 'রোজার অবস্থা');
+  };
+
+  // ---------- wizard ----------
+  let wz = null;
+  const wzNeed = (d) => d.khatm > 0 ? Math.max(0, Math.ceil((PAGES * d.khatm - readBefore()) / LEFT)) : 5;
+  const wzSad = (d) => d.sadaqa > 0 ? Math.ceil(Math.max(0, d.sadaqa - sadBefore()) / LEFT) : 0;
+  const openWizard = () => {
+    const g = st.goalPages;
+    const d = JSON.parse(JSON.stringify(st.goals));
+    d.khatm = g > 0 && g % PAGES === 0 ? Math.min(3, g / PAGES) : (g === 0 ? 0 : d.khatm);
+    wz = { step: 1, d };
+    lastFocus = document.activeElement;
+    $('#wizard').hidden = false;
+    renderWizard();
+    const f = $('#wizard').querySelector('.wz-body button'); if (f) f.focus({ preventScroll: true });
+    if (window.innerWidth < 900) $('#screen').scrollIntoView({ block: 'start' });
+  };
+  const closeWizard = () => {
+    $('#wizard').hidden = true; wz = null;
+    const fb = $('#tab_' + st.tab); if (fb) fb.focus({ preventScroll: true });
+  };
+  const wzStep = () => {
+    const d = wz.d;
+    if (wz.step === 1) {
+      const per = d.times.length ? Math.ceil(wzNeed(d) / d.times.length) : 0;
+      return `<h3>কুরআন</h3><p class="wz-hint">ডিফল্ট সাজানো আছে — চাইলে শুধু “পরের ধাপ” চাপুন।</p>
+        <p class="wz-q">এই রমাদানে কতবার খতম করবেন?</p>
+        <div class="kchips">${[0, 1, 2, 3].map((k) => `<button type="button" class="kchip" id="wk${k}" data-act="wzSet" data-arg="khatm:${k}" aria-pressed="${d.khatm === k}"><b>${bn(k)}</b><small>${k === 0 ? 'শুধু পড়া' : 'দিনে ' + bn(wzNeed({ khatm: k })) + ' পৃ.'}</small></button>`).join('')}</div>
+        <p class="wz-hint">${d.khatm > 0 ? `আগে পড়া <b>${bn(readBefore())} পৃষ্ঠা</b> ধরে বাকি ${bn(LEFT)} দিনের হিসাব।` : 'খতমের চাপ ছাড়া দিনে ৫ পৃষ্ঠা তিলাওয়াতের লক্ষ্য থাকবে।'}</p>
+        <p class="wz-q">কখন পড়বেন? (একাধিক বাছতে পারেন)</p>
+        <div class="chips">${Object.keys(TIMES).map((k) => `<button type="button" class="chip" id="wt_${k}" data-act="wzTime" data-arg="${k}" aria-pressed="${d.times.indexOf(k) >= 0}">${d.times.indexOf(k) >= 0 ? ic('check', 'sm') : ''}${TIMES[k]}</button>`).join('')}</div>
+        <p class="wz-hint">${d.times.length ? `প্রতি বৈঠকে প্রায় <b>${bn(per)} পৃষ্ঠা</b>। এই সময়ে রিমাইন্ডার যাবে।` : '<span style="color:var(--err)">অন্তত একটা সময় বেছে নিন।</span>'}</p>
+        <div class="verse"><p class="ar">شَهْرُ رَمَضَانَ الَّذِي أُنزِلَ فِيهِ الْقُرْآنُ هُدًى لِّلنَّاسِ</p><p>“রমাদান মাস, যে মাসে কুরআন নাজিল হয়েছে মানুষের জন্য হিদায়াত হিসেবে।”</p><small>সূরা বাকারা ২:১৮৫</small></div>`;
+    }
+    if (wz.step === 2) {
+      return `<h3>সালাত</h3>
+        <p class="wz-q">তারাবিহ কত রাকাত পড়বেন?</p>
+        <div class="kchips" style="grid-template-columns:repeat(2,1fr)">${[8, 20].map((k) => `<button type="button" class="kchip" id="wr${k}" data-act="wzSet" data-arg="taraweeh:${k}" aria-pressed="${d.taraweeh === k}"><b>${bn(k)}</b><small>রাকাত</small></button>`).join('')}</div>
+        <p class="wz-q">তাহাজ্জুদ কত রাত পড়ার লক্ষ্য?</p>
+        <div class="range-wrap"><input type="range" id="wzTah" min="0" max="30" step="1" value="${d.tahajjud}" aria-label="তাহাজ্জুদের রাত সংখ্যা"><span class="range-val" id="wzTahVal">${bn(d.tahajjud)} রাত</span></div>
+        <div class="rticks" aria-hidden="true"><span>০</span><span>১০</span><span>২০</span><span>৩০</span></div>
+        <p class="wz-hint">এ পর্যন্ত <b>${bn(st.tahajjudDone)} রাত</b> হয়েছে। শেষ দশকের বিজোড় ৫ রাত (২১, ২৩, ২৫, ২৭, ২৯) দিয়ে শুরু করা সহজ।</p>
+        <div class="verse"><p>“যে ঈমানের সাথে ও সওয়াবের আশায় রমাদানের রাতে নামাজে দাঁড়ায়, তার আগের গুনাহ মাফ করে দেওয়া হয়।”</p><small>সহিহ বুখারি ৩৭</small></div>`;
+    }
+    if (wz.step === 3) {
+      return `<h3>সদকা</h3>
+        <p class="wz-q">এই মাসে কত টাকা সদকা করবেন?</p>
+        <label class="field money"><input id="wzSad" type="text" inputmode="numeric" autocomplete="off" value="${d.sadaqa ? bn(d.sadaqa) : ''}" aria-label="মাসের সদকার লক্ষ্য (টাকা)" placeholder="যেমন ৫০০০"></label>
+        <div class="chips" style="margin-top:10px">${[1000, 5000, 10000].map((v) => `<button type="button" class="chip" id="wp${v}" data-act="wzSet" data-arg="sadaqa:${v}" aria-pressed="${d.sadaqa === v}">${money(v)}</button>`).join('')}</div>
+        <p class="wz-hint" id="wzSadHint">${sadHint(d)}</p>
+        <p class="wz-q">কতজনকে ইফতার করাবেন?</p>
+        <div class="tgt-ctrl"><div class="stepper" role="group" aria-label="ইফতার করানোর লক্ষ্য">
+          <button type="button" id="wiMinus" data-act="wzIftar" data-arg="-1" aria-label="একজন কমান" ${d.iftar <= 0 ? 'disabled' : ''}>${ic('minus')}</button>
+          <output>${bn(d.iftar)} জন</output>
+          <button type="button" id="wiPlus" data-act="wzIftar" data-arg="1" aria-label="একজন বাড়ান">${ic('plus')}</button></div>
+          <span class="sub">এ পর্যন্ত ${bn(st.iftarDone)} জন</span></div>
+        <div class="verse"><p>“যে রোজাদারকে ইফতার করায়, সে রোজাদারের সমান সওয়াব পায়, আর রোজাদারের সওয়াব একটুও কমে না।”</p><small>জামে তিরমিজি ৮০৭</small></div>`;
+    }
+    if (wz.step === 4) {
+      return `<h3>যিকির ও মুখস্থ</h3>
+        <p class="wz-q">দিনে কতবার যিকির করবেন?</p>
+        <div class="kchips" style="grid-template-columns:repeat(3,1fr)">${[33, 100, 300].map((k) => `<button type="button" class="kchip" id="wz${k}" data-act="wzSet" data-arg="zikr:${k}" aria-pressed="${d.zikr === k}"><b>${bn(k)}</b><small>বার</small></button>`).join('')}</div>
+        <p class="wz-hint">সুবহানাল্লাহ, আলহামদুলিল্লাহ, আল্লাহু আকবার — যেকোনোটা দিয়ে গোনা যাবে।</p>
+        <p class="wz-q">রমাদানে কী মুখস্থ করবেন?</p>
+        <div class="chips">${Object.keys(MEMO).map((k) => `<button type="button" class="chip" id="wm_${k}" data-act="wzSet" data-arg="memo:${k}" aria-pressed="${d.memo === k}">${MEMO[k]}</button>`).join('')}</div>
+        <p class="wz-hint">পড়া → অর্থ বোঝা → মুখস্থ, এই তিন ধাপে অগ্রগতি দেখাবে।</p>`;
+    }
+    // summary
+    const n = wzNeed(d), sd = wzSad(d);
+    const head = [d.khatm > 0 ? `প্রতিদিন ${bn(n)} পৃষ্ঠা` : 'প্রতিদিন ৫ পৃষ্ঠা তিলাওয়াত', `${bn(d.taraweeh)} রাকাত তারাবিহ`, d.sadaqa > 0 ? `দিনে ${bn(sd)} টাকা সদকা` : null].filter(Boolean).join(' · ');
+    const per = d.times.length ? Math.ceil(n / d.times.length) : n;
+    const row = (i, c, t, s) => `<div class="sum-row"><span class="ico ${c}">${ic(i)}</span><div><b>${t}</b><span>${s}</span></div></div>`;
+    return `<h3>আপনার প্ল্যান</h3>
+      <div class="sum-head"><small>আজ ${bn(DAY)} রমাদান থেকে বাকি ${bn(LEFT)} দিনের হিসাব</small><p>${head}</p></div>
+      <div class="card sum-list">
+        ${row('book', 'q', d.khatm > 0 ? `${d.khatm === 1 ? 'খতম' : bn(d.khatm) + ' খতম'} · দিনে ${bn(n)} পৃষ্ঠা` : 'দিনে ৫ পৃষ্ঠা তিলাওয়াত', d.times.map((k) => `${TIMES[k]} ${bn(per)}`).join(' · ') + ' পৃষ্ঠা')}
+        ${row('mosque', 'purple', `তারাবিহ ${bn(d.taraweeh)} রাকাত · তাহাজ্জুদ ${bn(d.tahajjud)} রাত`, `এ পর্যন্ত তাহাজ্জুদ ${bn(st.tahajjudDone)} রাত`)}
+        ${row('heart', 'teal', d.sadaqa > 0 ? `সদকা ${money(d.sadaqa)} · দিনে ${money(sd)}` : 'সদকার লক্ষ্য নেই', `এ পর্যন্ত ${money(sadBefore())} দেওয়া হয়েছে · ${bn(d.iftar)} জনকে ইফতার`)}
+        ${row('beads', 'teal', `দিনে ${bn(d.zikr)} বার যিকির`, `মুখস্থ: ${MEMO[d.memo]}`)}
+      </div>
+      <p class="wz-hint" style="margin-top:12px">পিছিয়ে পড়লে অ্যাপ নিজেই বাকি দিনে নতুন করে ভাগ করে দেখাবে।</p>`;
+  };
+  const sadHint = (d) => d.sadaqa > 0
+    ? `এ পর্যন্ত <b>${money(sadBefore())}</b> দিয়েছেন। বাকি ${bn(LEFT)} দিনে দিনে প্রায় <b>${money(wzSad(d))}</b>।`
+    : 'খালি রাখলে সদকার লক্ষ্য থাকবে না।';
+  const renderWizard = () => {
+    const s = wz.step, last = s === 5;
+    const fid = document.activeElement && document.activeElement.id;
+    const bodyScroll = $('#wzBody') ? $('#wzBody').scrollTop : 0;
+    const okNext = !(s === 1 && wz.d.times.length === 0);
+    $('#wizard').innerHTML = `<div class="wz-bar"><button type="button" class="icon-btn" data-act="wzClose" aria-label="উইজার্ড বন্ধ করুন">${ic('close')}</button><h2>লক্ষ্য ঠিক করুন</h2><span class="wz-count">${last ? 'সারাংশ' : 'ধাপ ' + bn(s) + '/৪'}</span></div>
+      <div class="wz-dots" aria-hidden="true">${[1, 2, 3, 4].map((i) => `<i class="${i === s ? 'cur' : i < s ? 'done' : ''}"></i>`).join('')}</div>
+      <div class="wz-body" id="wzBody">${wzStep()}</div>
+      <div class="wz-foot">
+        <button type="button" class="btn ghost" id="wzBack" data-act="wzBack">${s === 1 ? 'বাতিল' : 'পেছনে'}</button>
+        <button type="button" class="btn primary" id="wzNext" data-act="${last ? 'wzDone' : 'wzNext'}" ${okNext ? '' : 'disabled'}>${last ? 'প্ল্যান শুরু করুন' : s === 4 ? 'প্ল্যান দেখুন' : 'পরের ধাপ'}</button>
+      </div>`;
+    const b = $('#wzBody');
+    if (b) b.scrollTop = bodyScroll;
+    if (fid) { const el = document.getElementById(fid); if (el && $('#wizard').contains(el)) el.focus({ preventScroll: true }); }
+  };
+  const wzGo = (step) => {
+    wz.step = step;
+    renderWizard();
+    $('#wzBody').scrollTop = 0;
+    const h = $('#wzNext'); if (h && !h.disabled) h.focus({ preventScroll: true });
+  };
+  const wzDone = () => {
+    const d = wz.d;
+    st.goals = d;
+    st.goalPages = d.khatm * PAGES;
+    st.quranTarget = wzNeed(d);
+    st.sadaqaDaily = wzSad(d);
+    st.planFromToday = true; st.prev = null; st.setupDay = DAY;
+    st.tab = 'today';
+    closeWizard();
+    render();
+    $('#content').scrollTop = 0;
+    showMessage('প্ল্যান চালু হলো');
+  };
+
+  // ---------- actions ----------
+  const act = (a, arg, el) => {
+    switch (a) {
+      case 'tab': st.tab = arg; render(); $('#content').scrollTop = 0; break;
+      case 'q': {
+        const before = st.todayPages;
+        st.todayPages = clamp(st.todayPages + (+arg), 0, PAGES);
+        render();
+        if (before < st.quranTarget && st.todayPages >= st.quranTarget) showMessage('আজকের কুরআন টার্গেট পূরণ হলো');
+        break;
+      }
+      case 'salat': st.salat[arg] = !st.salat[arg]; render(); if (salatDone() === 6 && st.salat[arg]) showMessage('আজকের সব সালাত টিক হলো'); break;
+      case 'tah': st.tahajjudTonight = !st.tahajjudTonight; render(); break;
+      case 'sPreset': { const i = $('#sAmt'); if (i) { i.value = bn(arg); i.focus(); } break; }
+      case 'sAdd': {
+        const i = $('#sAmt'), n = $('#sNote');
+        const v = parseInt(toEn(i.value).replace(/[^0-9]/g, ''), 10);
+        if (!v || v <= 0) { showMessage('টাকার পরিমাণ লিখুন'); i.focus(); break; }
+        if (v > 1000000) { showMessage('পরিমাণটা আরেকবার দেখুন'); i.focus(); break; }
+        st.sadaqa.push({ d: DAY, a: v, n: (n.value || '').trim().slice(0, 40) });
+        i.value = ''; n.value = '';
+        render();
+        showMessage(money(v) + ' সদকা যোগ হলো');
+        break;
+      }
+      case 'sDel': { const x = st.sadaqa[+arg]; if (x && x.d === DAY) { st.sadaqa.splice(+arg, 1); render(); showMessage(money(x.a) + ' মুছে ফেলা হলো'); } break; }
+      case 'iftar': st.iftarDone = clamp(st.iftarDone + (+arg), 0, 999); render(); break;
+      case 'zk': {
+        const tg = st.goals.zikr;
+        st.zikr += 1; pulseZk = true; render();
+        if (st.zikr === tg) showMessage('আজকের যিকির লক্ষ্য পূরণ হলো');
+        break;
+      }
+      case 'zkName': st.zikrName = ZIKR[+arg]; render(); break;
+      case 'zkReset': st.zikr = 0; render(); showMessage('যিকির শূন্য করা হলো'); break;
+      case 'replan': {
+        st.prev = { t: st.quranTarget, g: st.goalPages };
+        st.quranTarget = need(st.goalPages);
+        render();
+        showMessage('আজ থেকে দিনে ' + bn(st.quranTarget) + ' পৃষ্ঠা');
+        const u = $('#undoPlan'); if (u) u.focus({ preventScroll: true });
+        break;
+      }
+      case 'reduce': sheetSel = null; reduceSheet(); break;
+      case 'redSel': sheetSel = +arg; reduceSheet(); break;
+      case 'redApply': {
+        st.prev = { t: st.quranTarget, g: st.goalPages };
+        st.goalPages = sheetSel; st.quranTarget = need(sheetSel);
+        closeSheet(); render();
+        showMessage(`লক্ষ্য ${bn(sheetSel)} পৃষ্ঠা · দিনে ${bn(st.quranTarget)} পৃষ্ঠা`);
+        break;
+      }
+      case 'undoPlan': if (st.prev) { st.quranTarget = st.prev.t; st.goalPages = st.prev.g; st.prev = null; render(); showMessage('আগের হিসাবে ফিরে গেছে'); } break;
+      case 'fastDay': fastSheet(+arg); break;
+      case 'fastSet': {
+        const [d, k] = arg.split(':');
+        st.fasts[+d - 1] = k; closeSheet(); render();
+        showMessage(`${bn(d)} রমাদান: ${k === 'k' ? 'রেখেছি' : k === 'm' ? 'রাখা হয়নি' : 'ওজর — ' + OZOR[k]}`);
+        break;
+      }
+      case 'memo': st.memoStep = +arg; render(); if (+arg === 2) showMessage('মাশাআল্লাহ, মুখস্থ হয়েছে'); break;
+      case 'remind': st.reminders[arg] = !st.reminders[arg]; render(); showMessage(st.reminders[arg] ? 'রিমাইন্ডার চালু' : 'রিমাইন্ডার বন্ধ'); break;
+      case 'closeSheet': closeSheet(); break;
+      case 'toast': showMessage(arg); break;
+      case 'back': showMessage('আগের স্ক্রিনে ফিরবে (ডেমো)'); break;
+      case 'info': $('#notes').scrollIntoView({ behavior: 'smooth', block: 'start' }); break;
+      case 'reset':
+        st = defaults(); prevRing = null; wz = null;
+        $('#wizard').hidden = true; $('#sheet').hidden = true; $('#scrim').hidden = true;
+        render(); $('#content').scrollTop = 0;
+        showMessage('ডেমো শুরুর অবস্থায় ফিরেছে');
+        break;
+      case 'wizard': $('#sheet').hidden = true; $('#scrim').hidden = true; openWizard(); break;
+      case 'wzClose': closeWizard(); showMessage('কোনো বদল হয়নি'); break;
+      case 'wzBack': if (wz.step === 1) { closeWizard(); showMessage('কোনো বদল হয়নি'); } else wzGo(wz.step - 1); break;
+      case 'wzNext': if (!(wz.step === 1 && wz.d.times.length === 0)) wzGo(wz.step + 1); break;
+      case 'wzDone': wzDone(); break;
+      case 'wzSet': {
+        const [k, v] = arg.split(':');
+        wz.d[k] = k === 'memo' ? v : +v;
+        renderWizard();
+        break;
+      }
+      case 'wzTime': {
+        const t = wz.d.times, i = t.indexOf(arg);
+        if (i >= 0) t.splice(i, 1); else t.push(arg);
+        wz.d.times = Object.keys(TIMES).filter((k) => t.indexOf(k) >= 0);
+        renderWizard();
+        break;
+      }
+      case 'wzIftar': wz.d.iftar = clamp(wz.d.iftar + (+arg), 0, 100); renderWizard(); break;
+      default: break;
+    }
+  };
+
+  document.addEventListener('click', (e) => {
+    const el = e.target.closest('[data-act]');
+    if (!el || el.disabled) return;
+    act(el.dataset.act, el.dataset.arg, el);
+  });
+  document.addEventListener('input', (e) => {
+    const t = e.target;
+    if (!wz) return;
+    if (t.id === 'wzTah') { wz.d.tahajjud = +t.value; $('#wzTahVal').textContent = bn(t.value) + ' রাত'; }
+    if (t.id === 'wzSad') {
+      const v = parseInt(toEn(t.value).replace(/[^0-9]/g, ''), 10);
+      wz.d.sadaqa = v > 0 ? Math.min(v, 10000000) : 0;
+      $('#wzSadHint').innerHTML = sadHint(wz.d);
+      document.querySelectorAll('[id^="wp"]').forEach((b) => b.setAttribute('aria-pressed', String(+b.id.slice(2) === wz.d.sadaqa)));
+    }
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && (e.target.id === 'sAmt' || e.target.id === 'sNote')) { e.preventDefault(); act('sAdd'); }
+    if (e.key === 'Escape') {
+      if (!$('#sheet').hidden) closeSheet();
+      else if (wz) { closeWizard(); }
+    }
+  });
+
+  renderStrip();
+  render();
+  setInterval(tick, 1000);
+}
+</script>
+</body>
+</html>

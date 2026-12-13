@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>চাঁদের খাতা রমাদান প্ল্যানার</title>
+<meta name="claude:search" content="রমাদান প্ল্যানারের একটা ডিজাইন ডেমো, যেখানে পুরো মাস একটা হিজরি ক্যালেন্ডারে দেখা যায়: প্রতিদিনের চাঁদের কলা আর রোজার অবস্থা। দিনে ট্যাপ করলে রোজা, সালাত, মুড, জার্নাল আর কুরআন পড়ার খাতা খোলে। কাযা হিসাব, শেষ দশকের রাতের প্ল্যান আর ঈদের ফিতরা হিসাবের আলাদা ট্যাব আছে। রাতের আকাশের মতো গাঢ় হেডার, One Ummah অ্যাপের সবুজ রঙে।">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --primary:#288061;
+  --primary-ink:light-dark(#288061,#5BB892);
+  --t10:light-dark(#EAF2EF,#12261E);
+  --t20:light-dark(#D4E6DF,#183127);
+  --t50:light-dark(#94C0B0,#144031);
+  --bg:light-dark(#F4F4F4,#0C0C14);
+  --card:light-dark(#FFFFFF,#1C1C28);
+  --title:light-dark(#282E29,#FFFFFF);
+  --sub:light-dark(#686D69,#8A8AA0);
+  --border:light-dark(#D4E6DF,#2A2A38);
+  --line:light-dark(#E6ECE9,#2A2A38);
+  --err:light-dark(#E53935,#FF7A7A);
+  --err-t:light-dark(#FDECEA,#2E1A20);
+  --amber:light-dark(#C26A00,#F2B04A);
+  --amber-t:light-dark(#FFF4E2,#2B2216);
+  --gold:light-dark(#B07D12,#F1DFA0);
+  --ml:light-dark(#CFA23A,#F1DFA0);
+  --md:light-dark(#E7E7EE,#32324A);
+  --h0:light-dark(#EEF1F0,#23232F);
+  --h1:light-dark(#D4E6DF,#183127);
+  --h2:light-dark(#94C0B0,#1D5240);
+  --h3:light-dark(#57A084,#226A51);
+  --h4:#288061;
+  --page:light-dark(#EAF2EF,#101018);
+  --band:light-dark(#10132A,#151831);
+  --shadow:light-dark(0 1px 3px rgba(0,0,0,.10),0 0 0 1px #2A2A38);
+  --bn:'Hind Siliguri','Noto Sans Bengali','Poppins',system-ui,sans-serif;
+  --ar:'Amiri','Noto Naskh Arabic','Times New Roman',serif;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--page);color:var(--title);font-family:var(--bn);font-size:15px;line-height:1.5;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+button,input,textarea{-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--primary-ink);outline-offset:2px}
+h1,h2,h3,p{margin:0}
+.ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ico.sm{width:18px;height:18px}
+
+/* ---------- page layout ---------- */
+.page{min-height:100%;display:flex;justify-content:center;align-items:flex-start;gap:48px;padding:32px 24px}
+.phone{flex:none;width:406px;height:860px;padding:8px;border-radius:52px;background:#15151d;box-shadow:0 0 0 1px light-dark(#c9d6d1,#2A2A38),0 18px 40px rgba(0,0,0,.18)}
+.screen{position:relative;width:390px;height:844px;border-radius:44px;overflow:hidden;overflow:clip;background:var(--bg);display:flex;flex-direction:column}
+.statusbar{height:44px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 28px 0 34px;font-family:'Poppins',var(--bn);font-size:15px;font-weight:600;background:var(--bg)}
+.statusbar .sb{display:flex;gap:6px;align-items:center}
+.appbar{flex:none;height:56px;display:flex;align-items:center;gap:4px;padding:0 6px;background:var(--bg);border-bottom:1px solid var(--border)}
+.appbar h1{font-size:18px;font-weight:700;flex:1;padding-left:2px}
+.ibtn{width:44px;height:44px;border:0;background:transparent;border-radius:22px;display:inline-flex;align-items:center;justify-content:center;color:var(--title)}
+.ibtn:active{background:var(--t10)}
+.only-narrow{display:none}
+.content{flex:1;overflow-y:auto;overflow-x:hidden;padding:12px 14px 24px;overscroll-behavior:contain}
+.panel{display:flex;flex-direction:column;gap:14px}
+.panel[hidden]{display:none}
+.tabbar{flex:none;display:grid;grid-template-columns:repeat(4,1fr);background:var(--card);border-top:1px solid var(--border);padding:4px 4px 10px}
+.tab{border:0;background:transparent;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--sub);font-size:13px;font-weight:500;border-radius:12px}
+.tab[aria-selected=true]{color:var(--primary-ink);font-weight:700}
+.tab[aria-selected=true] .tab-ic{background:var(--t10)}
+.tab-ic{width:52px;height:28px;border-radius:14px;display:flex;align-items:center;justify-content:center}
+
+/* ---------- common ---------- */
+.card{background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:14px}
+.card.sm{border-radius:12px}
+.card-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:10px}
+.card-h h2,.h2{font-size:17px;font-weight:700}
+.muted{color:var(--sub)}
+.small{font-size:13px}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:20px;padding:2px 10px;font-size:13px;font-weight:500;border:1px solid var(--border);color:var(--sub);background:transparent;white-space:nowrap}
+.link{border:0;background:transparent;color:var(--primary-ink);font-weight:600;padding:10px 0;min-height:44px;display:inline-flex;align-items:center;gap:4px}
+.btn{min-height:48px;border-radius:8px;border:0;padding:0 18px;font-weight:600;font-size:16px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.pri{background:var(--primary);color:#fff}
+.btn.out{background:transparent;border:1.5px solid var(--primary);color:var(--primary-ink)}
+.foot-note{text-align:center;font-size:13px;color:var(--sub);padding:4px 0 8px}
+.ar{font-family:var(--ar);direction:rtl;text-align:right;font-size:24px;line-height:1.9;color:var(--title)}
+.ref{font-size:13px;color:var(--sub)}
+
+/* ---------- night band ---------- */
+.band{position:relative;overflow:hidden;background:var(--band);color:#fff;border-radius:16px;padding:16px 16px 14px;border:1px solid light-dark(transparent,#2A2A38)}
+.band .sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.band .cres{position:absolute;top:10px;right:14px;width:74px;height:74px}
+.band-top{position:relative;padding-right:84px}
+.band h2{font-size:24px;font-weight:700;line-height:1.25}
+.band .greg{font-size:14px;color:#B9BCD6}
+.sumrow{position:relative;display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.sum{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:3px 10px;border-radius:20px;background:rgba(255,255,255,.08);color:#E9EAF5}
+.sum i{width:9px;height:9px;border-radius:5px;display:inline-block}
+.today-strip{position:relative;margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.12);display:flex;align-items:center;gap:10px}
+.ts-main{flex:1}
+.ts-main .ts-d{font-size:15px;font-weight:600}
+.ts-main .ts-t{font-size:13px;color:#B9BCD6}
+.cd{text-align:right}
+.cd .cd-l{font-size:13px;color:#B9BCD6}
+.cd .cd-v{font-size:20px;font-weight:700;letter-spacing:.02em;font-variant-numeric:tabular-nums;color:#F1DFA0}
+.band .btn-night{margin-top:12px;width:100%;min-height:44px;border-radius:8px;border:0;background:#F1DFA0;color:#141631;font-weight:700;font-size:15px;display:flex;align-items:center;justify-content:center;gap:8px;position:relative}
+
+/* ---------- calendar grid ---------- */
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.wd{text-align:center;font-size:13px;color:var(--sub);font-weight:500;padding-bottom:2px}
+.cell{position:relative;min-height:64px;border-radius:10px;background:var(--card);border:1.5px solid var(--line);color:var(--title);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:5px 0 4px;--mlc:var(--ml);--mdc:var(--md)}
+.cell .moon{width:14px;height:14px;margin-bottom:1px}
+.mn-l{fill:var(--mlc,var(--ml))}
+.mn-d{fill:var(--mdc,var(--md))}
+.cell .hn{font-size:16px;font-weight:700;line-height:1.1}
+.cell .gd{font-size:13px;color:var(--sub);line-height:1.15;white-space:nowrap;overflow:hidden;max-width:100%}
+.cell .star{position:absolute;top:3px;right:3px;width:10px;height:10px;color:var(--gold)}
+.cell.kept{background:var(--primary);border-color:var(--primary);color:#fff;--mlc:#fff;--mdc:rgba(255,255,255,.28)}
+.cell.kept .gd{color:rgba(255,255,255,.85)}
+.cell.kept .star{color:#fff}
+.cell.ozor{background:var(--amber-t);border:2px solid var(--amber)}
+.cell.missed{background:var(--err-t);border:2px solid var(--err)}
+.cell.future{background:transparent;border:1.5px dashed var(--line);color:var(--sub)}
+.cell.future .hn{font-weight:600}
+.cell.today{border:3px solid var(--primary)}
+.cell.today.kept{box-shadow:inset 0 0 0 2px var(--card)}
+.cell:active{transform:scale(.96)}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.legend .chip i{width:12px;height:12px;border-radius:4px;display:inline-block;flex:none}
+.lg-kept{background:var(--primary)}
+.lg-ozor{border:2px solid var(--amber);background:var(--amber-t)}
+.lg-missed{border:2px solid var(--err);background:var(--err-t)}
+.lg-today{border:3px solid var(--primary)}
+.lg-fut{border:1.5px dashed var(--sub)}
+
+/* heatmap */
+.heat{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;align-items:center}
+.heat .hl{font-size:13px;color:var(--sub);white-space:nowrap}
+.hrow{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
+.sq{aspect-ratio:1;border-radius:4px;background:var(--h0)}
+.sq.l1{background:var(--h1)}.sq.l2{background:var(--h2)}.sq.l3{background:var(--h3)}.sq.l4{background:var(--h4)}
+.sq.fut{background:transparent;border:1.5px dashed var(--line)}
+.sq.td{outline:2px solid var(--title);outline-offset:1px}
+.heat-lg{display:flex;align-items:center;justify-content:flex-end;gap:4px;margin-top:10px;font-size:13px;color:var(--sub)}
+.heat-lg .sq{width:12px;height:12px;aspect-ratio:auto}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.stat{background:var(--t10);border-radius:12px;padding:8px 10px}
+.stat b{display:block;font-size:17px;font-weight:700;color:var(--primary-ink)}
+.stat span{font-size:13px;color:var(--sub)}
+
+/* ---------- bottom sheet ---------- */
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.45);opacity:0;visibility:hidden;transition:opacity .2s;z-index:20}
+.scrim.show{opacity:1;visibility:visible}
+.sheet{position:absolute;left:0;right:0;bottom:0;max-height:90%;background:var(--card);border-radius:20px 20px 0 0;z-index:21;display:flex;flex-direction:column;transform:translateY(105%);visibility:hidden;transition:transform .25s ease,visibility .25s}
+.sheet.show{transform:none;visibility:visible}
+.grab{width:40px;height:4px;border-radius:2px;background:var(--border);margin:8px auto 0;flex:none}
+.sh-head{display:flex;align-items:center;gap:10px;padding:8px 8px 10px 16px;border-bottom:1px solid var(--line);flex:none}
+.sh-head .moonbig{width:36px;height:36px;flex:none}
+.sh-head .tt{flex:1}
+.sh-head h2{font-size:17px;font-weight:700}
+.sh-head p{font-size:13px;color:var(--sub)}
+.sh-body{overflow-y:auto;padding:12px 16px 16px;display:flex;flex-direction:column;gap:16px;overscroll-behavior:contain}
+.sh-foot{flex:none;padding:10px 16px 16px;border-top:1px solid var(--line);display:flex;gap:10px}
+.sh-foot .btn{flex:1}
+.sec-t{font-size:15px;font-weight:600;margin-bottom:8px}
+.times{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tbox{background:var(--t10);border-radius:12px;padding:8px 12px;display:flex;align-items:center;gap:10px}
+.tbox svg{color:var(--primary-ink)}
+.tbox span{display:block;font-size:13px;color:var(--sub);line-height:1.2}
+.tbox b{font-size:17px;font-weight:700}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.segb{min-height:44px;border-radius:20px;border:1.5px solid var(--border);background:transparent;font-weight:600;font-size:15px;color:var(--title);padding:0 6px;display:flex;align-items:center;justify-content:center;gap:6px}
+.segb[aria-checked=true].kept{background:var(--primary);border-color:var(--primary);color:#fff}
+.segb[aria-checked=true].missed{background:var(--err-t);border-color:var(--err);color:var(--err)}
+.segb[aria-checked=true].ozor{background:var(--amber-t);border-color:var(--amber);color:var(--amber)}
+.subseg{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;padding:10px;border-radius:12px;background:var(--amber-t)}
+.subseg .lbl{width:100%;font-size:13px;color:var(--sub)}
+.subb{min-height:44px;border-radius:20px;border:1.5px solid var(--border);background:var(--card);padding:0 14px;font-size:15px;font-weight:500;color:var(--title)}
+.subb[aria-checked=true]{border-color:var(--amber);color:var(--amber);font-weight:700}
+.salg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.salb{min-height:52px;border-radius:12px;border:1.5px solid var(--border);background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px;font-weight:600;color:var(--title);padding:4px 2px}
+.salb .box{width:20px;height:20px;border-radius:6px;border:1.5px solid var(--sub);display:flex;align-items:center;justify-content:center;color:#fff}
+.salb[aria-checked=true]{background:var(--t10);border-color:var(--primary)}
+.salb[aria-checked=true] .box{background:var(--primary);border-color:var(--primary)}
+.salb .box svg{width:14px;height:14px;stroke-width:2.4;opacity:0}
+.salb[aria-checked=true] .box svg{opacity:1}
+.moods{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.mood{min-height:64px;border:1.5px solid transparent;border-radius:12px;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px;color:var(--sub);padding:4px 0}
+.mood svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.mood[aria-checked=true]{background:var(--t10);border-color:var(--primary);color:var(--primary-ink);font-weight:600}
+textarea,.inp{width:100%;font:inherit;font-size:16px;color:var(--title);background:var(--bg);border:1.5px solid var(--border);border-radius:12px;padding:10px 12px}
+textarea{min-height:84px;resize:vertical}
+textarea:focus,.inp:focus{outline:none;border-color:var(--primary)}
+.pages{display:flex;align-items:center;gap:10px}
+.pages .inp{width:110px}
+.notice{display:flex;gap:10px;align-items:flex-start;background:var(--t10);border-radius:12px;padding:10px 12px;font-size:14px}
+.notice svg{color:var(--primary-ink);margin-top:2px}
+.odd-tag{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--gold);background:var(--band);border-radius:20px;padding:3px 10px;color:#F1DFA0;align-self:flex-start}
+
+/* ---------- qaza ---------- */
+.qz-top{display:flex;align-items:center;gap:14px}
+.qz-num{width:72px;height:72px;border-radius:36px;border:3px solid var(--amber);display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none;background:var(--amber-t)}
+.qz-num b{font-size:26px;line-height:1;color:var(--amber)}
+.qz-num span{font-size:13px;color:var(--sub)}
+.qz-num.zero{border-color:var(--primary);background:var(--t10)}
+.qz-num.zero b{color:var(--primary-ink)}
+.qitem{display:flex;flex-direction:column;gap:10px}
+.qitem+.qitem{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+.qi-h{display:flex;align-items:center;gap:10px}
+.qi-h .moon{width:28px;height:28px;flex:none}
+.qi-h .tt{flex:1}
+.qi-h b{font-size:15px}
+.reason{font-size:13px;font-weight:600;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.reason.ozor{color:var(--amber);background:var(--amber-t)}
+.reason.missed{color:var(--err);background:var(--err-t)}
+.reason.done{color:var(--primary-ink);background:var(--t10)}
+.qi-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.qi-row label{font-size:13px;color:var(--sub);width:100%}
+.qi-row .inp{flex:1 1 150px;min-height:44px}
+.qbtn{min-height:44px;border-radius:8px;padding:0 12px;border:1.5px solid var(--primary);background:transparent;color:var(--primary-ink);font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:6px;flex:1 1 150px;justify-content:center}
+.qbtn[aria-pressed=true]{background:var(--primary);color:#fff}
+.empty{text-align:center;padding:18px 8px;color:var(--sub)}
+
+/* ---------- last ten ---------- */
+.verse{background:var(--band);color:#fff;border-radius:16px;padding:16px;position:relative;overflow:hidden;border:1px solid light-dark(transparent,#2A2A38)}
+.verse .ar{color:#F1DFA0;font-size:26px}
+.verse p{font-size:15px;color:#E9EAF5}
+.verse .ref{color:#B9BCD6}
+.verse .sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.verse>*{position:relative}
+.dua .pr{font-size:14px;color:var(--sub);margin-top:6px}
+.dua .mn{font-size:15px;margin-top:4px}
+.switch-row{display:flex;align-items:center;gap:12px;min-height:44px}
+.switch-row .tt{flex:1}
+.switch{width:52px;height:32px;border-radius:16px;border:0;background:var(--border);position:relative;flex:none;padding:0}
+.switch::after{content:"";position:absolute;top:4px;left:4px;width:24px;height:24px;border-radius:12px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:left .2s}
+.switch[aria-checked=true]{background:var(--primary)}
+.switch[aria-checked=true]::after{left:24px}
+.chk{width:100%;min-height:44px;display:flex;align-items:center;gap:12px;border:0;background:transparent;text-align:left;padding:4px 0;font-size:15px;color:var(--title)}
+.chk .box{width:22px;height:22px;border-radius:6px;border:1.5px solid var(--sub);flex:none;display:flex;align-items:center;justify-content:center;color:#fff}
+.chk .box svg{width:15px;height:15px;stroke-width:2.4;opacity:0}
+.chk[aria-checked=true] .box{background:var(--primary);border-color:var(--primary)}
+.chk[aria-checked=true] .box svg{opacity:1}
+.chk[aria-checked=true] .lb{color:var(--sub);text-decoration:line-through;text-decoration-thickness:1px}
+.chk-row{display:flex;align-items:center;gap:6px}
+.chk-row .chk{flex:1}
+.ik-list{margin-top:8px;padding:6px 12px;border-radius:12px;background:var(--t10)}
+.nights{display:flex;flex-direction:column;gap:8px}
+.night{border-radius:12px;background:var(--card);box-shadow:var(--shadow);overflow:hidden}
+.night.odd{background:light-dark(#F7F7FC,#1E1F33);box-shadow:inset 0 0 0 1.5px light-dark(#C9CCE6,#3A3D63)}
+.night-h{width:100%;border:0;background:transparent;display:flex;align-items:center;gap:12px;padding:10px 12px;min-height:56px;text-align:left;color:var(--title)}
+.nnum{width:38px;height:38px;border-radius:19px;background:var(--t10);color:var(--primary-ink);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:16px;flex:none}
+.odd .nnum{background:var(--band);color:#F1DFA0}
+.night-h .tt{flex:1}
+.night-h b{font-size:15px;display:flex;align-items:center;gap:6px}
+.night-h small{display:block;font-size:13px;color:var(--sub)}
+.night-h .prog{font-size:13px;color:var(--sub);white-space:nowrap}
+.night-h .chev{transition:transform .2s;color:var(--sub)}
+.night-h[aria-expanded=true] .chev{transform:rotate(180deg)}
+.night-b{padding:0 12px 8px 62px}
+.night-b[hidden]{display:none}
+.gold{color:var(--gold)}
+
+/* ---------- eid ---------- */
+.eid-h{display:flex;gap:12px;align-items:center}
+.eid-h .ei{width:48px;height:48px;border-radius:24px;background:var(--t10);color:var(--primary-ink);display:flex;align-items:center;justify-content:center;flex:none}
+.stepper{display:flex;align-items:center;gap:6px}
+.stepper button{width:44px;height:44px;border-radius:22px;border:1.5px solid var(--border);background:transparent;display:flex;align-items:center;justify-content:center;color:var(--title)}
+.stepper output{min-width:64px;text-align:center;font-size:17px;font-weight:700}
+.frow{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px}
+.rates{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.rate{display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 12px;border:1.5px solid var(--border);border-radius:12px;cursor:pointer}
+.rate input{width:20px;height:20px;accent-color:var(--primary);margin:0;flex:none}
+.rate .tt{flex:1}
+.rate b{font-size:16px}
+.rate small{display:block;font-size:13px;color:var(--sub)}
+.rate:has(input:checked){border-color:var(--primary);background:var(--t10)}
+.rate .inp{width:110px;padding:8px 10px}
+.total{margin-top:12px;border-radius:12px;background:var(--primary);color:#fff;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.total span{font-size:14px;opacity:.9}
+.total b{font-size:24px;font-weight:700}
+.sample{display:inline-block;font-size:13px;font-weight:600;color:var(--amber);background:var(--amber-t);border-radius:20px;padding:1px 10px}
+
+/* ---------- toast ---------- */
+.toast{position:absolute;left:50%;bottom:100px;transform:translate(-50%,8px);max-width:calc(100% - 48px);background:rgba(30,30,36,.94);color:#fff;font-size:14px;font-weight:500;padding:9px 18px;border-radius:20px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:40;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- notes ---------- */
+.notes{width:380px;flex:none;position:sticky;top:32px;color:var(--title)}
+.notes .kicker{font-size:13px;color:var(--sub)}
+.notes h2{font-size:26px;font-weight:700;margin:2px 0 8px}
+.notes h3{font-size:16px;font-weight:700;margin:18px 0 6px}
+.notes p,.notes li{font-size:15px}
+.notes ul,.notes ol{margin:0;padding-left:20px}
+.notes li{margin:3px 0}
+.notes .pc{display:grid;gap:8px;margin-top:6px}
+.notes .pc div{background:var(--card);border-radius:12px;padding:10px 12px;box-shadow:var(--shadow);font-size:14px}
+.notes .pc b{display:block;font-size:14px}
+.notes-act{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:18px}
+.notes a{color:var(--primary-ink);font-weight:600;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.notes .close-n{display:none}
+
+@media (max-width:899.98px){
+  .page{display:block;padding:0;height:100%}
+  .phone{width:100%;height:100%;padding:0;border-radius:0;background:none;box-shadow:none}
+  .screen{width:100%;height:100%;border-radius:0}
+  .statusbar{display:none}
+  .only-narrow{display:inline-flex}
+  .notes{position:fixed;inset:0;width:auto;z-index:60;background:var(--bg);overflow-y:auto;padding:12px 16px 32px;display:none}
+  body.notes-open .notes{display:block}
+  .notes .close-n{display:inline-flex;float:right}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="phone">
+    <div class="screen" id="screen">
+      <div class="statusbar" aria-hidden="true">
+        <span id="sbTime">৪:১২</span>
+        <span class="sb">
+          <svg class="ico sm" viewBox="0 0 24 24"><path d="M3 18h2M8 15v3M13 11v7M18 7v11"/></svg>
+          <svg class="ico sm" viewBox="0 0 24 24"><path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19" r=".6"/></svg>
+          <svg class="ico" viewBox="0 0 28 24" style="width:26px"><rect x="2" y="7" width="21" height="10" rx="3"/><path d="M25.5 10.5v3"/><rect x="4.5" y="9.5" width="12" height="5" rx="1.2" fill="currentColor" stroke="none"/></svg>
+        </span>
+      </div>
+      <header class="appbar">
+        <button class="ibtn" type="button" data-a="back" aria-label="ফিরে যান"><svg class="ico" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+        <h1>রমাদান প্ল্যানার</h1>
+        <button class="ibtn" type="button" data-a="open-today" aria-label="আজকের খাতা লিখুন"><svg class="ico" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></svg></button>
+        <button class="ibtn only-narrow" type="button" data-a="notes" aria-label="কনসেপ্ট নোট দেখুন"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></button>
+      </header>
+
+      <main class="content" id="content">
+        <!-- ক্যালেন্ডার -->
+        <section class="panel" id="p-cal" role="tabpanel" aria-label="ক্যালেন্ডার">
+          <div class="band" id="band"></div>
+          <div class="card">
+            <div class="card-h"><h2>মাসের খাতা</h2><span class="small muted">দিনে ট্যাপ করুন</span></div>
+            <div class="grid" id="grid"></div>
+            <div class="legend" aria-label="রঙের মানে">
+              <span class="chip"><i class="lg-kept"></i>রেখেছি</span>
+              <span class="chip"><i class="lg-ozor"></i>ওজর</span>
+              <span class="chip"><i class="lg-missed"></i>রাখা হয়নি</span>
+              <span class="chip"><i class="lg-today"></i>আজ</span>
+              <span class="chip"><i class="lg-fut"></i>সামনে</span>
+              <span class="chip"><svg class="ico gold" viewBox="0 0 24 24" style="width:12px;height:12px"><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z" fill="currentColor" stroke="none"/></svg>বিজোড় রাত</span>
+            </div>
+          </div>
+          <div class="card" id="heatCard"></div>
+          <p class="foot-note">নমুনা ডেটা · ঢাকা</p>
+        </section>
+
+        <!-- কাযা -->
+        <section class="panel" id="p-qaza" role="tabpanel" aria-label="কাযা" hidden></section>
+        <!-- শেষ দশক -->
+        <section class="panel" id="p-ten" role="tabpanel" aria-label="শেষ দশক" hidden></section>
+        <!-- ঈদ -->
+        <section class="panel" id="p-eid" role="tabpanel" aria-label="ঈদ" hidden></section>
+      </main>
+
+      <nav class="tabbar" role="tablist" aria-label="প্ল্যানারের অংশ">
+        <button class="tab" type="button" role="tab" data-tab="cal" aria-selected="true"><span class="tab-ic"><svg class="ico" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M14.5 13.2a2.6 2.6 0 1 0 1.3 4.6 3 3 0 0 1-1.3-4.6z"/></svg></span>ক্যালেন্ডার</button>
+        <button class="tab" type="button" role="tab" data-tab="qaza" aria-selected="false"><span class="tab-ic"><svg class="ico" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3 4v4.5h4.5"/><path d="M12 8v4.5l3 2"/></svg></span>কাযা</button>
+        <button class="tab" type="button" role="tab" data-tab="ten" aria-selected="false"><span class="tab-ic"><svg class="ico" viewBox="0 0 24 24"><path d="M14 4.5a7.5 7.5 0 1 0 5.5 12.6A8 8 0 0 1 14 4.5z"/><path d="M18 3.5l.8 1.7 1.7.8-1.7.8L18 8.5l-.8-1.7-1.7-.8 1.7-.8z"/></svg></span>শেষ দশক</button>
+        <button class="tab" type="button" role="tab" data-tab="eid" aria-selected="false"><span class="tab-ic"><svg class="ico" viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11" rx="2"/><path d="M3 9h18M12 9v11M12 9c-1.5-3.5-5.5-4-5.5-1.5S10 9 12 9zM12 9c1.5-3.5 5.5-4 5.5-1.5S14 9 12 9z"/></svg></span>ঈদ</button>
+      </nav>
+
+      <div class="scrim" id="scrim" data-a="close-sheet"></div>
+      <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shTitle">
+        <div class="grab"></div>
+        <div class="sh-head">
+          <span id="shMoon"></span>
+          <div class="tt"><h2 id="shTitle"></h2><p id="shSub"></p></div>
+          <button class="ibtn" type="button" data-a="close-sheet" id="shClose" aria-label="বন্ধ করুন"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        </div>
+        <div class="sh-body" id="shBody"></div>
+        <div class="sh-foot"><button class="btn pri" type="button" data-a="save-sheet">সেভ করুন</button></div>
+      </div>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <aside class="notes" id="notes" aria-label="কনসেপ্ট নোট">
+    <button class="ibtn close-n" type="button" data-a="notes" aria-label="নোট বন্ধ করুন"><svg class="ico" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <p class="kicker">কনসেপ্ট ৪</p>
+    <h2>চাঁদের খাতা</h2>
+    <p>পুরো রমাদান এক পাতায়, একটা হিজরি ক্যালেন্ডার হিসেবে। প্রতিটা ঘরে সেদিনের চাঁদের কলা আর রোজার অবস্থা। যেকোনো দিনে ট্যাপ করলে সেদিনের পুরো খাতা খোলে: রোজা, সালাত, মুড, কী শিখলাম, কুরআন পড়া। হিসাব রাখাই এর মূল জোর, তাই কাযা, শেষ দশক আর ঈদের ফিতরা আলাদা ট্যাবে।</p>
+    <h3>যা আছে</h3>
+    <ul>
+      <li>৩০ দিনের গ্রিড: চাঁদের কলা, হিজরি আর ইংরেজি তারিখ, স্ট্যাটাস রং</li>
+      <li>দিনের খাতা (bottom sheet): রোজা/ওজর, ৭ সালাত, মুড, জার্নাল, পৃষ্ঠা</li>
+      <li>"মাস জুড়ে" হিটম্যাপ আর ছোট পরিসংখ্যান</li>
+      <li>কাযা তালিকা নিজে থেকে তৈরি হয়, আদায়ের তারিখসহ</li>
+      <li>শেষ দশকের রাত ধরে প্ল্যান, ইতিকাফের জিনিসপত্রের লিস্ট</li>
+      <li>ফিতরা হিসাব (নমুনা হার) আর ঈদের প্রস্তুতি</li>
+    </ul>
+    <h3>কীভাবে ট্রাই করবেন</h3>
+    <ol>
+      <li>গ্রিডে ১২ (আজ, মোটা রিং) ট্যাপ করুন, রোজার অবস্থা দিন, সেভ করুন। ওপরের হিসাব আর হিটম্যাপ বদলাবে।</li>
+      <li>কোনো পুরোনো দিনে "ওজর" দিন, তারপর কাযা ট্যাবে দেখুন।</li>
+      <li>সামনের দিনে ট্যাপ করলে শুধু পরিকল্পনা নোট লেখা যায়।</li>
+      <li>শেষ দশক ট্যাবে কোনো রাত খুলে টিক দিন, ইতিকাফ চালু করুন।</li>
+      <li>ঈদ ট্যাবে সদস্য সংখ্যা আর হার বদলে মোট ফিতরা দেখুন।</li>
+    </ol>
+    <h3>সুবিধা ও ঝুঁকি</h3>
+    <div class="pc">
+      <div><b>সুবিধা</b>হিসাব রাখা আর কাযা ট্র্যাকিংয়ে সবচেয়ে ভালো। ক্যালেন্ডার সবার চেনা, এক নজরে পুরো মাস দেখা যায়।</div>
+      <div><b>ঝুঁকি</b>"এখন কী করব" সেটা কম বলে। প্রতিদিন খাতা না লিখলে গ্রিড ফাঁকা দেখায়, আর ছোট ঘরে বেশি তথ্য রাখা যায় না।</div>
+    </div>
+    <div class="notes-act">
+      <button class="btn out" type="button" data-a="reset">রিসেট ডেমো</button>
+      <a href="index.html">← সব কনসেপ্ট</a>
+    </div>
+  </aside>
+</div>
+
+<script>
+{
+  /* ---------- helpers ---------- */
+  const BN = '০১২৩৪৫৬৭৮৯';
+  const bn = s => String(s).replace(/\d/g, d => BN[d]);
+  const toEn = s => String(s == null ? '' : s).replace(/[০-৯]/g, c => String(BN.indexOf(c)));
+  const digits = s => toEn(s).replace(/[^0-9]/g, '');
+  const money = n => '৳' + bn(Math.round(n).toLocaleString('en-US'));
+  const pad = n => (n < 10 ? '0' : '') + n;
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const $ = id => document.getElementById(id);
+
+  const WD = ['রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার','শনিবার'];
+  const WDS = ['শনি','রবি','সোম','মঙ্গল','বুধ','বৃহ','শুক্র'];
+  const MON = ['জানুয়ারি','ফেব্রুয়ারি','মার্চ','এপ্রিল','মে','জুন','জুলাই','আগস্ট','সেপ্টেম্বর','অক্টোবর','নভেম্বর','ডিসেম্বর'];
+  const SAL = ['ফজর','যোহর','আসর','মাগরিব','এশা','তারাবিহ','তাহাজ্জুদ'];
+  const MOODS = ['খুব খারাপ','মন খারাপ','ঠিকঠাক','ভালো','খুব ভালো'];
+  const REASON = {sick:'অসুস্থতা', travel:'সফর', period:'মাসিক'};
+  const TODAY = 12;
+  const KEY = 'rp4_state_v1';
+
+  /* ১ রমাদান ১৪৪৮ = মঙ্গলবার ৯ ফেব্রুয়ারি ২০২৭ */
+  const gdate = d => new Date(2027, 1, 8 + d);
+  const colOf = d => (gdate(d).getDay() + 1) % 7; /* শনিবার = ০ নম্বর কলাম */
+  if (gdate(12).getDay() !== 6 || gdate(1).getDay() !== 2) { console.warn('weekday mapping mismatch'); }
+  const gLong = dt => WD[dt.getDay()] + ', ' + bn(dt.getDate()) + ' ' + MON[dt.getMonth()];
+  const hijri = d => bn(d) + ' রমাদান';
+  const isOddNight = d => d >= 21 && d <= 29 && d % 2 === 1;
+
+  /* ডেমো সময় (মিনিট) */
+  const sehri = d => 5 * 60 + 12 - Math.floor(d * 0.5);
+  const iftar = d => 17 * 60 + 54 + Math.floor(d * 0.4);
+  const fmtT = m => { const h = Math.floor(m / 60) % 24, mm = m % 60; return bn((h % 12 || 12) + ':' + pad(mm)); };
+
+  /* ---------- icons ---------- */
+  const I = {
+    check: '<svg class="ico" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+    star: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z" fill="currentColor"/></svg>',
+    chev: '<svg class="ico sm chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>',
+    sunrise: '<svg class="ico" viewBox="0 0 24 24"><path d="M4 18h16M7 14a5 5 0 0 1 10 0M12 4v4M5.2 8.2l1.6 1.6M18.8 8.2l-1.6 1.6"/></svg>',
+    sunset: '<svg class="ico" viewBox="0 0 24 24"><path d="M4 18h16M7 14a5 5 0 0 1 10 0M12 4v5M9.5 6.5L12 9l2.5-2.5"/></svg>',
+    info: '<svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>',
+    pen: '<svg class="ico sm" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></svg>',
+    arrow: '<svg class="ico sm" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+    minus: '<svg class="ico" viewBox="0 0 24 24"><path d="M6 12h12"/></svg>',
+    plus: '<svg class="ico" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg>',
+    gift: '<svg class="ico" viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11" rx="2"/><path d="M3 9h18M12 9v11M12 9c-1.5-3.5-5.5-4-5.5-1.5S10 9 12 9zM12 9c1.5-3.5 5.5-4 5.5-1.5S14 9 12 9z"/></svg>'
+  };
+  const box = '<span class="box"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>';
+
+  /* চাঁদের কলা: d = হিজরি দিন */
+  function litPath(p) {
+    const r = 8, k = Math.cos(2 * Math.PI * p), rx = Math.abs(k * r).toFixed(2);
+    if (p <= 0.5) return 'M0 -8A8 8 0 0 1 0 8A' + rx + ' 8 0 0 ' + (k > 0 ? 0 : 1) + ' 0 -8Z';
+    return 'M0 -8A8 8 0 0 0 0 8A' + rx + ' 8 0 0 ' + (k < 0 ? 0 : 1) + ' 0 -8Z';
+  }
+  const moon = (d, cls) => '<svg class="' + (cls || 'moon') + '" viewBox="-10 -10 20 20" aria-hidden="true"><circle r="8" class="mn-d"/><path class="mn-l" d="' + litPath(d / 29.5) + '"/></svg>';
+
+  /* তারার আকাশ (ফ্ল্যাট শেপ) */
+  const sky = '<svg class="sky" viewBox="0 0 360 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="#fff">'
+    + '<circle cx="28" cy="24" r="1.2" opacity=".7"/><circle cx="120" cy="14" r="1" opacity=".5"/><circle cx="196" cy="34" r="1.4" opacity=".6"/>'
+    + '<circle cx="232" cy="12" r="1" opacity=".5"/><circle cx="330" cy="120" r="1.2" opacity=".5"/><circle cx="160" cy="70" r=".9" opacity=".4"/>'
+    + '<circle cx="300" cy="170" r="1" opacity=".4"/><circle cx="64" cy="150" r=".9" opacity=".35"/>'
+    + '<path d="M250 58l1.6 4.4 4.4 1.6-4.4 1.6-1.6 4.4-1.6-4.4-4.4-1.6 4.4-1.6z" opacity=".75"/>'
+    + '<path d="M150 22l1.1 3 3 1.1-3 1.1-1.1 3-1.1-3-3-1.1 3-1.1z" opacity=".6"/>'
+    + '<path d="M340 30l1 2.8 2.8 1-2.8 1-1 2.8-1-2.8-2.8-1 2.8-1z" opacity=".6"/></svg>';
+
+  const faces = [
+    '<path d="M8.5 17.5c2-2.4 5-2.4 7 0"/><path d="M8 9.5l2 1M16 9.5l-2 1"/>',
+    '<path d="M9 16.5c1.8-1.4 4.2-1.4 6 0"/><circle cx="9" cy="10" r=".9" fill="currentColor"/><circle cx="15" cy="10" r=".9" fill="currentColor"/>',
+    '<path d="M9 15.5h6"/><circle cx="9" cy="10" r=".9" fill="currentColor"/><circle cx="15" cy="10" r=".9" fill="currentColor"/>',
+    '<path d="M9 14.5c1.8 1.6 4.2 1.6 6 0"/><circle cx="9" cy="10" r=".9" fill="currentColor"/><circle cx="15" cy="10" r=".9" fill="currentColor"/>',
+    '<path d="M8 13.5c2 3.2 6 3.2 8 0z"/><path d="M7.8 10.2c.6-1 1.8-1 2.4 0M13.8 10.2c.6-1 1.8-1 2.4 0"/>'
+  ].map(f => '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/>' + f + '</svg>');
+
+  /* ---------- state ---------- */
+  const NIGHT_ITEMS = ['তারাবিহ','তাহাজ্জুদ','কুরআন','দোয়া','সদকা'];
+  const IK_ITEMS = ['জায়নামাজ','কুরআন শরিফ','কয়েক দিনের কাপড়','টুথব্রাশ ও মিসওয়াক','বালিশ ও পাতলা চাদর','নিয়মিত ওষুধ','ফোনের চার্জার'];
+  const EID_ITEMS = [
+    {t:'ফিতরা দেওয়া'},
+    {t:'ঈদের নামাজের সময় দেখুন', link:'সালাতের সময় খুলবে (ডেমো)'},
+    {t:'নতুন জামা'},
+    {t:'আত্মীয়দের খোঁজ নেওয়া'},
+    {t:'প্রতিবেশীর জন্য খাবার'},
+    {t:'ঈদের দিনের বাজার'}
+  ];
+  const RATES = [
+    {id:'r1', v:120, t:'নমুনা হার ১'},
+    {id:'r2', v:450, t:'নমুনা হার ২'},
+    {id:'r3', v:2800, t:'নমুনা হার ৩'}
+  ];
+
+  function seed() {
+    const S = [
+      [1,1,1,1,1,1,0],[1,1,1,1,1,1,0],[1,0,1,1,1,1,1],[1,1,1,1,1,1,0],[1,1,1,1,1,0,0],[1,1,0,1,1,0,0],
+      [1,1,1,1,1,1,0],[1,1,1,1,1,1,1],[1,1,1,1,1,1,0],[0,1,1,1,1,1,0],[1,1,1,1,1,1,1]
+    ];
+    const moods = [3,3,4,2,2,1,2,4,3,3,4];
+    const pages = [20,22,18,12,10,4,16,24,20,20,26];
+    const notes = {
+      1:'প্রথম রোজা। সেহরিতে ঘুম ভাঙতে দেরি হয়েছিল, পরের দিন থেকে অ্যালার্ম আগে দেব।',
+      3:'তাহাজ্জুদে উঠতে পেরেছি, আলহামদুলিল্লাহ।',
+      6:'জ্বর ছিল, রোজা রাখতে পারিনি।',
+      8:'পরিবারের সবাই মিলে ইফতার করলাম।',
+      11:'অফিসে কাউকে কটু কথা বলিনি, এটা ধরে রাখতে চাই।'
+    };
+    const days = {};
+    for (let d = 1; d <= 11; d++) {
+      days[d] = {fast: d === 6 ? 'ozor' : 'kept', reason: d === 6 ? 'sick' : null, sal: S[d - 1].map(Boolean), mood: moods[d - 1], note: notes[d] || '', pages: String(pages[d - 1]), plan: ''};
+    }
+    days[12] = {fast: null, reason: null, sal: [true, true, false, false, false, false, false], mood: null, note: '', pages: '8', plan: ''};
+    days[21] = {fast: null, reason: null, sal: SAL.map(() => false), mood: null, note: '', pages: '', plan: 'ইতিকাফের ব্যাগ আগের দিনই গুছিয়ে রাখব।'};
+    return {
+      days,
+      qaza: {},
+      nights: {},
+      itikaf: false,
+      ik: IK_ITEMS.map(() => false),
+      fitra: {members: 4, rate: 'r2', custom: ''},
+      eid: [false, false, true, false, false, false]
+    };
+  }
+
+  let st = seed();
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (raw) {
+      const p = JSON.parse(raw);
+      if (p && p.days && p.fitra && Array.isArray(p.ik) && Array.isArray(p.eid)) st = p;
+    }
+  } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+
+  const blankDay = () => ({fast: null, reason: null, sal: SAL.map(() => false), mood: null, note: '', pages: '', plan: ''});
+  const dayRec = d => st.days[d] || blankDay();
+  const score = d => {
+    const r = st.days[d];
+    if (!r || d > TODAY) return 0;
+    return ((r.fast === 'kept' ? 1 : 0) + r.sal.filter(Boolean).length) / 8;
+  };
+  const counts = () => {
+    let kept = 0, ozor = 0, missed = 0;
+    for (let d = 1; d <= 30; d++) {
+      const f = st.days[d] && st.days[d].fast;
+      if (f === 'kept') kept++; else if (f === 'ozor') ozor++; else if (f === 'missed') missed++;
+    }
+    return {kept, ozor, missed, left: 30 - kept - ozor - missed};
+  };
+
+  /* ---------- simulated clock ---------- */
+  const simStart = 16 * 3600 + 12 * 60;
+  const t0 = Date.now();
+  const nowSec = () => (simStart + Math.floor((Date.now() - t0) / 1000)) % 86400;
+  function tick() {
+    const n = nowSec();
+    const h = Math.floor(n / 3600), m = Math.floor(n / 60) % 60;
+    const sb = $('sbTime'); if (sb) sb.textContent = bn((h % 12 || 12) + ':' + pad(m));
+    const ift = iftar(TODAY) * 60;
+    let label, diff;
+    if (n < ift) { label = 'ইফতার বাকি'; diff = ift - n; }
+    else { label = 'সেহরি শেষ হতে বাকি'; diff = sehri(TODAY + 1) * 60 + 86400 - n; }
+    const l = $('cdL'), v = $('cdV');
+    if (l) l.textContent = label;
+    if (v) v.textContent = bn(Math.floor(diff / 3600) + ':' + pad(Math.floor(diff / 60) % 60) + ':' + pad(diff % 60));
+  }
+
+  /* ---------- toast ---------- */
+  let toastT = null;
+  function toast(msg) {
+    const t = $('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toastT);
+    toastT = setTimeout(() => t.classList.remove('show'), 2000);
+  }
+
+  /* ---------- calendar tab ---------- */
+  function renderBand() {
+    const c = counts();
+    const cres = '<svg class="cres" viewBox="-10 -10 20 20" aria-hidden="true"><path fill="#F1DFA0" transform="rotate(-24)" d="' + litPath(0.14) + '"/></svg>';
+    $('band').innerHTML = sky + cres
+      + '<div class="band-top"><h2>রমাদান ১৪৪৮</h2><p class="greg">ফেব্রুয়ারি–মার্চ ২০২৭ · ঢাকা</p></div>'
+      + '<div class="sumrow">'
+      + '<span class="sum"><i style="background:#3FA27C"></i>রোজা ' + bn(c.kept) + '</span>'
+      + '<span class="sum"><i style="background:#F2B04A"></i>ওজর ' + bn(c.ozor) + '</span>'
+      + (c.missed ? '<span class="sum"><i style="background:#FF7A7A"></i>রাখা হয়নি ' + bn(c.missed) + '</span>' : '')
+      + '<span class="sum"><i style="background:rgba(255,255,255,.35)"></i>বাকি ' + bn(c.left) + '</span>'
+      + '</div>'
+      + '<div class="today-strip"><div class="ts-main"><p class="ts-d">আজ ' + hijri(TODAY) + ', শনিবার</p>'
+      + '<p class="ts-t">সেহরি শেষ ' + fmtT(sehri(TODAY)) + ' · ইফতার ' + fmtT(iftar(TODAY)) + '</p></div>'
+      + '<div class="cd"><p class="cd-l" id="cdL">ইফতার বাকি</p><p class="cd-v" id="cdV" aria-live="off">–</p></div></div>'
+      + '<button class="btn-night" type="button" data-a="open-today">' + I.pen + 'আজকের খাতা লিখুন</button>';
+    tick();
+  }
+
+  function cellHtml(d) {
+    const r = st.days[d], g = gdate(d);
+    const cls = ['cell'];
+    let stLabel = '';
+    if (d > TODAY) { cls.push('future'); stLabel = 'সামনের দিন'; }
+    if (r && d <= TODAY && r.fast) { cls.push(r.fast); stLabel = r.fast === 'kept' ? 'রেখেছি' : r.fast === 'ozor' ? 'ওজর' : 'রাখা হয়নি'; }
+    if (d === TODAY) { cls.push('today'); stLabel = 'আজ' + (stLabel ? ', ' + stLabel : ''); }
+    const gd = g.getDate() === 1 ? bn(1) + ' ' + MON[g.getMonth()] : bn(g.getDate());
+    return '<button type="button" class="' + cls.join(' ') + '" data-day="' + d + '" aria-label="' + hijri(d) + ', ' + gLong(g) + (stLabel ? ', ' + stLabel : '') + (isOddNight(d) ? ', বিজোড় রাত' : '') + '">'
+      + (isOddNight(d) ? '<span class="star">' + I.star + '</span>' : '')
+      + moon(d) + '<span class="hn">' + bn(d) + '</span><span class="gd">' + gd + '</span></button>';
+  }
+
+  function renderGrid() {
+    let h = WDS.map(w => '<div class="wd" aria-hidden="true">' + w + '</div>').join('');
+    h += Array.from({length: colOf(1)}, () => '<div aria-hidden="true"></div>').join('');
+    h += Array.from({length: 30}, (_, i) => cellHtml(i + 1)).join('');
+    $('grid').innerHTML = h;
+  }
+
+  function renderHeat() {
+    const lvl = d => { const s = score(d); return s <= 0 ? 0 : Math.min(4, Math.max(1, Math.ceil(s * 4))); };
+    const row = (from, label) => '<span class="hl">' + label + '</span><div class="hrow">'
+      + Array.from({length: 10}, (_, i) => {
+        const d = from + i;
+        if (d > TODAY) return '<span class="sq fut" title="' + hijri(d) + '"></span>';
+        return '<span class="sq l' + lvl(d) + (d === TODAY ? ' td' : '') + '" title="' + hijri(d) + ' · ' + bn(Math.round(score(d) * 100)) + '%"></span>';
+      }).join('') + '</div>';
+    let pages = 0, tara = 0, avg = 0, n = 0;
+    for (let d = 1; d <= TODAY; d++) {
+      const r = st.days[d]; if (!r) continue;
+      pages += parseInt(digits(r.pages), 10) || 0;
+      if (r.sal[5]) tara++;
+      if (d < TODAY) { avg += score(d); n++; }
+    }
+    $('heatCard').innerHTML = '<div class="card-h"><h2>মাস জুড়ে</h2><span class="small muted">রোজা + ৭ সালাত</span></div>'
+      + '<div class="heat" role="img" aria-label="প্রতিদিন কতটা পূর্ণ হলো তার ছক">' + row(1, 'প্রথম দশক') + row(11, 'দ্বিতীয় দশক') + row(21, 'শেষ দশক') + '</div>'
+      + '<div class="heat-lg" aria-hidden="true">কম <span class="sq"></span><span class="sq l1"></span><span class="sq l2"></span><span class="sq l3"></span><span class="sq l4"></span> বেশি</div>'
+      + '<div class="stats">'
+      + '<div class="stat"><b>' + bn(n ? Math.round(avg / n * 100) : 0) + '%</b><span>গড় পূর্ণতা</span></div>'
+      + '<div class="stat"><b>' + bn(tara) + ' রাত</b><span>তারাবিহ</span></div>'
+      + '<div class="stat"><b>' + bn(pages) + '</b><span>কুরআনের পৃষ্ঠা</span></div>'
+      + '</div>';
+  }
+
+  /* ---------- daily sheet ---------- */
+  let sheetDay = null, draft = null, lastFocus = null;
+
+  function secFast() {
+    const opts = [['kept','রেখেছি'],['missed','রাখা হয়নি'],['ozor','ওজর']];
+    let h = '<p class="sec-t" id="lbFast">রোজার অবস্থা</p><div class="seg" role="radiogroup" aria-labelledby="lbFast">'
+      + opts.map(o => '<button type="button" role="radio" class="segb ' + o[0] + '" data-a="fast" data-v="' + o[0] + '" aria-checked="' + (draft.fast === o[0]) + '">' + o[1] + '</button>').join('')
+      + '</div>';
+    if (draft.fast === 'ozor') {
+      h += '<div class="subseg" role="radiogroup" aria-label="ওজরের কারণ"><span class="lbl">কারণ</span>'
+        + Object.keys(REASON).map(k => '<button type="button" role="radio" class="subb" data-a="reason" data-v="' + k + '" aria-checked="' + (draft.reason === k) + '">' + REASON[k] + '</button>').join('')
+        + '</div>';
+    }
+    return h;
+  }
+  const secSal = () => '<p class="sec-t">সালাত <span class="small muted">' + bn(draft.sal.filter(Boolean).length) + '/৭</span></p><div class="salg">'
+    + SAL.map((s, i) => '<button type="button" role="checkbox" class="salb" data-a="sal" data-i="' + i + '" aria-checked="' + !!draft.sal[i] + '">' + box + s + '</button>').join('') + '</div>';
+  const secMood = () => '<p class="sec-t" id="lbMood">মুড</p><div class="moods" role="radiogroup" aria-labelledby="lbMood">'
+    + MOODS.map((m, i) => '<button type="button" role="radio" class="mood" data-a="mood" data-i="' + i + '" aria-checked="' + (draft.mood === i) + '">' + faces[i] + m + '</button>').join('') + '</div>';
+
+  function openSheet(d) {
+    sheetDay = d;
+    draft = JSON.parse(JSON.stringify(dayRec(d)));
+    const g = gdate(d);
+    $('shMoon').innerHTML = moon(d, 'moonbig');
+    $('shTitle').textContent = hijri(d) + (d === TODAY ? ' · আজ' : '');
+    $('shSub').textContent = gLong(g) + ' ২০২৭';
+    const times = '<div class="times"><div class="tbox">' + I.sunrise + '<div><span>সেহরি শেষ</span><b>' + fmtT(sehri(d)) + '</b></div></div>'
+      + '<div class="tbox">' + I.sunset + '<div><span>ইফতার</span><b>' + fmtT(iftar(d)) + '</b></div></div></div>';
+    const odd = isOddNight(d) ? '<span class="odd-tag"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z" fill="currentColor"/></svg>বিজোড় রাত · ' + bn(d) + 'তম রাত শুরু হয় আগের সন্ধ্যায়</span>' : '';
+    let body;
+    if (d > TODAY) {
+      body = times + odd
+        + '<div class="notice">' + I.info + '<span>এই দিন এখনো আসেনি। আপাতত শুধু পরিকল্পনা লিখে রাখা যাবে।</span></div>'
+        + '<div><label class="sec-t" for="fPlan" style="display:block">পরিকল্পনা</label><textarea id="fPlan" data-f="plan" placeholder="যেমন: কাকে ইফতারে দাওয়াত দেবেন, কত পৃষ্ঠা পড়বেন">' + esc(draft.plan) + '</textarea></div>';
+    } else {
+      body = times + odd
+        + '<div id="secFast">' + secFast() + '</div>'
+        + '<div id="secSal">' + secSal() + '</div>'
+        + '<div id="secMood">' + secMood() + '</div>'
+        + '<div><label class="sec-t" for="fNote" style="display:block">আজ কী শিখলাম / কৃতজ্ঞতা</label><textarea id="fNote" data-f="note" placeholder="দুই-এক লাইন লিখুন">' + esc(draft.note) + '</textarea></div>'
+        + '<div><label class="sec-t" for="fPages" style="display:block">কুরআন পড়া</label><div class="pages"><input class="inp" id="fPages" data-f="pages" type="text" inputmode="numeric" autocomplete="off" maxlength="3" value="' + bn(esc(draft.pages)) + '" placeholder="০"><span class="muted">পৃষ্ঠা</span></div></div>';
+    }
+    $('shBody').innerHTML = body;
+    $('shBody').scrollTop = 0;
+    lastFocus = document.activeElement;
+    $('scrim').classList.add('show');
+    $('sheet').classList.add('show');
+    setTimeout(() => { const c = $('shClose'); if (c) c.focus({preventScroll: true}); }, 60);
+  }
+  function closeSheet() {
+    $('scrim').classList.remove('show');
+    $('sheet').classList.remove('show');
+    sheetDay = null; draft = null;
+    if (lastFocus && lastFocus.focus) { try { lastFocus.focus({preventScroll: true}); } catch (e) {} }
+  }
+  function saveSheet() {
+    if (sheetDay == null) return;
+    const d = sheetDay;
+    if (draft.fast !== 'ozor') draft.reason = null;
+    if (draft.fast === 'ozor' && !draft.reason) { toast('ওজরের কারণ বেছে নিন'); return; }
+    st.days[d] = draft;
+    if (st.qaza[d] && draft.fast !== 'ozor' && draft.fast !== 'missed') delete st.qaza[d];
+    save();
+    closeSheet();
+    renderAll();
+    toast(d > TODAY ? bn(d) + ' রমাদানের পরিকল্পনা সেভ হলো' : bn(d) + ' রমাদানের খাতা সেভ হলো');
+  }
+
+  /* ---------- qaza tab ---------- */
+  const fmtISO = iso => {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || '');
+    if (!m) return '';
+    return bn(parseInt(m[3], 10)) + ' ' + MON[parseInt(m[2], 10) - 1] + ' ' + bn(m[1]);
+  };
+  function renderQaza() {
+    const list = [];
+    for (let d = 1; d <= TODAY; d++) { const r = st.days[d]; if (r && (r.fast === 'ozor' || r.fast === 'missed')) list.push(d); }
+    const done = list.filter(d => st.qaza[d] && st.qaza[d].done).length;
+    const left = list.length - done;
+    const items = list.map(d => {
+      const r = st.days[d], q = st.qaza[d] || {done: false, date: ''};
+      const reason = r.fast === 'ozor' ? '<span class="reason ozor">ওজর · ' + (REASON[r.reason] || 'কারণ নেই') + '</span>' : '<span class="reason missed">রাখা হয়নি</span>';
+      return '<div class="qitem"><div class="qi-h">' + moon(d) + '<div class="tt"><b>' + hijri(d) + '</b><p class="small muted">' + gLong(gdate(d)) + '</p></div>'
+        + (q.done ? '<span class="reason done">আদায় হয়েছে</span>' : reason) + '</div>'
+        + '<div class="qi-row"><label for="qd' + d + '">আদায়ের তারিখ</label>'
+        + '<input class="inp" type="date" id="qd' + d + '" data-qdate="' + d + '" value="' + esc(q.date) + '">'
+        + '<button type="button" class="qbtn" data-a="qaza-done" data-day="' + d + '" aria-pressed="' + !!q.done + '">' + (q.done ? I.check : '') + 'কাযা আদায় হয়েছে</button></div>'
+        + (q.done && q.date ? '<p class="small muted">আদায় করেছেন ' + fmtISO(q.date) + '</p>' : '')
+        + '</div>';
+    }).join('');
+    $('p-qaza').innerHTML =
+      '<div class="card"><div class="qz-top"><div class="qz-num' + (left ? '' : ' zero') + '"><b>' + bn(left) + '</b><span>বাকি</span></div>'
+      + '<div><h2 class="h2">বাকি কাযা ' + bn(left) + '</h2><p class="muted small">এই রমাদানে মোট ' + bn(list.length) + 'টা রোজা বাদ গেছে, আদায় হয়েছে ' + bn(done) + 'টা। ক্যালেন্ডারে ওজর বা "রাখা হয়নি" দিলে এখানে নিজে থেকে যোগ হয়।</p></div></div></div>'
+      + '<div class="card"><div class="card-h"><h2>বাদ পড়া দিন</h2></div>'
+      + (items || '<p class="empty">কোনো রোজা বাদ যায়নি। আলহামদুলিল্লাহ।</p>') + '</div>'
+      + '<div class="card sm"><div class="notice" style="background:transparent;padding:0">' + I.info + '<div><p>কাযা ও ফিদয়ার নিয়ম ব্যক্তির অবস্থাভেদে আলাদা হতে পারে। এখানে শুধু আপনার হিসাব রাখা হয়।</p>'
+      + '<button type="button" class="link" data-a="toast" data-msg="মাসায়েল অংশ খুলবে (ডেমো)">বিস্তারিত জানতে মাসায়েল দেখুন ' + I.arrow + '</button></div></div></div>'
+      + '<p class="foot-note">নমুনা ডেটা · ঢাকা</p>';
+  }
+
+  /* ---------- last ten tab ---------- */
+  let openNight = 21;
+  function renderTen() {
+    const nights = Array.from({length: 10}, (_, i) => 21 + i).map(n => {
+      const arr = st.nights[n] || NIGHT_ITEMS.map(() => false);
+      const c = arr.filter(Boolean).length, odd = n % 2 === 1, open = openNight === n;
+      const ev = gdate(n - 1);
+      return '<div class="night' + (odd ? ' odd' : '') + '">'
+        + '<button type="button" class="night-h" data-a="night" data-n="' + n + '" aria-expanded="' + open + '" aria-controls="nb' + n + '">'
+        + '<span class="nnum">' + bn(n) + '</span><span class="tt"><b>' + bn(n) + 'তম রাত' + (odd ? '<svg class="gold" viewBox="0 0 24 24" width="13" height="13" aria-label="বিজোড় রাত"><path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z" fill="currentColor"/></svg>' : '') + '</b>'
+        + '<small>' + WD[ev.getDay()] + ' ' + bn(ev.getDate()) + ' ' + MON[ev.getMonth()] + ', সন্ধ্যা থেকে</small></span>'
+        + '<span class="prog">' + bn(c) + '/৫</span>' + I.chev + '</button>'
+        + '<div class="night-b" id="nb' + n + '"' + (open ? '' : ' hidden') + '>'
+        + NIGHT_ITEMS.map((t, i) => '<button type="button" role="checkbox" class="chk" data-a="nitem" data-n="' + n + '" data-i="' + i + '" aria-checked="' + !!arr[i] + '">' + box + '<span class="lb">' + t + '</span></button>').join('')
+        + '</div></div>';
+    }).join('');
+    $('p-ten').innerHTML =
+      '<div class="verse">' + sky + '<p class="ar" lang="ar">لَيْلَةُ الْقَدْرِ خَيْرٌ مِّنْ أَلْفِ شَهْرٍ</p>'
+      + '<p>"কদরের রাত হাজার মাসের চেয়েও উত্তম।"</p><p class="ref">সূরা কদর ৯৭:৩</p>'
+      + '<p style="margin-top:10px;font-size:14px;color:#B9BCD6">"তোমরা রমাদানের শেষ দশকের বিজোড় রাতগুলোতে লাইলাতুল কদর খোঁজো।" (সহিহ বুখারি ২০১৭)</p></div>'
+      + '<div class="card dua"><div class="card-h"><h2>কদরের রাতের দোয়া</h2></div>'
+      + '<p class="ar" lang="ar">اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي</p>'
+      + '<p class="pr">উচ্চারণ: আল্লাহুম্মা ইন্নাকা আফুউন তুহিব্বুল আফওয়া ফা\'ফু আন্নি।</p>'
+      + '<p class="mn">অর্থ: "হে আল্লাহ! আপনি ক্ষমাশীল, ক্ষমা করতে ভালোবাসেন, তাই আমাকে ক্ষমা করুন।"</p>'
+      + '<p class="ref" style="margin-top:4px">জামে তিরমিজি ৩৫১৩</p>'
+      + '<button type="button" class="link" data-a="toast" data-msg="দোয়া মডিউল খুলবে (ডেমো)">দোয়া অংশে দেখুন ' + I.arrow + '</button></div>'
+      + '<div class="card"><div class="switch-row"><div class="tt"><h2 class="h2" id="ikLb">ইতিকাফ</h2><p class="small muted">' + (st.itikaf ? 'প্রয়োজনীয় জিনিস গুছিয়ে নিন' : 'নিয়ত থাকলে চালু করুন') + '</p></div>'
+      + '<button type="button" class="switch" role="switch" data-a="itikaf" aria-checked="' + !!st.itikaf + '" aria-labelledby="ikLb"></button></div>'
+      + (st.itikaf ? '<div class="ik-list"><p class="sec-t" style="margin:6px 0 0">প্রয়োজনীয় জিনিস <span class="small muted">' + bn(st.ik.filter(Boolean).length) + '/' + bn(IK_ITEMS.length) + '</span></p>'
+        + IK_ITEMS.map((t, i) => '<button type="button" role="checkbox" class="chk" data-a="ikitem" data-i="' + i + '" aria-checked="' + !!st.ik[i] + '">' + box + '<span class="lb">' + t + '</span></button>').join('') + '</div>' : '')
+      + '</div>'
+      + '<div><div class="card-h" style="margin:4px 2px 8px"><h2>রাতের প্ল্যান</h2><span class="small muted">বিজোড় রাত তারা দিয়ে চিহ্নিত</span></div><div class="nights">' + nights + '</div></div>'
+      + '<p class="foot-note">নমুনা ডেটা · ঢাকা</p>';
+  }
+
+  /* ---------- eid tab ---------- */
+  const rateValue = () => {
+    const f = st.fitra;
+    if (f.rate === 'custom') return parseInt(digits(f.custom), 10) || 0;
+    const r = RATES.find(x => x.id === f.rate);
+    return r ? r.v : 0;
+  };
+  function totalHtml() {
+    const rv = rateValue();
+    return '<span>' + bn(st.fitra.members) + ' জন × ' + money(rv) + '</span><b>' + money(st.fitra.members * rv) + '</b>';
+  }
+  function renderEid() {
+    const f = st.fitra;
+    const eidDay = gdate(31);
+    const daysLeft = Math.round((eidDay - gdate(TODAY)) / 86400000);
+    $('p-eid').innerHTML =
+      '<div class="card"><div class="eid-h"><span class="ei">' + I.gift + '</span><div><h2 class="h2">ঈদুল ফিতর</h2>'
+      + '<p class="small muted">আনুমানিক ' + gLong(eidDay) + ' ২০২৭ · আর ' + bn(daysLeft) + ' দিন। চাঁদ দেখার ওপর নির্ভর করে।</p></div></div></div>'
+      + '<div class="card"><div class="card-h"><h2>ফিতরা হিসাব</h2><span class="sample">নমুনা হার</span></div>'
+      + '<div class="frow"><div><p style="font-weight:600">পরিবারের সদস্য</p><p class="small muted">যাদের পক্ষ থেকে দেবেন</p></div>'
+      + '<div class="stepper"><button type="button" data-a="mem" data-v="-1" aria-label="একজন কমান">' + I.minus + '</button><output id="memOut" aria-live="polite">' + bn(f.members) + ' জন</output><button type="button" data-a="mem" data-v="1" aria-label="একজন বাড়ান">' + I.plus + '</button></div></div>'
+      + '<p style="font-weight:600;margin-top:8px">জনপ্রতি হার</p>'
+      + '<div class="rates" role="radiogroup" aria-label="জনপ্রতি হার">'
+      + RATES.map(r => '<label class="rate"><input type="radio" name="rate" value="' + r.id + '"' + (f.rate === r.id ? ' checked' : '') + '><span class="tt"><b>' + money(r.v) + '</b><small>' + r.t + '</small></span></label>').join('')
+      + '<label class="rate"><input type="radio" name="rate" value="custom"' + (f.rate === 'custom' ? ' checked' : '') + '><span class="tt"><b>নিজের হার</b><small>এ বছরের ঘোষিত হার লিখুন</small></span>'
+      + '<input class="inp" id="fitCustom" type="text" inputmode="numeric" autocomplete="off" placeholder="৳" value="' + bn(esc(f.custom)) + '" aria-label="নিজের হার, টাকায়"></label>'
+      + '</div>'
+      + '<div class="total" id="fitTotal" aria-live="polite">' + totalHtml() + '</div>'
+      + '<p class="small muted" style="margin-top:8px">ওপরের হারগুলো শুধু নমুনা। আসল হার প্রতি বছর ঘোষণা হয়, আপনার এলাকার ঘোষণা দেখে মিলিয়ে নিন।</p></div>'
+      + '<div class="card"><div class="card-h"><h2>ঈদের প্রস্তুতি</h2><span class="small muted">' + bn(st.eid.filter(Boolean).length) + '/' + bn(EID_ITEMS.length) + '</span></div>'
+      + EID_ITEMS.map((e, i) => '<div class="chk-row"><button type="button" role="checkbox" class="chk" data-a="eitem" data-i="' + i + '" aria-checked="' + !!st.eid[i] + '">' + box + '<span class="lb">' + e.t + '</span></button>'
+        + (e.link ? '<button type="button" class="link" data-a="toast" data-msg="' + e.link + '">দেখুন ' + I.arrow + '</button>' : '') + '</div>').join('')
+      + '</div><p class="foot-note">নমুনা ডেটা · ঢাকা</p>';
+  }
+
+  function renderAll() {
+    renderBand(); renderGrid(); renderHeat(); renderQaza(); renderTen(); renderEid();
+  }
+
+  /* ---------- tabs ---------- */
+  function setTab(t) {
+    document.querySelectorAll('.tab').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === t)));
+    ['cal','qaza','ten','eid'].forEach(k => { $('p-' + k).hidden = k !== t; });
+    $('content').scrollTop = 0;
+  }
+
+  /* ---------- events ---------- */
+  document.addEventListener('click', ev => {
+    const tab = ev.target.closest('[data-tab]');
+    if (tab) { setTab(tab.dataset.tab); return; }
+    const cell = ev.target.closest('[data-day].cell');
+    if (cell) { openSheet(+cell.dataset.day); return; }
+    const el = ev.target.closest('[data-a]');
+    if (!el) return;
+    const a = el.dataset.a;
+    if (a === 'back') toast('আগের স্ক্রিনে ফিরবে (ডেমো)');
+    else if (a === 'notes') document.body.classList.toggle('notes-open');
+    else if (a === 'open-today') openSheet(TODAY);
+    else if (a === 'close-sheet') closeSheet();
+    else if (a === 'save-sheet') saveSheet();
+    else if (a === 'toast') toast(el.dataset.msg);
+    else if (a === 'fast') {
+      if (!draft) return;
+      draft.fast = draft.fast === el.dataset.v ? null : el.dataset.v;
+      $('secFast').innerHTML = secFast();
+      const f = $('secFast').querySelector('[data-v="' + el.dataset.v + '"]'); if (f) f.focus();
+    }
+    else if (a === 'reason') {
+      if (!draft) return;
+      draft.reason = el.dataset.v;
+      $('secFast').innerHTML = secFast();
+      const f = $('secFast').querySelector('[data-a="reason"][data-v="' + el.dataset.v + '"]'); if (f) f.focus();
+    }
+    else if (a === 'sal') {
+      if (!draft) return;
+      const i = +el.dataset.i; draft.sal[i] = !draft.sal[i];
+      $('secSal').innerHTML = secSal();
+      const f = $('secSal').querySelector('[data-i="' + i + '"]'); if (f) f.focus();
+    }
+    else if (a === 'mood') {
+      if (!draft) return;
+      const i = +el.dataset.i; draft.mood = draft.mood === i ? null : i;
+      $('secMood').innerHTML = secMood();
+      const f = $('secMood').querySelector('[data-i="' + i + '"]'); if (f) f.focus();
+    }
+    else if (a === 'qaza-done') {
+      const d = +el.dataset.day;
+      const q = st.qaza[d] || {done: false, date: ''};
+      const inp = $('qd' + d); if (inp) q.date = inp.value;
+      if (!q.done && !q.date) { toast('আগে আদায়ের তারিখ দিন'); if (inp) inp.focus(); return; }
+      q.done = !q.done; st.qaza[d] = q; save();
+      renderQaza();
+      const b = document.querySelector('[data-a="qaza-done"][data-day="' + d + '"]'); if (b) b.focus();
+      toast(q.done ? bn(d) + ' রমাদানের কাযা আদায় হিসেবে রাখা হলো' : 'আদায়ের চিহ্ন সরানো হলো');
+    }
+    else if (a === 'night') {
+      const n = +el.dataset.n; openNight = openNight === n ? null : n;
+      renderTen();
+      const b = document.querySelector('[data-a="night"][data-n="' + n + '"]'); if (b) b.focus();
+    }
+    else if (a === 'nitem') {
+      const n = +el.dataset.n, i = +el.dataset.i;
+      const arr = st.nights[n] || NIGHT_ITEMS.map(() => false);
+      arr[i] = !arr[i]; st.nights[n] = arr; save();
+      renderTen();
+      const b = document.querySelector('[data-a="nitem"][data-n="' + n + '"][data-i="' + i + '"]'); if (b) b.focus();
+    }
+    else if (a === 'itikaf') {
+      st.itikaf = !st.itikaf; save(); renderTen();
+      const b = document.querySelector('[data-a="itikaf"]'); if (b) b.focus();
+      toast(st.itikaf ? 'ইতিকাফের প্রস্তুতি লিস্ট চালু হলো' : 'ইতিকাফ বন্ধ করা হলো');
+    }
+    else if (a === 'ikitem') {
+      const i = +el.dataset.i; st.ik[i] = !st.ik[i]; save(); renderTen();
+      const b = document.querySelector('[data-a="ikitem"][data-i="' + i + '"]'); if (b) b.focus();
+    }
+    else if (a === 'eitem') {
+      const i = +el.dataset.i; st.eid[i] = !st.eid[i]; save(); renderEid();
+      const b = document.querySelector('[data-a="eitem"][data-i="' + i + '"]'); if (b) b.focus();
+    }
+    else if (a === 'mem') {
+      st.fitra.members = Math.max(1, Math.min(30, st.fitra.members + (+el.dataset.v))); save();
+      $('memOut').textContent = bn(st.fitra.members) + ' জন';
+      $('fitTotal').innerHTML = totalHtml();
+    }
+    else if (a === 'reset') {
+      try { localStorage.removeItem(KEY); } catch (e) {}
+      st = seed(); openNight = 21;
+      closeSheet(); renderAll(); setTab('cal');
+      document.body.classList.remove('notes-open');
+      toast('ডেমো আগের অবস্থায় ফিরল');
+    }
+  });
+
+  document.addEventListener('input', ev => {
+    const t = ev.target;
+    if (t.id === 'fPages' && draft) {
+      let v = digits(t.value).slice(0, 3);
+      if (v && +v > 604) v = '604';
+      draft.pages = v ? String(+v) : '';
+      if (t.value !== bn(draft.pages)) t.value = bn(draft.pages);
+      return;
+    }
+    if (t.dataset && t.dataset.f && draft) { draft[t.dataset.f] = t.value; return; }
+    if (t.id === 'fitCustom') {
+      const v = digits(t.value).slice(0, 7);
+      st.fitra.custom = v ? String(+v) : '';
+      if (t.value !== bn(st.fitra.custom)) t.value = bn(st.fitra.custom);
+      if (st.fitra.rate !== 'custom') { st.fitra.rate = 'custom'; const r = document.querySelector('input[name=rate][value=custom]'); if (r) r.checked = true; }
+      save(); $('fitTotal').innerHTML = totalHtml();
+    }
+  });
+  document.addEventListener('change', ev => {
+    const t = ev.target;
+    if (t.name === 'rate') { st.fitra.rate = t.value; save(); $('fitTotal').innerHTML = totalHtml(); if (t.value === 'custom') { const c = $('fitCustom'); if (c) c.focus(); } }
+    else if (t.dataset && t.dataset.qdate) {
+      const d = +t.dataset.qdate; const q = st.qaza[d] || {done: false, date: ''};
+      q.date = t.value; st.qaza[d] = q; save();
+    }
+  });
+  document.addEventListener('keydown', ev => {
+    if (ev.key === 'Escape') {
+      if (sheetDay != null) closeSheet();
+      else if (document.body.classList.contains('notes-open')) document.body.classList.remove('notes-open');
+    }
+  });
+
+  renderAll();
+  setInterval(tick, 1000);
+}
+</script>
+</body>
+</html>

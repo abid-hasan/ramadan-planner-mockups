@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>টাইমলাইন রমাদান প্ল্যানার</title>
+<meta name="claude:search" content="One Ummah অ্যাপের রমাদান প্ল্যানারের একটা ইন্টারেক্টিভ ডিজাইন ডেমো, যেখানে আজকের দিনটা সেহরি থেকে তারাবিহ পর্যন্ত একটা খাড়া টাইমলাইনে সাজানো। ইউজার দিন বদলায়, ব্লকে টিক দেয়, ব্লক খুলে তাসবিহ গোনে, কুরআনের দিনের টার্গেট দেখে, ইফতারের দোয়া পড়ে আর নিজের ব্লক যোগ করে। ফোন ফ্রেমের ভেতরে সবুজ এখন-কার্ডে ইফতারের লাইভ কাউন্টডাউন, ডানে নোট কলাম আর সময় বদলানোর স্লাইডার।">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --primary:#288061;
+  --primary-ink:light-dark(#226E53,#4DB38A);
+  --p10:light-dark(#EAF2EF,#12261E);
+  --p20:light-dark(#D4E6DF,#183127);
+  --p50:light-dark(#94C0B0,#144031);
+  --scaffold:light-dark(#F4F4F4,#0C0C14);
+  --card:light-dark(#FFFFFF,#1C1C28);
+  --title:light-dark(#282E29,#FFFFFF);
+  --sub:light-dark(#686D69,#8A8AA0);
+  --border:light-dark(#D4E6DF,#2A2A38);
+  --line2:light-dark(#C5CCC8,#3A3A4C);
+  --error:light-dark(#E53935,#FF7A7A);
+  --shadow-c:light-dark(rgba(0,0,0,.10),rgba(0,0,0,.45));
+  --toast:light-dark(#282E29,#3A3A4C);
+  --page:light-dark(#EAF2EF,#0C0C14);
+  --purple-fg:light-dark(#8450EC,#A88BF5);
+  --purple-bg:light-dark(#E9E6F9,rgba(132,80,236,.18));
+  --blue-fg:light-dark(#4989E9,#7AAAF0);
+  --blue-bg:light-dark(#E0EDF8,rgba(73,137,233,.18));
+  --teal-fg:light-dark(#139C8C,#4FD3C2);
+  --teal-bg:light-dark(#E0F7F4,rgba(23,185,166,.16));
+  --brown-fg:light-dark(#C36839,#E09468);
+  --brown-bg:light-dark(#F6E9E1,rgba(195,104,57,.18));
+  --red-fg:light-dark(#E0144C,#F2668C);
+  --red-bg:light-dark(#F7DCE1,rgba(224,20,76,.16));
+  --green-fg:light-dark(#288061,#4DB38A);
+  --green-bg:light-dark(#EAF2EF,#183127);
+  --font:'Hind Siliguri','Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --latin:'Poppins','Hind Siliguri',system-ui,sans-serif;
+  --arabic:'Amiri','Noto Naskh Arabic','Traditional Arabic',serif;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--page);color:var(--title);font-family:var(--font);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+p,h1,h2,h3,ul,ol,figure,blockquote{margin:0}
+ul,ol{padding:0}
+:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+[hidden]{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- page layout ---------- */
+.stage{display:flex;align-items:flex-start;justify-content:center;gap:40px;padding:32px 24px 48px}
+.device{flex:none;width:410px;padding:10px;border-radius:54px;background:#15171A;box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.screen{position:relative;width:390px;height:844px;border-radius:44px;overflow:hidden;background:var(--scaffold);display:flex;flex-direction:column}
+.statusbar{flex:none;position:relative;height:47px;display:flex;align-items:center;justify-content:space-between;padding:4px 30px 0 36px;font-weight:600;font-size:15px;background:var(--scaffold)}
+.island{position:absolute;left:50%;top:11px;width:112px;height:30px;border-radius:16px;background:#000;transform:translateX(-50%)}
+.sb-icons{display:flex;gap:6px;align-items:center}
+.appbar{flex:none;height:56px;display:flex;align-items:center;gap:2px;padding:0 4px;background:var(--scaffold);border-bottom:1px solid var(--border);z-index:10}
+.appbar h1{flex:1;font-size:18px;font-weight:700;margin-left:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.icon-btn{width:44px;height:44px;display:inline-grid;place-items:center;border-radius:22px;color:var(--title);flex:none}
+.icon-btn:hover{background:var(--p10)}
+.today-btn{height:36px;padding:0 12px;border-radius:20px;background:var(--p10);color:var(--primary-ink);font-weight:600;font-size:14px;margin-right:2px;position:relative}
+.today-btn::after{content:'';position:absolute;inset:-4px 0}
+.scroll{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:12px 16px 40px}
+.only-narrow{display:none}
+
+/* ---------- day strip ---------- */
+.strip-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.strip-head h2{font-size:15px;font-weight:600}
+.strip-head span{font-size:13px;color:var(--sub)}
+.strip{position:relative;display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 16px;padding:2px 16px 6px;margin:0 -16px;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.day{flex:0 0 48px;height:68px;border-radius:12px;background:var(--card);border:1.5px solid transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;scroll-snap-align:start;box-shadow:0 1px 3px var(--shadow-c)}
+.day .wd{font-size:13px;color:var(--sub);line-height:1.2}
+.day .dn{font-size:17px;font-weight:700;line-height:1.2}
+.day.future .dn{color:var(--sub);font-weight:600}
+.day.sel{border-color:var(--primary);background:var(--p10)}
+.day.today{background:var(--primary);color:#fff}
+.day.today .wd{color:#fff}
+.day.today.sel{box-shadow:0 0 0 2px var(--scaffold),0 0 0 3.5px var(--primary)}
+.mark{height:10px;display:grid;place-items:center}
+.dot{width:6px;height:6px;border-radius:3px}
+.dot.full{background:var(--primary)}
+.dot.half{background:var(--p50)}
+.dot.low{border:1.5px solid var(--sub)}
+.dot.ozr{background:var(--brown-fg)}
+.mark svg{width:11px;height:11px;color:var(--purple-fg)}
+
+/* ---------- hero ---------- */
+.hero{margin-top:14px;background:var(--primary);color:#fff;border-radius:16px;padding:14px 16px 14px}
+.hero :focus-visible{outline-color:#fff}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.phase{font-size:17px;font-weight:700;display:flex;align-items:center;gap:8px}
+.phase svg{flex:none}
+.fast-pill{position:relative;display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 8px 0 12px;border-radius:20px;border:1px solid rgba(255,255,255,.55);font-size:13px;font-weight:600;color:#fff;white-space:nowrap}
+.fast-pill::after{content:'';position:absolute;inset:-6px -2px}
+.fast-pill svg{width:16px;height:16px}
+.cd-label{margin-top:10px;font-size:14px;color:#fff}
+.cd{font-size:40px;font-weight:700;line-height:1.15;letter-spacing:.5px;font-variant-numeric:tabular-nums}
+.cd.small{font-size:30px}
+.hbar{margin-top:12px;height:4px;border-radius:2px;background:rgba(255,255,255,.25);overflow:hidden}
+.hbar span{display:block;height:100%;width:0;background:#fff;border-radius:2px;transition:width .4s}
+.hero-times{display:flex;justify-content:space-between;margin-top:6px;font-size:13px;color:#fff}
+.hero-times b{font-weight:600;color:#fff}
+.hero-foot{margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.25);font-size:13px;color:#fff}
+
+/* ---------- summary ---------- */
+.summary{margin-top:10px;display:grid;grid-template-columns:repeat(3,1fr);background:var(--card);border-radius:12px;box-shadow:0 1px 3px var(--shadow-c)}
+.stat{min-height:60px;padding:8px 6px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border-radius:12px}
+.stat+.stat{border-left:1px solid var(--border);border-radius:0}
+.stat b{font-size:17px;font-weight:700;line-height:1.3}
+.stat span{font-size:13px;color:var(--sub);line-height:1.3}
+button.stat:hover{background:var(--p10)}
+
+/* ---------- timeline ---------- */
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:20px 0 4px}
+.sec-head h2{font-size:17px;font-weight:700}
+.sec-head span{font-size:13px;color:var(--sub);white-space:nowrap}
+.day-note{font-size:13px;color:var(--sub);margin-bottom:6px}
+.tl{list-style:none;margin-top:8px}
+.tl-row,.now-row{display:grid;grid-template-columns:46px 36px 1fr;column-gap:8px}
+.tl-time{text-align:right;padding-top:12px;display:flex;flex-direction:column;line-height:1.25}
+.tl-time .tt{font-size:15px;font-weight:600}
+.tl-time .tp{font-size:13px;color:var(--sub)}
+.tl-rail{position:relative;display:flex;justify-content:center}
+.tl-rail::before{content:'';position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;background:var(--border)}
+.tl-row.passed .tl-rail::before,.now-row .tl-rail::before{background:var(--p50)}
+.tl-row.first .tl-rail::before{top:28px}
+.tl-row.last .tl-rail::before{bottom:auto;height:28px}
+.tl-row.first.last .tl-rail::before{display:none}
+.tl-node{position:relative;z-index:1;margin-top:10px;width:36px;height:36px;border-radius:18px;display:grid;place-items:center;border:3px solid var(--scaffold)}
+.tone-purple{background:var(--purple-bg);color:var(--purple-fg)}
+.tone-blue{background:var(--blue-bg);color:var(--blue-fg)}
+.tone-teal{background:var(--teal-bg);color:var(--teal-fg)}
+.tone-brown{background:var(--brown-bg);color:var(--brown-fg)}
+.tone-red{background:var(--red-bg);color:var(--red-fg)}
+.tone-green{background:var(--green-bg);color:var(--green-fg)}
+.tl-card{background:var(--card);border-radius:12px;box-shadow:0 1px 3px var(--shadow-c);margin-bottom:10px;border:1px solid transparent;transition:background .2s}
+.tl-head{display:flex;align-items:center;min-height:60px}
+.tl-main{flex:1;display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:9px 2px 9px 12px;min-height:60px;justify-content:center;border-radius:12px 0 0 12px}
+.tl-title{font-size:15px;font-weight:600;line-height:1.35;display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px}
+.tl-sub{font-size:13px;color:var(--sub);line-height:1.4;margin-top:1px}
+.now-pill{font-size:13px;font-weight:600;line-height:1;padding:4px 8px;border-radius:20px;background:var(--p10);color:var(--primary-ink)}
+.miss{color:var(--error);font-weight:500}
+.bell{color:var(--sub)}
+.bell.on{color:var(--primary-ink)}
+.check{width:44px;height:44px;display:grid;place-items:center;flex:none;margin-right:4px}
+.check .ring{width:26px;height:26px;border-radius:13px;border:2px solid var(--line2);display:grid;place-items:center;color:transparent;transition:background .15s,border-color .15s}
+.check .ring svg{width:16px;height:16px}
+.check.on .ring{background:var(--primary);border-color:var(--primary);color:#fff}
+.check[aria-disabled=true]{opacity:.45}
+.tl-row.current .tl-card{border-color:var(--primary);background:var(--card)}
+.tl-row.current .tl-node{box-shadow:0 0 0 2px var(--primary)}
+.tl-row.missed .tl-card{background:transparent;box-shadow:none;border:1px dashed var(--line2)}
+.tl-row.missed .tl-node{opacity:.55;filter:grayscale(.8)}
+.tl-row.missed .tl-title,.tl-row.missed .tt{color:var(--sub)}
+.tl-row.done .tl-title{color:var(--title)}
+.tl-row.flash .tl-card{background:var(--p20)}
+.now-row{height:30px;align-items:center;margin:-2px 0 8px}
+.now-row .nl{font-size:13px;font-weight:700;color:var(--primary-ink);text-align:right}
+.now-row .tl-rail{height:100%;align-items:center}
+.now-dot{position:relative;z-index:1;width:12px;height:12px;border-radius:6px;background:var(--primary);box-shadow:0 0 0 3px var(--p20)}
+.now-line{display:flex;align-items:center;gap:8px}
+.now-line::before{content:'';flex:1;height:2px;border-radius:1px;background:var(--primary)}
+.now-line span{font-size:13px;font-weight:600;color:#fff;background:var(--primary);padding:2px 10px;border-radius:20px;white-space:nowrap}
+
+/* block body */
+.tl-body{border-top:1px solid var(--border);padding:12px;display:flex;flex-direction:column;gap:12px}
+.note{font-size:14px;color:var(--sub);line-height:1.6}
+.miss-note{font-size:14px;color:var(--error)}
+.small{font-size:13px;color:var(--sub)}
+.quote{background:var(--p10);border-radius:12px;padding:12px}
+.quote .tag{font-size:13px;font-weight:600;color:var(--primary-ink);margin-bottom:4px}
+.ar{font-family:var(--arabic);font-size:21px;line-height:2;text-align:right;color:var(--title);margin-bottom:4px}
+.quote blockquote{font-size:14px;line-height:1.65}
+.quote .tr{font-size:14px;color:var(--sub);margin-bottom:4px;line-height:1.6}
+.quote figcaption{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:2px}
+.quote figcaption span{font-size:13px;color:var(--sub)}
+.link{min-height:44px;margin:-6px -4px -10px 0;padding:0 4px;color:var(--primary-ink);font-size:13px;font-weight:600;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--line2);background:var(--card);font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:6px}
+.chip.on{background:var(--primary);border-color:var(--primary);color:#fff}
+.chip svg{width:14px;height:14px}
+.btn{min-height:44px;padding:0 16px;border-radius:8px;font-size:15px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn svg{width:18px;height:18px}
+.btn.primary{background:var(--primary);color:#fff}
+.btn.ghost{border:1px solid var(--primary);color:var(--primary-ink)}
+.btn.danger{border:1px solid var(--error);color:var(--error);align-self:flex-start}
+.btn.full{width:100%}
+.add-btn{width:100%;margin-top:4px;border-style:dashed;background:var(--card)}
+
+/* tasbih */
+.tasbih-row{display:flex;align-items:center;gap:16px}
+.tasbih-btn{position:relative;flex:none;width:112px;height:112px;border-radius:56px;background:var(--teal-bg);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--title);user-select:none;-webkit-tap-highlight-color:transparent}
+.tasbih-btn:active{transform:scale(.97)}
+.tasbih-btn svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.tasbih-btn .tc{font-size:30px;font-weight:700;line-height:1.1;position:relative}
+.tasbih-btn .tg{font-size:13px;color:var(--sub);position:relative}
+.tz{font-size:17px;font-weight:700}
+.tasbih-side{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.tasbih-side .link{margin:0 0 0 -4px}
+
+/* quran */
+.q-top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.q-big{font-size:20px;font-weight:700;line-height:1.3}
+.stepper{display:flex;flex-direction:column;align-items:center;gap:2px}
+.stepper-box{display:flex;align-items:center;border:1px solid var(--line2);border-radius:8px;background:var(--card)}
+.stepper-box button{width:44px;height:44px;font-size:20px;font-weight:600;color:var(--primary-ink)}
+.stepper-box output{min-width:34px;text-align:center;font-size:17px;font-weight:700}
+.kbar{height:6px;border-radius:3px;background:var(--p20);overflow:hidden}
+.kbar span{display:block;height:100%;background:var(--primary);border-radius:3px}
+.kadr{border:1px solid var(--purple-fg);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.kadr h3{font-size:15px;font-weight:700;color:var(--purple-fg);display:flex;gap:6px;align-items:center}
+.kadr .quote{background:var(--purple-bg)}
+
+/* fields */
+.field-label{display:block;font-size:13px;font-weight:600;color:var(--sub);margin:12px 0 6px}
+.input,textarea{width:100%;font-size:16px;border:1px solid var(--line2);border-radius:8px;background:var(--card);color:var(--title);padding:10px 12px}
+.input{height:48px}
+textarea{resize:vertical;min-height:96px;line-height:1.6}
+.input:focus,textarea:focus{border-color:var(--primary);outline:2px solid var(--p50);outline-offset:0}
+.err{font-size:13px;color:var(--error);margin-top:4px}
+
+/* overlays */
+.overlay{position:absolute;inset:0;z-index:30;display:flex;align-items:flex-end;justify-content:center}
+.backdrop{position:absolute;inset:0;background:rgba(0,0,0,.42);opacity:0;transition:opacity .22s}
+.sheet{position:relative;width:100%;max-width:520px;max-height:88%;overflow-y:auto;background:var(--card);border-radius:16px 16px 0 0;padding:8px 16px 20px;transform:translateY(100%);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.overlay.open .backdrop{opacity:1}
+.overlay.open .sheet{transform:none}
+.handle{width:36px;height:4px;border-radius:2px;background:var(--line2);margin:0 auto 6px}
+.sheet-head{display:flex;align-items:center;justify-content:space-between}
+.sheet-head h2{font-size:17px;font-weight:700}
+.sheet-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.opt-list{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.opt{min-height:52px;display:flex;align-items:center;gap:12px;padding:0 14px;border:1px solid var(--line2);border-radius:12px;font-size:15px;font-weight:500;text-align:left}
+.opt .radio{width:20px;height:20px;border-radius:10px;border:2px solid var(--line2);flex:none;display:grid;place-items:center}
+.opt.on{border-color:var(--primary);background:var(--p10)}
+.opt.on .radio{border-color:var(--primary)}
+.opt.on .radio::after{content:'';width:10px;height:10px;border-radius:5px;background:var(--primary)}
+.kaza{margin:14px 0;padding:12px;border-radius:12px;background:var(--p10);display:flex;flex-direction:column;gap:2px}
+.kaza b{font-size:15px}
+.kaza span{font-size:13px;color:var(--sub)}
+.fast-body .quote{margin-bottom:14px}
+
+/* toast */
+.toast{position:absolute;left:50%;bottom:100px;z-index:50;transform:translate(-50%,8px);opacity:0;pointer-events:none;max-width:calc(100% - 32px);width:max-content;display:flex;align-items:center;gap:12px;background:var(--toast);color:#fff;border-radius:20px;padding:9px 16px;font-size:14px;line-height:1.4;box-shadow:0 2px 8px rgba(0,0,0,.2);transition:opacity .2s,transform .2s}
+.toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.toast button{min-height:44px;margin:-10px -6px -10px 0;padding:0 6px;color:#9FE0C4;font-weight:700;font-size:14px;white-space:nowrap}
+
+/* ---------- notes ---------- */
+.notes{flex:0 1 400px;position:sticky;top:24px;background:var(--card);border-radius:16px;padding:22px 22px 18px;box-shadow:0 1px 3px var(--shadow-c);font-size:15px;line-height:1.65}
+.notes .kicker{font-size:13px;color:var(--sub)}
+.notes h2{font-size:22px;font-weight:700;line-height:1.3;margin:2px 0 8px}
+.notes h3{font-size:15px;font-weight:700;margin:18px 0 6px}
+.notes ul{padding-left:18px}
+.notes li{margin:3px 0}
+.notes li::marker{color:var(--primary)}
+.pros{display:grid;gap:8px}
+.pros p{padding:10px 12px;border-radius:12px;background:var(--p10);font-size:14px}
+.pros p.risk{background:var(--scaffold)}
+.pros b{font-weight:700}
+.demo{margin-top:18px;padding:14px;border:1px solid var(--border);border-radius:12px}
+.demo h3{margin-top:0}
+.slider-row{display:flex;align-items:center;gap:12px}
+.slider-row input{flex:1;height:44px;accent-color:var(--primary)}
+.slider-row output{flex:none;min-width:86px;text-align:right;font-weight:700;color:var(--primary-ink)}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 8px}
+.presets .chip{font-size:13px}
+.demo-actions{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px}
+.back-link{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;color:var(--primary-ink);font-weight:600;text-decoration:none}
+.back-link:hover{text-decoration:underline}
+
+/* ---------- narrow ---------- */
+@media (max-width:899px){
+  body{background:var(--scaffold)}
+  .stage{display:block;padding:0}
+  .device{width:auto;padding:0;border-radius:0;background:none;box-shadow:none}
+  .screen{width:auto;height:auto;border-radius:0;overflow:visible;display:block}
+  .statusbar{display:none}
+  .appbar{position:sticky;top:0}
+  .scroll{overflow:visible}
+  .overlay,.toast{position:fixed}
+  .only-narrow{display:inline-grid}
+  .notes{position:static;margin:8px 12px 24px;padding:18px 16px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="device">
+    <div class="screen" id="screen">
+      <div class="statusbar" aria-hidden="true">
+        <span id="sb-time">৪:১২</span>
+        <span class="island"></span>
+        <span class="sb-icons">
+          <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>
+          <svg width="15" height="11" viewBox="0 0 15 11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1 4a9.5 9.5 0 0 1 13 0M3.4 6.5a6 6 0 0 1 8.2 0M5.8 9a2.5 2.5 0 0 1 3.4 0"/></svg>
+          <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".5" y=".5" width="21" height="11" rx="3.5" stroke="currentColor" opacity=".45"/><rect x="2" y="2" width="15" height="8" rx="2" fill="currentColor"/><rect x="22.5" y="4" width="2" height="4" rx="1" fill="currentColor" opacity=".45"/></svg>
+        </span>
+      </div>
+      <header class="appbar">
+        <button class="icon-btn" data-act="back" aria-label="ফিরে যান" id="btn-back"></button>
+        <h1>রমাদান প্ল্যানার</h1>
+        <button class="today-btn" data-act="today" id="btn-today" hidden>আজ</button>
+        <button class="icon-btn" data-act="open-add" aria-label="ব্লক যোগ করুন" id="btn-add"></button>
+        <button class="icon-btn only-narrow" data-act="info" aria-label="এই কনসেপ্ট সম্পর্কে" id="btn-info"></button>
+      </header>
+      <main class="scroll" id="scroll">
+        <div class="strip-head"><h2>রমাদান ১৪৪৮</h2><span>নমুনা ডেটা · ঢাকা</span></div>
+        <div class="strip" id="strip" aria-label="রমাদানের দিন"></div>
+
+        <section class="hero" id="hero" aria-label="এখনকার অবস্থা">
+          <div class="hero-top">
+            <p class="phase" id="h-phase">রোজা চলছে</p>
+            <button class="fast-pill" data-act="fast" id="h-fast"></button>
+          </div>
+          <p class="cd-label" id="h-label">ইফতার বাকি</p>
+          <p class="cd" id="h-cd">০০:০০:০০</p>
+          <div class="hbar" role="progressbar" aria-label="রোজার দিন কতটা গেল" aria-valuemin="0" aria-valuemax="100" id="h-bar"><span id="h-fill"></span></div>
+          <div class="hero-times"><span>সেহরি শেষ <b id="h-sehri"></b></span><span>ইফতার <b id="h-iftar"></b></span></div>
+          <p class="hero-foot" id="h-foot"></p>
+        </section>
+
+        <div class="summary" id="summary"></div>
+
+        <div class="sec-head"><h2 id="tl-title">আজকের ছন্দ</h2><span id="tl-meta"></span></div>
+        <p class="day-note" id="day-note" hidden></p>
+        <ol class="tl" id="tl" aria-label="দিনের টাইমলাইন"></ol>
+        <button class="btn ghost add-btn" data-act="open-add" id="btn-add2"></button>
+      </main>
+
+      <div class="overlay" id="ov-add" hidden>
+        <div class="backdrop" data-act="close"></div>
+        <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="add-title">
+          <form id="add-form" novalidate>
+            <div class="handle"></div>
+            <div class="sheet-head"><h2 id="add-title">ব্লক যোগ করুন</h2><button type="button" class="icon-btn" data-act="close" aria-label="বন্ধ করুন" data-icon="x"></button></div>
+            <p class="small" id="add-day"></p>
+            <label class="field-label" for="f-name">নাম</label>
+            <input class="input" id="f-name" type="text" maxlength="40" autocomplete="off" placeholder="যেমন: পরিবারের সাথে হাদিস পাঠ">
+            <p class="err" id="f-err" hidden>একটা নাম লিখুন</p>
+            <label class="field-label" for="f-time">সময়</label>
+            <input class="input" id="f-time" type="time" value="15:00">
+            <p class="field-label" id="f-type-l">ধরন</p>
+            <div class="chips" role="radiogroup" aria-labelledby="f-type-l" id="f-types"></div>
+            <div class="sheet-actions"><button type="button" class="btn ghost" data-act="close">বাতিল</button><button type="submit" class="btn primary">যোগ করুন</button></div>
+          </form>
+        </div>
+      </div>
+
+      <div class="overlay" id="ov-fast" hidden>
+        <div class="backdrop" data-act="close"></div>
+        <div class="sheet fast-body" role="dialog" aria-modal="true" aria-labelledby="fast-title" id="fast-body"></div>
+      </div>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"><span id="toast-msg"></span><button id="toast-act" data-act="toastact" hidden></button></div>
+    </div>
+  </div>
+
+  <aside class="notes" id="notes" aria-label="কনসেপ্ট নোট">
+    <p class="kicker">কনসেপ্ট ১ · টাইমলাইন</p>
+    <h2>দিনের ছন্দ</h2>
+    <p>রমাদানের প্ল্যান হয় একটা দিনের ছন্দ ধরে: তাহাজ্জুদ আর সেহরি থেকে শুরু, তারাবিহ আর ঘুমানোর আগের রিফ্লেকশনে শেষ। তাই স্ক্রিনের নায়ক আজকের দিনের একটা খাড়া টাইমলাইন। এখন কোথায় আছেন, পরের কাজ কী, কোনটা বাদ পড়ল, সব এক নজরে। পুরো মাসের জন্য ওপরে ৩০ দিনের ছোট একটা স্ট্রিপ।</p>
+
+    <h3>ফিচার</h3>
+    <ul>
+      <li>১–৩০ রমাদানের দিন-স্ট্রিপ, পার হওয়া দিনে সম্পন্নের ছোট ডট</li>
+      <li>সবুজ "এখন" কার্ড: চলতি অবস্থা, ইফতার/সেহরির লাইভ কাউন্টডাউন, রোজার দিনের অগ্রগতি</li>
+      <li>সময় ধরে ১২টা ব্লক + নিজের ব্লক, মাঝে "এখন" লাইন, বাদ পড়া ব্লক হালকা করে দেখানো</li>
+      <li>ব্লক খুললেই কাজ: তাসবিহ কাউন্টার, খতম প্ল্যান থেকে আজকের পৃষ্ঠা, ইফতারের দোয়া, হাদিস/আয়াত, রিফ্লেকশন</li>
+      <li>প্রতিটা ব্লকে বেল দিয়ে রিমাইন্ডার</li>
+      <li>রোজার অবস্থা (রেখেছি / রাখা হয়নি / ওজর) আর কাযা হিসাব</li>
+      <li>শেষ দশকের বিজোড় রাতের আগের দিনে তারাবিহ ব্লকে কদরের দোয়া</li>
+    </ul>
+
+    <h3>কীভাবে ট্রাই করবেন</h3>
+    <ul>
+      <li>কোনো ব্লকে ট্যাপ করে খুলুন; গোল বাটনে টিক, বেল-এ রিমাইন্ডার</li>
+      <li>"সকালের যিকির" খুলে বড় বৃত্তে ট্যাপ করে গুনুন</li>
+      <li>"কুরআন সেশন"-এ পৃষ্ঠা কমান-বাড়ান, খতমের হার বদলাবে</li>
+      <li>নিচের "ব্লক যোগ করুন" দিয়ে নিজের ব্লক বসান, তারপর মুছে "ফিরিয়ে আনুন" দেখুন</li>
+      <li>সবুজ কার্ডের "রোজা" পিলে ট্যাপ করে ওজর বাছাই করুন</li>
+      <li>স্ট্রিপে ১০ বা ২০ রমাদানে যান (২০-এ এশা ও তারাবিহ খুলুন)</li>
+      <li>নিচের স্লাইডারে সময় বদলে সেহরি, দুপুর, ইফতার আর রাত দেখুন</li>
+    </ul>
+
+    <h3>সুবিধা ও ঝুঁকি</h3>
+    <div class="pros">
+      <p><b>সুবিধা:</b> রোজাদারের রোজকার অভ্যাসের সাথে মেলে। "এখন কী করব" সবসময় চোখের সামনে, তাই খুব কাজের। সালাত, কুরআন, দোয়া সব সময় ধরে এক জায়গায়।</p>
+      <p class="risk"><b>ঝুঁকি:</b> পুরো মাসের ওভারভিউ দুর্বল, শুধু ছোট ডট। ব্লক বেশি হলে লম্বা স্ক্রল। সবার রুটিন এক না, তাই ব্লক লুকানো/সময় বদলানোর অপশন লাগবে।</p>
+    </div>
+
+    <section class="demo" aria-labelledby="demo-title">
+      <h3 id="demo-title">সময় বদলে দেখুন</h3>
+      <div class="slider-row">
+        <input type="range" id="slider" min="180" max="1439" step="1" value="972" aria-label="নমুনা ঘড়ির সময়">
+        <output id="slider-out" for="slider">বিকেল ৪:১২</output>
+      </div>
+      <div class="presets">
+        <button class="chip" data-act="preset" data-v="280">সেহরির আগে</button>
+        <button class="chip" data-act="preset" data-v="780">দুপুর</button>
+        <button class="chip" data-act="preset" data-v="1070">ইফতারের আগে</button>
+        <button class="chip" data-act="preset" data-v="1230">তারাবিহর পরে</button>
+      </div>
+      <p class="small">নমুনা ঘড়ি আসল সেকেন্ডের সাথে চলতে থাকে। সময় বদলালে আজকের দিন (১২ রমাদান) খুলে যায়। স্ট্রিপের ডট: গাঢ় সবুজ = প্রায় সব হয়েছে, হালকা = অর্ধেকের বেশি, ফাঁকা = কম, বাদামি = ওজর।</p>
+      <div class="demo-actions">
+        <span class="small">নমুনা ডেটা · ঢাকা</span>
+        <button class="btn ghost" data-act="reset">রিসেট ডেমো</button>
+      </div>
+    </section>
+
+    <a class="back-link" href="index.html">← সব কনসেপ্ট</a>
+  </aside>
+</div>
+
+<script>
+{
+  /* ---------- helpers ---------- */
+  const BN = '০১২৩৪৫৬৭৮৯';
+  const bn = v => String(v).replace(/\d/g, d => BN[d]);
+  const pad = n => String(n).padStart(2, '0');
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const $ = s => document.querySelector(s);
+  const TODAY = 12, TOTAL_PAGES = 604, KEY = 'rp1_state';
+  const reduceMotion = (() => { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } })();
+
+  const store = {
+    get() { try { const s = localStorage.getItem(KEY); return s ? JSON.parse(s) : null; } catch (e) { return null; } },
+    set(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} },
+    clear() { try { localStorage.removeItem(KEY); } catch (e) {} }
+  };
+
+  const svg = (p, size) => `<svg viewBox="0 0 24 24" width="${size || 20}" height="${size || 20}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
+  const P = {
+    back: '<path d="M19 12H5M11 18l-6-6 6-6"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>',
+    info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
+    check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+    bell: '<path d="M6 15.5V10a6 6 0 1 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',
+    bellOn: '<path d="M6 15.5V10a6 6 0 1 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/><path d="M2.5 8.5A9 9 0 0 1 5 4M21.5 8.5A9 9 0 0 0 19 4"/>',
+    moonStar: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/><path d="M17 3v4M15 5h4"/>',
+    moon: '<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/>',
+    bowl: '<path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M9 21h6"/><path d="M9.5 3c-.8 1 .8 2 0 3.5M14 3c-.8 1 .8 2 0 3.5"/>',
+    sunrise: '<path d="M3 18h18M6.5 18a5.5 5.5 0 0 1 11 0"/><path d="M12 3v4M5.6 8.6L7 10M18.4 8.6L17 10"/><path d="M8 21.5h8"/>',
+    beads: '<circle cx="12" cy="4.5" r="1.6"/><circle cx="17.3" cy="6.7" r="1.6"/><circle cx="19.5" cy="12" r="1.6"/><circle cx="17.3" cy="17.3" r="1.6"/><circle cx="6.7" cy="6.7" r="1.6"/><circle cx="4.5" cy="12" r="1.6"/><circle cx="6.7" cy="17.3" r="1.6"/><path d="M12 18v4"/>',
+    book: '<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>',
+    bookOpen: '<path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>',
+    sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+    sunLow: '<circle cx="12" cy="13" r="4"/><path d="M12 5v2M5.6 7.6L7 9M18.4 7.6L17 9M3 13h2M19 13h2M4 20h16"/>',
+    sunset: '<path d="M3 18h18M6.5 18a5.5 5.5 0 0 1 11 0"/><path d="M12 10V3M9 7l3 3 3-3"/><path d="M8 21.5h8"/>',
+    hands: '<path d="M11 20H8.5a3.5 3.5 0 0 1-3.5-3.5V9.5a1.5 1.5 0 0 1 3 0V14"/><path d="M11 20v-6.5a2 2 0 0 0-2-2"/><path d="M13 20h2.5a3.5 3.5 0 0 0 3.5-3.5V9.5a1.5 1.5 0 0 0-3 0V14"/><path d="M13 20v-6.5a2 2 0 0 1 2-2"/>',
+    glass: '<path d="M6 3h12l-1.6 17.2a2 2 0 0 1-2 1.8H9.6a2 2 0 0 1-2-1.8z"/><path d="M6.6 9.5h10.8"/>',
+    mosque: '<path d="M3 21h18M4.5 21v-9M19.5 21v-9M4.5 12V9M19.5 12V9"/><path d="M8 21v-5a4 4 0 0 1 8 0v5"/><path d="M7 12a5 5 0 0 1 10 0"/><path d="M12 7V4"/>',
+    pen: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+    users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/>',
+    flag: '<path d="M5 21V4M5 4h12l-2.5 4L17 12H5"/>',
+    trash: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
+    chevron: '<path d="M6 9l6 6 6-6"/>',
+    x: '<path d="M6 6l12 12M18 6L6 18"/>'
+  };
+  const ICON = {};
+  Object.keys(P).forEach(k => { ICON[k] = svg(P[k]); });
+
+  /* ---------- content (verified list only) ---------- */
+  const C = {
+    V1: { ar: 'يَا أَيُّهَا الَّذِينَ آمَنُوا كُتِبَ عَلَيْكُمُ الصِّيَامُ كَمَا كُتِبَ عَلَى الَّذِينَ مِن قَبْلِكُمْ لَعَلَّكُمْ تَتَّقُونَ', bn: 'হে মুমিনগণ! তোমাদের ওপর রোজা ফরজ করা হয়েছে, যেমন ফরজ করা হয়েছিল তোমাদের পূর্ববর্তীদের ওপর, যাতে তোমরা তাকওয়া অর্জন করতে পারো।', ref: 'সূরা বাকারা ২:১৮৩', kind: 'q' },
+    V2: { ar: 'شَهْرُ رَمَضَانَ الَّذِي أُنزِلَ فِيهِ الْقُرْآنُ هُدًى لِّلنَّاسِ', bn: 'রমাদান মাস, যে মাসে কুরআন নাজিল হয়েছে মানুষের জন্য হিদায়াত হিসেবে।', ref: 'সূরা বাকারা ২:১৮৫', kind: 'q' },
+    V3: { ar: 'وَإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي قَرِيبٌ', bn: 'আমার বান্দারা যখন আমার সম্পর্কে আপনাকে জিজ্ঞেস করে, আমি তো কাছেই আছি।', ref: 'সূরা বাকারা ২:১৮৬', kind: 'q' },
+    V4: { ar: 'لَيْلَةُ الْقَدْرِ خَيْرٌ مِّنْ أَلْفِ شَهْرٍ', bn: 'কদরের রাত হাজার মাসের চেয়েও উত্তম।', ref: 'সূরা কদর ৯৭:৩', kind: 'q' },
+    H1: { ar: 'مَنْ صَامَ رَمَضَانَ إِيمَانًا وَاحْتِسَابًا غُفِرَ لَهُ مَا تَقَدَّمَ مِنْ ذَنْبِهِ', bn: 'যে ঈমানের সাথে ও সওয়াবের আশায় রমাদানের রোজা রাখে, তার আগের গুনাহ মাফ করে দেওয়া হয়।', ref: 'সহিহ বুখারি ৩৮', kind: 'h' },
+    H2: { bn: 'যে ঈমানের সাথে ও সওয়াবের আশায় রমাদানের রাতে নামাজে দাঁড়ায়, তার আগের গুনাহ মাফ করে দেওয়া হয়।', ref: 'সহিহ বুখারি ৩৭', kind: 'h' },
+    H3: { ar: 'تَسَحَّرُوا فَإِنَّ فِي السَّحُورِ بَرَكَةً', bn: 'তোমরা সেহরি খাও, কারণ সেহরিতে বরকত আছে।', ref: 'সহিহ বুখারি ১৯২৩', kind: 'h' },
+    H4: { bn: 'যে রোজাদারকে ইফতার করায়, সে রোজাদারের সমান সওয়াব পায়, আর রোজাদারের সওয়াব একটুও কমে না।', ref: 'জামে তিরমিজি ৮০৭', kind: 'h' },
+    H5: { bn: 'যে মিথ্যা কথা ও সে অনুযায়ী কাজ ছাড়তে পারে না, তার খাবার-পানীয় ছেড়ে দেওয়ায় আল্লাহর কোনো প্রয়োজন নেই।', ref: 'সহিহ বুখারি ১৯০৩', kind: 'h' },
+    H6: { bn: 'তোমরা রমাদানের শেষ দশকের বিজোড় রাতগুলোতে লাইলাতুল কদর খোঁজো।', ref: 'সহিহ বুখারি ২০১৭', kind: 'h' },
+    D1: { ar: 'ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ وَثَبَتَ الْأَجْرُ إِنْ شَاءَ اللَّهُ', tr: 'যাহাবায যামাউ ওয়াবতাল্লাতিল উরুকু ওয়া সাবাতাল আজরু ইনশাআল্লাহ।', bn: 'পিপাসা দূর হলো, শিরাগুলো সিক্ত হলো, আর আল্লাহ চাইলে সওয়াব নিশ্চিত হলো।', ref: 'সুনান আবু দাউদ ২৩৫৭', kind: 'd' },
+    D2: { ar: 'اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي', tr: "আল্লাহুম্মা ইন্নাকা আফুউন তুহিব্বুল আফওয়া ফা'ফু আন্নি।", bn: 'হে আল্লাহ! আপনি ক্ষমাশীল, ক্ষমা করতে ভালোবাসেন, তাই আমাকে ক্ষমা করুন।', ref: 'জামে তিরমিজি ৩৫১৩', kind: 'd' }
+  };
+  const LINK = {
+    q: ['কুরআনে দেখুন', 'কুরআন রিডার খুলবে (ডেমো)'],
+    h: ['হাদিস দেখুন', 'হাদিস বিভাগ খুলবে (ডেমো)'],
+    d: ['দোয়া বিভাগে দেখুন', 'দোয়া বিভাগ খুলবে (ডেমো)']
+  };
+  function quote(c, tag) {
+    const l = LINK[c.kind];
+    return `<figure class="quote">${tag ? `<p class="tag">${tag}</p>` : ''}${c.ar ? `<p class="ar" lang="ar" dir="rtl">${c.ar}</p>` : ''}${c.tr ? `<p class="tr">উচ্চারণ: ${esc(c.tr)}</p>` : ''}<blockquote>${c.kind === 'd' ? 'অর্থ: ' : ''}“${c.bn}”</blockquote><figcaption><span>${c.ref}</span><button class="link" data-act="link" data-msg="${l[1]}">${l[0]}</button></figcaption></figure>`;
+  }
+
+  /* ---------- time & calendar ---------- */
+  const WD_SHORT = ['রবি', 'সোম', 'মঙ্গল', 'বুধ', 'বৃহঃ', 'শুক্র', 'শনি'];
+  const WD_FULL = ['রবিবার', 'সোমবার', 'মঙ্গলবার', 'বুধবার', 'বৃহস্পতিবার', 'শুক্রবার', 'শনিবার'];
+  const MONTH = ['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ'];
+  function greg(d) { const dt = new Date(2027, 1, 8 + d); return { wd: dt.getDay(), date: dt.getDate(), month: MONTH[dt.getMonth()] }; }
+  function times(d) {
+    const sehri = 312 - Math.floor(d / 2);
+    const iftar = 1074 + Math.floor(d * 4 / 10);
+    return { sehri, fajr: sehri + 6, sunrise: 384 - Math.floor(d / 2), zuhr: 734, asr: 965 + Math.floor(d * 2 / 10), iftar, isha: iftar + 74 };
+  }
+  function fmt12(min) {
+    min = ((min % 1440) + 1440) % 1440;
+    const h = Math.floor(min / 60), m = min % 60;
+    const p = min < 240 ? 'রাত' : min < 360 ? 'ভোর' : min < 720 ? 'সকাল' : min < 900 ? 'দুপুর' : min < 1050 ? 'বিকেল' : min < 1140 ? 'সন্ধ্যা' : 'রাত';
+    return { t: bn(`${h % 12 || 12}:${pad(m)}`), p };
+  }
+  const fmt = min => { const f = fmt12(min); return `${f.p} ${f.t}`; };
+  const ODD_NIGHTS = [21, 23, 25, 27, 29];
+
+  /* ---------- state ---------- */
+  const BASE_IDS = ['tahajjud', 'sehri', 'fajr', 'zikr', 'quran', 'zuhr', 'asr', 'iftarprep', 'iftar', 'maghrib', 'isha', 'reflect'];
+  const PAGES_SEED = [21, 21, 10, 21, 22, 18, 20, 20, 20, 21, 20];
+  const MISS = { 1: ['tahajjud', 'reflect'], 2: ['tahajjud', 'sehri', 'iftarprep', 'reflect'], 3: ['reflect', 'quran'], 4: ['tahajjud'], 5: [], 6: ['tahajjud', 'zikr'], 7: ['reflect'], 8: [], 9: ['tahajjud', 'reflect'], 10: ['zikr'], 11: ['tahajjud'] };
+  const NOTES_SEED = {
+    10: 'আজ ইফতারের আগে কিছুক্ষণ চুপচাপ দোয়া করেছি। কাল সকালের যিকির বাদ দেব না।',
+    11: 'ফজরের পরে কুরআন পড়াটা সবচেয়ে ভালো গেল। রাতে একটু আগে ঘুমাব, তাহাজ্জুদের জন্য।'
+  };
+  const ZIKR = ['সুবহানাল্লাহ', 'আলহামদুলিল্লাহ', 'আল্লাহু আকবার', 'আস্তাগফিরুল্লাহ', 'লা ইলাহা ইল্লাল্লাহ'];
+  const TYPES = {
+    worship: { label: 'ইবাদত', icon: 'hands', tone: 'green' },
+    read: { label: 'পড়া', icon: 'bookOpen', tone: 'brown' },
+    family: { label: 'পরিবার', icon: 'users', tone: 'red' },
+    other: { label: 'অন্যান্য', icon: 'flag', tone: 'teal' }
+  };
+
+  function seed() {
+    const days = {};
+    for (let d = 1; d <= 30; d++) {
+      const day = { checks: {}, custom: [], note: '', zikr: { sel: 0, counts: [0, 0, 0, 0, 0] }, pages: 0, choice: {}, fast: null, reason: null };
+      if (d < TODAY) {
+        BASE_IDS.forEach(id => { if (MISS[d].indexOf(id) === -1) day.checks[id] = true; });
+        day.pages = PAGES_SEED[d - 1];
+        day.fast = d === 2 ? 'ozr' : 'kept';
+        if (d === 2) day.reason = 'সফর';
+        day.zikr.counts = day.checks.zikr ? [33, 33, 33, 33, 33] : [33, 14, 0, 0, 0];
+        day.note = NOTES_SEED[d] || (day.checks.reflect ? 'আলহামদুলিল্লাহ, দিনটা মোটামুটি ভালো গেল।' : '');
+        day.choice = { fajr: 'জামাতে', zuhr: d % 3 ? 'জামাতে' : 'একা', asr: 'জামাতে', maghrib: 'জামাতে', isha: d % 2 ? '৮ রাকাত' : '২০ রাকাত' };
+      }
+      if (d === TODAY) {
+        ['tahajjud', 'sehri', 'fajr', 'zikr', 'quran', 'zuhr', 'asr'].forEach(id => { day.checks[id] = true; });
+        day.pages = 21;
+        day.fast = 'kept';
+        day.zikr = { sel: 4, counts: [33, 33, 33, 33, 12] };
+        day.choice = { tahajjud: '২ রাকাত', fajr: 'জামাতে', zuhr: 'জামাতে', asr: 'একা' };
+        day.custom = [{ id: 'c_seed', name: 'বাচ্চাদের সাথে কুরআন শেখা', time: 930, type: 'family' }];
+      }
+      days[d] = day;
+    }
+    return { v: 1, days, reminders: { sehri: true, iftar: true, quran: true } };
+  }
+
+  let state = store.get();
+  if (!state || state.v !== 1 || !state.days || !state.days[30]) state = seed();
+  const save = () => store.set(state);
+
+  const START_SEC = 16 * 3600 + 12 * 60;
+  let simSec = START_SEC;
+  let selDay = TODAY;
+  let openId = null;
+  let fastOpener = null, addOpener = null;
+  let addType = 'worship';
+  let toastAction = null, toastTimer = null;
+  let lastSig = '', lastMin = -1;
+
+  /* ---------- derived ---------- */
+  function totalPages() { let t = 0; for (let i = 1; i <= 30; i++) t += state.days[i].pages || 0; return Math.min(TOTAL_PAGES, t); }
+  function quranTarget(d) {
+    let before = 0;
+    for (let i = 1; i < d; i++) before += state.days[i].pages || 0;
+    before = Math.min(TOTAL_PAGES, before);
+    const left = TOTAL_PAGES - before, daysLeft = 31 - d;
+    const n = Math.min(left, Math.ceil(left / daysLeft));
+    return { n, start: Math.min(TOTAL_PAGES, before + 1), end: Math.min(TOTAL_PAGES, before + n) };
+  }
+  const para = p => p <= 21 ? 1 : Math.min(30, 1 + Math.ceil((p - 21) / 20));
+  function paraText(q) { const a = para(q.start), b = para(q.end); return a === b ? `পারা ${bn(a)}` : `পারা ${bn(a)}–${bn(b)}`; }
+
+  const REMIND = {
+    tahajjud: 'সেহরি শেষের ১ ঘণ্টা আগে', sehri: 'সেহরি শেষের ৩০ মিনিট আগে', fajr: 'ফজরের আজানের সময়ে', zikr: 'ফজরের ২০ মিনিট পরে',
+    quran: 'কুরআন সেশনের সময়ে', zuhr: 'যোহরের আজানের সময়ে', asr: 'আসরের আজানের সময়ে', iftarprep: 'ইফতারের ৩০ মিনিট আগে',
+    iftar: 'ইফতারের ১০ মিনিট আগে', maghrib: 'মাগরিবের সময়ে', isha: 'এশার আজানের সময়ে', reflect: 'রাত ১০:৩০-এ'
+  };
+
+  function blocksFor(d) {
+    const T = times(d), day = state.days[d], q = quranTarget(d);
+    const oddNext = ODD_NIGHTS.indexOf(d + 1) !== -1;
+    const list = [
+      { id: 'tahajjud', time: T.sehri - 60, title: 'তাহাজ্জুদ', sub: 'শেষ রাতের নামাজ', icon: 'moonStar', tone: 'purple' },
+      { id: 'sehri', time: T.sehri - 35, title: 'সেহরি', sub: `শেষ সময় ${fmt(T.sehri)}`, icon: 'bowl', tone: 'green' },
+      { id: 'fajr', time: T.fajr, title: 'ফজর', sub: `সূর্যোদয় ${fmt(T.sunrise)}`, icon: 'sunrise', tone: 'purple' },
+      { id: 'zikr', time: T.fajr + 20, title: 'সকালের যিকির', sub: '৫টা যিকির, ৩৩ বার করে', icon: 'beads', tone: 'teal' },
+      { id: 'quran', time: T.fajr + 40, title: 'কুরআন সেশন', sub: q.n > 0 ? `আজ ${bn(q.n)} পৃষ্ঠা · ${paraText(q)}` : 'খতম হয়ে গেছে, আলহামদুলিল্লাহ', icon: 'book', tone: 'blue' },
+      { id: 'zuhr', time: T.zuhr, title: 'যোহর', sub: 'দুপুরের নামাজ', icon: 'sun', tone: 'purple' },
+      { id: 'asr', time: T.asr, title: 'আসর', sub: 'বিকেলের নামাজ', icon: 'sunLow', tone: 'purple' },
+      { id: 'iftarprep', time: T.iftar - 30, title: 'ইফতারের প্রস্তুতি ও দোয়া', sub: 'দোয়ার জন্য একটু সময় রাখুন', icon: 'hands', tone: 'green' },
+      { id: 'iftar', time: T.iftar, title: 'ইফতার', sub: 'রোজা খোলার সময়', icon: 'glass', tone: 'green' },
+      { id: 'maghrib', time: T.iftar + 5, title: 'মাগরিব', sub: 'ইফতারের পরেই', icon: 'sunset', tone: 'purple' },
+      { id: 'isha', time: T.isha, title: 'এশা ও তারাবিহ', sub: oddNext ? `আজ ${bn(d + 1)} রমাদানের রাত · বিজোড় রাত` : 'রাতের নামাজ', icon: 'mosque', tone: 'purple' },
+      { id: 'reflect', time: 1350, title: 'ঘুমানোর আগে রিফ্লেকশন', sub: day.note ? 'লেখা হয়েছে' : 'আজকের দিনটা নিয়ে দুই লাইন', icon: 'pen', tone: 'brown' }
+    ];
+    day.custom.forEach(c => {
+      const t = TYPES[c.type] || TYPES.other;
+      list.push({ id: c.id, time: c.time, title: c.name, sub: `${t.label} · আপনার যোগ করা`, icon: t.icon, tone: t.tone, custom: true, type: c.type });
+    });
+    list.sort((a, b) => a.time - b.time);
+    return list;
+  }
+  function counts(d) {
+    const day = state.days[d], bl = blocksFor(d);
+    return { done: bl.filter(b => day.checks[b.id]).length, total: bl.length };
+  }
+  function streak() { let s = 0; for (let d = TODAY; d >= 1; d--) { if (state.days[d].fast === 'kept') s++; else break; } return s; }
+  function kaza() { let k = 0; for (let d = 1; d <= TODAY; d++) { const f = state.days[d].fast; if (f === 'missed' || f === 'ozr') k++; } return k; }
+  const khatamPct = () => Math.floor(totalPages() / TOTAL_PAGES * 100);
+  function fastLabel(d) {
+    const day = state.days[d];
+    if (d > TODAY) return 'সামনে';
+    if (day.fast === 'kept') return d === TODAY ? 'রাখছি' : 'রেখেছি';
+    if (day.fast === 'missed') return 'রাখা হয়নি';
+    if (day.fast === 'ozr') return `ওজর · ${day.reason || 'অসুস্থতা'}`;
+    return 'ঠিক করুন';
+  }
+
+  /* ---------- toast ---------- */
+  function toast(msg, action, ms) {
+    const t = $('#toast'), b = $('#toast-act');
+    $('#toast-msg').textContent = msg;
+    if (action) { b.hidden = false; b.textContent = action.label; toastAction = action.fn; } else { b.hidden = true; toastAction = null; }
+    t.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { t.classList.remove('show'); toastAction = null; }, ms || 2000);
+  }
+  function canEdit() {
+    if (selDay > TODAY) { toast('এই দিন এখনো আসেনি'); return false; }
+    return true;
+  }
+
+  /* ---------- render: strip ---------- */
+  function renderStrip() {
+    let h = '';
+    for (let d = 1; d <= 30; d++) {
+      const g = greg(d), isT = d === TODAY, sel = d === selDay, past = d < TODAY;
+      let mark = '<span class="dot"></span>', extra = '';
+      if (past) {
+        const c = counts(d), r = c.done / c.total;
+        const cls = state.days[d].fast === 'ozr' ? 'ozr' : r >= 0.85 ? 'full' : r >= 0.5 ? 'half' : 'low';
+        mark = `<span class="dot ${cls}"></span>`;
+        extra = `, ${bn(c.done)}/${bn(c.total)} সম্পন্ন${state.days[d].fast === 'ozr' ? ', ওজর' : ''}`;
+      } else if (!isT && ODD_NIGHTS.indexOf(d) !== -1) {
+        mark = svg(P.moon, 11);
+        extra = ', বিজোড় রাত';
+      }
+      h += `<button class="day${isT ? ' today' : ''}${sel ? ' sel' : ''}${d > TODAY ? ' future' : ''}" data-act="day" data-v="${d}" data-fk="day:${d}" aria-pressed="${sel}" aria-label="${bn(d)} রমাদান, ${WD_FULL[g.wd]}${isT ? ', আজ' : ''}${extra}"><span class="wd">${WD_SHORT[g.wd]}</span><span class="dn">${bn(d)}</span><span class="mark">${mark}</span></button>`;
+    }
+    withFocus(() => { $('#strip').innerHTML = h; });
+  }
+  function centerDay(d, smooth) {
+    const strip = $('#strip'), el = strip.querySelector(`[data-v="${d}"]`);
+    if (!el) return;
+    const left = el.offsetLeft - strip.clientWidth / 2 + el.offsetWidth / 2;
+    try { strip.scrollTo({ left, behavior: smooth && !reduceMotion ? 'smooth' : 'auto' }); } catch (e) { strip.scrollLeft = left; }
+  }
+
+  /* ---------- render: hero ---------- */
+  function heroInfo(sec) {
+    const T = times(TODAY), m = sec / 60;
+    if (m < T.sehri) return { phase: 'সেহরির সময়', icon: P.bowl, label: 'সেহরি শেষ হতে বাকি', target: T.sehri * 60, prog: 0 };
+    if (m < T.iftar) return { phase: 'রোজা চলছে', icon: P.sun, label: 'ইফতার বাকি', target: T.iftar * 60, prog: (sec - T.sehri * 60) / ((T.iftar - T.sehri) * 60) };
+    if (m < T.isha) return { phase: 'রোজা পূর্ণ হলো', icon: P.glass, label: 'এশা ও তারাবিহ বাকি', target: T.isha * 60, prog: 1 };
+    return { phase: 'রাতের ইবাদতের সময়', icon: P.moon, label: 'পরের সেহরি শেষ হতে বাকি', target: (times(TODAY + 1).sehri + 1440) * 60, prog: 1 };
+  }
+  function hms(s) { s = Math.max(0, Math.floor(s)); return bn(`${pad(Math.floor(s / 3600))}:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}`); }
+  function setHeroBar(p) {
+    const pct = Math.round(Math.max(0, Math.min(1, p)) * 100);
+    $('#h-fill').style.width = pct + '%';
+    $('#h-bar').setAttribute('aria-valuenow', pct);
+  }
+  function updateHeroLive() {
+    const info = heroInfo(simSec);
+    let phase = info.phase;
+    const f = state.days[TODAY].fast;
+    if ((f === 'ozr' || f === 'missed') && info.prog > 0 && info.prog < 1) phase = 'আজ রোজা নেই';
+    const ph = `${svg(info.icon, 20)}<span>${phase}</span>`;
+    const phEl = $('#h-phase');
+    if (phEl.dataset.k !== phase) { phEl.innerHTML = ph; phEl.dataset.k = phase; }
+    $('#h-label').textContent = info.label;
+    const cd = $('#h-cd');
+    cd.classList.remove('small');
+    cd.textContent = hms(info.target - simSec);
+    setHeroBar(info.prog);
+  }
+  function renderHero() {
+    const d = selDay, T = times(d), g = greg(d);
+    $('#h-sehri').textContent = fmt(T.sehri);
+    $('#h-iftar').textContent = fmt(T.iftar);
+    $('#h-foot').textContent = `${WD_FULL[g.wd]}, ${bn(d)} রমাদান ১৪৪৮ · ${bn(g.date)} ${g.month} ২০২৭ · নমুনা ডেটা · ঢাকা`;
+    $('#h-fast').innerHTML = `রোজা: ${fastLabel(d)} ${svg(P.chevron, 16)}`;
+    $('#h-fast').setAttribute('aria-label', `রোজার অবস্থা: ${fastLabel(d)}, বদলাতে ট্যাপ করুন`);
+    if (d === TODAY) { updateHeroLive(); return; }
+    const c = counts(d), phEl = $('#h-phase'), cd = $('#h-cd');
+    const phase = d < TODAY ? `${bn(d)} রমাদান · দিন শেষ` : `${bn(d)} রমাদান · সামনের দিন`;
+    phEl.innerHTML = `${svg(d < TODAY ? P.check : P.sunrise, 20)}<span>${phase}</span>`;
+    phEl.dataset.k = phase;
+    $('#h-label').textContent = d < TODAY ? 'এই দিনের হিসাব' : 'এই দিনের প্ল্যান';
+    cd.classList.add('small');
+    cd.textContent = d < TODAY ? `${bn(c.done)}/${bn(c.total)} সম্পন্ন` : `${bn(c.total)}টা ব্লক`;
+    setHeroBar(d < TODAY ? 1 : 0);
+  }
+
+  /* ---------- render: summary ---------- */
+  function renderSummary() {
+    const c = counts(selDay);
+    const lbl = selDay === TODAY ? 'আজ সম্পন্ন' : selDay < TODAY ? 'এই দিনে সম্পন্ন' : 'এই দিনের ব্লক';
+    const val = selDay > TODAY ? bn(c.total) : `${bn(c.done)}/${bn(c.total)}`;
+    withFocus(() => {
+      $('#summary').innerHTML =
+        `<div class="stat"><b>${val}</b><span>${lbl}</span></div>` +
+        `<button class="stat" data-act="fast" data-fk="stat:fast" aria-label="রোজা স্ট্রিক ${bn(streak())} দিন, রোজার অবস্থা খুলুন"><b>${bn(streak())} দিন</b><span>রোজা স্ট্রিক</span></button>` +
+        `<button class="stat" data-act="goto" data-id="quran" data-fk="stat:quran" aria-label="খতম অগ্রগতি ${bn(khatamPct())}%, কুরআন সেশন খুলুন"><b>${bn(khatamPct())}%</b><span>খতম অগ্রগতি</span></button>`;
+    });
+  }
+
+  /* ---------- render: timeline ---------- */
+  function tlState(d, blocks) {
+    if (d < TODAY) return { mode: 'past', idx: blocks.length };
+    if (d > TODAY) return { mode: 'future', idx: 0 };
+    const now = Math.floor(simSec / 60);
+    let idx = blocks.findIndex(b => b.time > now);
+    if (idx === -1) idx = blocks.length;
+    return { mode: 'today', idx, now };
+  }
+  function choiceHTML(id, opts, day) {
+    const cur = day.choice[id];
+    return `<div class="chips" role="radiogroup" aria-label="বাছাই করুন">${opts.map(o => `<button type="button" class="chip${cur === o ? ' on' : ''}" role="radio" aria-checked="${cur === o}" data-act="choice" data-id="${id}" data-v="${o}" data-fk="choice:${id}:${o}">${o}</button>`).join('')}</div>`;
+  }
+  function tasbihHTML(day) {
+    const z = day.zikr, c = z.counts[z.sel], total = z.counts.reduce((a, b) => a + b, 0);
+    const r = 52, circ = 2 * Math.PI * r, frac = Math.min(1, c / 33);
+    return `<div class="chips" role="radiogroup" aria-label="যিকির বাছাই">${ZIKR.map((n, i) => `<button type="button" class="chip${i === z.sel ? ' on' : ''}" role="radio" aria-checked="${i === z.sel}" data-act="zsel" data-v="${i}" data-fk="zsel:${i}">${z.counts[i] >= 33 ? svg(P.check, 14) : ''}${n}</button>`).join('')}</div>
+      <div class="tasbih-row">
+        <button type="button" class="tasbih-btn" data-act="ztap" data-fk="ztap" aria-label="${ZIKR[z.sel]} গুনুন, এখন ${bn(c)} বার">
+          <svg viewBox="0 0 112 112" aria-hidden="true"><circle cx="56" cy="56" r="${r}" fill="none" stroke="var(--teal-bg)" stroke-width="5"/><circle cx="56" cy="56" r="${r}" fill="none" stroke="var(--teal-fg)" stroke-width="5" stroke-linecap="round" stroke-dasharray="${(circ * frac).toFixed(1)} ${circ.toFixed(1)}"/></svg>
+          <span class="tc">${bn(c)}</span><span class="tg">/৩৩</span>
+        </button>
+        <div class="tasbih-side"><p class="tz">${ZIKR[z.sel]}</p><p class="small">আজ মোট ${bn(total)} বার</p><button type="button" class="link" data-act="zreset" data-fk="zreset">এটা শূন্য করুন</button></div>
+      </div>`;
+  }
+  function quranHTML(d, day) {
+    const q = quranTarget(d), total = totalPages(), pct = khatamPct();
+    const nextPage = Math.min(TOTAL_PAGES, q.start + Math.min(day.pages, Math.max(0, q.n - 1)));
+    return `<div class="q-top">
+        <div><p class="small">আজকের টার্গেট (খতম প্ল্যান থেকে)</p><p class="q-big">${bn(q.n)} পৃষ্ঠা</p><p class="small">পৃষ্ঠা ${bn(q.start)}–${bn(q.end)} · ${paraText(q)}</p></div>
+        <div class="stepper"><span class="small" id="pg-l-${d}">পড়েছি</span><div class="stepper-box" role="group" aria-labelledby="pg-l-${d}"><button type="button" data-act="pg" data-v="-1" data-fk="pg:-1" aria-label="এক পৃষ্ঠা কম">−</button><output aria-live="polite">${bn(day.pages)}</output><button type="button" data-act="pg" data-v="1" data-fk="pg:1" aria-label="এক পৃষ্ঠা বেশি">+</button></div></div>
+      </div>
+      <div><div class="kbar"><span style="width:${pct}%"></span></div><p class="small" style="margin-top:4px">খতম ${bn(pct)}% · ${bn(total)}/৬০৪ পৃষ্ঠা · বাকি ${bn(31 - d)} দিন</p></div>
+      <p class="note">পিছিয়ে গেলে বাকি পৃষ্ঠা সামনের দিনগুলোতে ভাগ হয়ে যায়, টার্গেট নিজে থেকেই বদলায়।</p>
+      ${quote(C.V2)}
+      <button type="button" class="btn primary full" data-act="link" data-msg="কুরআন রিডার খুলবে · পৃষ্ঠা ${bn(nextPage)} (ডেমো)">${svg(P.book, 18)}কুরআন রিডারে পড়ুন</button>`;
+  }
+  const PRAYER_NOTE = '<p class="small">বাছাই করলে টিক পড়ে যাবে, সালাত ট্র্যাকারেও উঠবে।</p>';
+  function bodyHTML(b, day, d, missed) {
+    const T = times(d), parts = [];
+    if (missed) parts.push('<p class="miss-note">সময় পার হয়ে গেছে। করে থাকলে টিক দিন।</p>');
+    if (b.custom) {
+      parts.push(`<p class="note">এই ব্লকটা আপনি যোগ করেছেন · ${(TYPES[b.type] || TYPES.other).label} · ${fmt(b.time)}</p>`);
+      parts.push(`<button type="button" class="btn danger" data-act="del" data-id="${b.id}">${svg(P.trash, 18)}মুছে ফেলুন</button>`);
+      return parts.join('');
+    }
+    switch (b.id) {
+      case 'tahajjud':
+        parts.push(choiceHTML('tahajjud', ['২ রাকাত', '৪ রাকাত', '৮ রাকাত'], day));
+        parts.push(`<p class="note">সেহরির আগে, শেষ রাতে। সেহরি শেষ ${fmt(T.sehri)}।</p>`);
+        break;
+      case 'sehri':
+        parts.push(`<p class="note">সেহরি শেষ ${fmt(T.sehri)} · ফজর ${fmt(T.fajr)}</p>`);
+        parts.push(quote(C.H3, 'সেহরির হাদিস'));
+        break;
+      case 'fajr':
+        parts.push(choiceHTML('fajr', ['জামাতে', 'একা'], day), PRAYER_NOTE);
+        parts.push(quote(C.V1, 'রোজার আয়াত'));
+        break;
+      case 'zikr':
+        parts.push(tasbihHTML(day));
+        break;
+      case 'quran':
+        parts.push(quranHTML(d, day));
+        break;
+      case 'zuhr':
+        parts.push(choiceHTML('zuhr', ['জামাতে', 'একা'], day), PRAYER_NOTE);
+        parts.push(quote(C.H5, 'রোজার আদব'));
+        break;
+      case 'asr':
+        parts.push(choiceHTML('asr', ['জামাতে', 'একা'], day), PRAYER_NOTE);
+        break;
+      case 'iftarprep':
+        parts.push(`<p class="note">ইফতারের আগের সময়টা দোয়ার জন্য রাখুন। ইফতার ${fmt(T.iftar)}।</p>`);
+        parts.push(quote(C.V3, 'আজকের আয়াত'));
+        break;
+      case 'iftar':
+        parts.push(quote(C.D1, 'ইফতারের পর দোয়া'));
+        parts.push(quote(C.H4, 'ইফতার করানো'));
+        break;
+      case 'maghrib':
+        parts.push(choiceHTML('maghrib', ['জামাতে', 'একা'], day), PRAYER_NOTE);
+        break;
+      case 'isha':
+        parts.push(choiceHTML('isha', ['৮ রাকাত', '২০ রাকাত'], day));
+        if (ODD_NIGHTS.indexOf(d + 1) !== -1) {
+          parts.push(`<div class="kadr"><h3>${svg(P.moon, 18)}আজ ${bn(d + 1)} রমাদানের রাত, শেষ দশকের বিজোড় রাত</h3>${quote(C.H6)}${quote(C.V4)}${quote(C.D2, 'কদরের রাতের দোয়া')}</div>`);
+        }
+        parts.push(quote(C.H2, 'রাতের নামাজ'));
+        break;
+      case 'reflect':
+        parts.push(`<div><label class="field-label" style="margin-top:0" for="note-${d}">আজ কোন কাজটা ভালো হলো? কাল কী একটু ভালো করবেন?</label><textarea id="note-${d}" data-fk="note" rows="4" maxlength="600" placeholder="যেমন: আজ ইফতারের আগে মন দিয়ে দোয়া করেছি…">${esc(day.note)}</textarea><p class="small" id="note-status" style="margin-top:4px">${day.note ? 'সেভ করা আছে' : 'লিখলেই সেভ হয়ে যাবে'}</p></div>`);
+        break;
+    }
+    return parts.join('');
+  }
+  function rowHTML(b, st, day, d, cls) {
+    const done = !!day.checks[b.id], open = openId === b.id, missed = st === 'past' && !done;
+    const t = fmt12(b.time), bell = !!state.reminders[b.id], fut = d > TODAY;
+    return `<li class="tl-row ${st}${done ? ' done' : ''}${missed ? ' missed' : ''}${cls}" data-row="${b.id}">
+      <div class="tl-time"><span class="tt">${t.t}</span><span class="tp">${t.p}</span></div>
+      <div class="tl-rail"><span class="tl-node tone-${b.tone}">${ICON[b.icon]}</span></div>
+      <div class="tl-card">
+        <div class="tl-head">
+          <button type="button" class="tl-main" data-act="toggle" data-id="${b.id}" data-fk="toggle:${b.id}" aria-expanded="${open}"${open ? ` aria-controls="body-${b.id}"` : ''}>
+            <span class="tl-title">${esc(b.title)}${st === 'current' ? '<span class="now-pill">চলছে</span>' : ''}</span>
+            <span class="tl-sub">${b.sub}${missed ? ' <span class="miss">· মিস হয়েছে?</span>' : ''}</span>
+          </button>
+          <button type="button" class="icon-btn bell${bell ? ' on' : ''}" data-act="bell" data-id="${b.id}" data-fk="bell:${b.id}" aria-pressed="${bell}" aria-label="${esc(b.title)}: রিমাইন্ডার">${bell ? ICON.bellOn : ICON.bell}</button>
+          <button type="button" class="check${done ? ' on' : ''}" data-act="check" data-id="${b.id}" data-fk="check:${b.id}" aria-pressed="${done}" aria-label="${esc(b.title)}: সম্পন্ন"${fut ? ' aria-disabled="true"' : ''}><span class="ring">${ICON.check}</span></button>
+        </div>
+        ${open ? `<div class="tl-body" id="body-${b.id}">${bodyHTML(b, day, d, missed)}</div>` : ''}
+      </div>
+    </li>`;
+  }
+  function nowRowHTML(now) {
+    return `<li class="now-row" aria-label="এখন ${fmt(now)}"><span class="nl" aria-hidden="true">এখন</span><div class="tl-rail"><span class="now-dot"></span></div><div class="now-line" aria-hidden="true"><span id="now-time">${fmt(now)}</span></div></li>`;
+  }
+  function signature() {
+    const bl = blocksFor(selDay), s = tlState(selDay, bl);
+    return `${selDay}|${s.mode}|${s.idx}`;
+  }
+  function renderTimeline() {
+    const d = selDay, day = state.days[d], bl = blocksFor(d), s = tlState(d, bl);
+    let h = '';
+    bl.forEach((b, i) => {
+      if (s.mode === 'today' && i === s.idx) h += nowRowHTML(s.now);
+      let st = 'future';
+      if (s.mode === 'past') st = 'past';
+      else if (s.mode === 'today') st = i < s.idx - 1 ? 'past' : i === s.idx - 1 ? 'current' : 'future';
+      let cls = '';
+      if (i === 0) cls += ' first';
+      if (i === bl.length - 1) cls += ' last';
+      if (i < s.idx) cls += ' passed';
+      h += rowHTML(b, st, day, d, cls);
+    });
+    if (s.mode === 'today' && s.idx === bl.length) h += nowRowHTML(s.now);
+    withFocus(() => { $('#tl').innerHTML = h; });
+    lastSig = `${d}|${s.mode}|${s.idx}`;
+
+    $('#tl-title').textContent = d === TODAY ? 'আজকের ছন্দ' : `${bn(d)} রমাদানের ছন্দ`;
+    $('#tl-meta').textContent = `রিমাইন্ডার ${bn(bl.filter(b => state.reminders[b.id]).length)}টা চালু`;
+    const dn = $('#day-note');
+    if (d < TODAY) { dn.hidden = false; dn.textContent = 'এই দিন শেষ হয়ে গেছে। বাদ পড়া কাজে এখনো টিক দিতে পারেন।'; }
+    else if (d > TODAY) { dn.hidden = false; dn.textContent = 'সামনের দিন। আগে থেকে ব্লক যোগ আর রিমাইন্ডার ঠিক করে রাখতে পারেন।'; }
+    else dn.hidden = true;
+  }
+  function withFocus(fn) {
+    const a = document.activeElement;
+    const fk = a && a.dataset ? a.dataset.fk : null;
+    fn();
+    if (fk) {
+      const el = document.querySelector(`[data-fk="${CSS && CSS.escape ? CSS.escape(fk) : fk}"]`);
+      if (el && el !== document.activeElement) { try { el.focus({ preventScroll: true }); } catch (e) { el.focus(); } }
+    }
+  }
+  function renderAll() {
+    renderStrip();
+    renderHero();
+    renderSummary();
+    renderTimeline();
+    $('#btn-today').hidden = selDay === TODAY;
+  }
+  function refreshAfterChange() { save(); renderStrip(); renderHero(); renderSummary(); renderTimeline(); }
+
+  /* ---------- clock ---------- */
+  function syncSlider() {
+    const m = Math.floor(simSec / 60);
+    const sl = $('#slider');
+    sl.value = Math.max(180, Math.min(1439, m));
+    $('#slider-out').textContent = fmt(m);
+  }
+  function tick() {
+    const m = Math.floor(simSec / 60);
+    $('#sb-time').textContent = fmt12(m).t;
+    if (selDay === TODAY) updateHeroLive();
+    if (m !== lastMin) {
+      lastMin = m;
+      syncSlider();
+      const nt = document.getElementById('now-time');
+      if (nt) { nt.textContent = fmt(m); nt.parentNode.parentNode.setAttribute('aria-label', `এখন ${fmt(m)}`); }
+      if (signature() !== lastSig) renderTimeline();
+    }
+  }
+  function setSim(min) {
+    simSec = min * 60;
+    if (selDay !== TODAY) { selDay = TODAY; openId = null; renderAll(); centerDay(TODAY, true); }
+    lastMin = -1;
+    tick();
+    renderTimeline();
+  }
+
+  /* ---------- sheets ---------- */
+  function openSheet(id, opener) {
+    const ov = document.getElementById(id);
+    ov.hidden = false;
+    requestAnimationFrame(() => requestAnimationFrame(() => ov.classList.add('open')));
+    if (id === 'ov-add') addOpener = opener; else fastOpener = opener;
+    setTimeout(() => {
+      const f = id === 'ov-add' ? $('#f-name') : ov.querySelector('.opt.on') || ov.querySelector('.opt');
+      if (f) { try { f.focus({ preventScroll: true }); } catch (e) { f.focus(); } }
+    }, 60);
+  }
+  function closeSheet(ov) {
+    if (!ov || ov.hidden) return;
+    ov.classList.remove('open');
+    setTimeout(() => { ov.hidden = true; }, reduceMotion ? 0 : 230);
+    const opener = ov.id === 'ov-add' ? addOpener : fastOpener;
+    if (opener && document.body.contains(opener)) { try { opener.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  function openOverlay() { return ['ov-add', 'ov-fast'].map(i => document.getElementById(i)).find(o => !o.hidden); }
+
+  function renderTypes() {
+    $('#f-types').innerHTML = Object.keys(TYPES).map(k => `<button type="button" class="chip${addType === k ? ' on' : ''}" role="radio" aria-checked="${addType === k}" data-act="ftype" data-v="${k}" data-fk="ftype:${k}">${svg(P[TYPES[k].icon], 14)}${TYPES[k].label}</button>`).join('');
+  }
+  function openAdd(opener) {
+    $('#f-name').value = '';
+    $('#f-err').hidden = true;
+    $('#f-name').removeAttribute('aria-invalid');
+    const m = Math.min(1380, (Math.floor(simSec / 3600) + 1) * 60);
+    $('#f-time').value = `${pad(Math.floor(m / 60))}:${pad(m % 60)}`;
+    addType = 'worship';
+    renderTypes();
+    $('#add-day').textContent = `${bn(selDay)} রমাদানের টাইমলাইনে সময় অনুযায়ী বসবে।`;
+    openSheet('ov-add', opener);
+  }
+  function renderFast() {
+    const d = selDay, day = state.days[d];
+    const opts = [['kept', d === TODAY ? 'রোজা রাখছি' : 'রোজা রেখেছি'], ['missed', 'রাখা হয়নি'], ['ozr', 'ওজর আছে']];
+    const reasons = ['অসুস্থতা', 'সফর', 'মাসিক'];
+    withFocus(() => {
+      $('#fast-body').innerHTML = `<div class="handle"></div>
+        <div class="sheet-head"><h2 id="fast-title">রোজার অবস্থা · ${bn(d)} রমাদান</h2><button type="button" class="icon-btn" data-act="close" aria-label="বন্ধ করুন">${ICON.x}</button></div>
+        <div class="opt-list" role="radiogroup" aria-labelledby="fast-title">${opts.map(o => `<button type="button" class="opt${day.fast === o[0] ? ' on' : ''}" role="radio" aria-checked="${day.fast === o[0]}" data-act="fastset" data-v="${o[0]}" data-fk="fast:${o[0]}"><span class="radio"></span>${o[1]}</button>`).join('')}</div>
+        ${day.fast === 'ozr' ? `<p class="field-label" id="rs-l">কারণ</p><div class="chips" role="radiogroup" aria-labelledby="rs-l">${reasons.map(r => `<button type="button" class="chip${day.reason === r ? ' on' : ''}" role="radio" aria-checked="${day.reason === r}" data-act="reason" data-v="${r}" data-fk="reason:${r}">${r}</button>`).join('')}</div>` : ''}
+        <div class="kaza"><b>কাযা বাকি: ${bn(kaza())}টা রোজা</b><span>রাখা হয়নি আর ওজরের দিন মিলে হিসাব। রমাদানের পরে রেখে নিলে এখানেই টিক দেবেন।</span></div>
+        ${quote(C.H1)}
+        <button type="button" class="btn primary full" data-act="close">ঠিক আছে</button>`;
+    });
+  }
+
+  /* ---------- actions ---------- */
+  function findBlock(id) { return blocksFor(selDay).find(b => b.id === id); }
+  function scrollRowIntoView(id, flash) {
+    const row = document.querySelector(`[data-row="${id}"]`);
+    if (!row) return;
+    try { row.scrollIntoView({ block: 'center', behavior: reduceMotion ? 'auto' : 'smooth' }); } catch (e) { row.scrollIntoView(); }
+    if (flash) { row.classList.add('flash'); setTimeout(() => row.classList.remove('flash'), 1200); }
+  }
+
+  document.addEventListener('click', e => {
+    const el = e.target.closest('[data-act]');
+    if (!el) return;
+    const act = el.dataset.act, id = el.dataset.id, v = el.dataset.v;
+    const day = state.days[selDay];
+    switch (act) {
+      case 'back': toast('হোম স্ক্রিনে ফিরবে (ডেমো)'); break;
+      case 'info': { const n = $('#notes'); try { n.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' }); } catch (er) { n.scrollIntoView(); } break; }
+      case 'today': selDay = TODAY; openId = null; renderAll(); centerDay(TODAY, true); break;
+      case 'day': {
+        const d = +v;
+        if (d === selDay) break;
+        selDay = d; openId = null; renderAll(); centerDay(d, true);
+        break;
+      }
+      case 'toggle': openId = openId === id ? null : id; renderTimeline(); break;
+      case 'check': {
+        if (!canEdit()) break;
+        const b = findBlock(id); if (!b) break;
+        const on = !day.checks[id];
+        if (on) day.checks[id] = true; else delete day.checks[id];
+        if (on && id === 'quran') { const q = quranTarget(selDay); day.pages = Math.max(day.pages, q.n); }
+        refreshAfterChange();
+        const c = counts(selDay);
+        if (on && c.done === c.total) toast(selDay === TODAY ? 'আজকের সব ব্লক সম্পন্ন, আলহামদুলিল্লাহ' : 'এই দিনের সব ব্লক সম্পন্ন');
+        break;
+      }
+      case 'bell': {
+        const b = findBlock(id); if (!b) break;
+        const on = !state.reminders[id];
+        if (on) state.reminders[id] = true; else delete state.reminders[id];
+        save(); renderTimeline();
+        toast(on ? `রিমাইন্ডার চালু: ${b.custom ? 'সময়ের ৫ মিনিট আগে' : REMIND[id]}` : `রিমাইন্ডার বন্ধ: ${b.title}`);
+        break;
+      }
+      case 'link': toast(el.dataset.msg); break;
+      case 'choice': {
+        if (!canEdit()) break;
+        if (day.choice[id] === v) delete day.choice[id];
+        else { day.choice[id] = v; day.checks[id] = true; }
+        refreshAfterChange();
+        break;
+      }
+      case 'zsel': day.zikr.sel = +v; renderTimeline(); save(); break;
+      case 'ztap': {
+        if (!canEdit()) break;
+        const z = day.zikr;
+        z.counts[z.sel] += 1;
+        if (z.counts[z.sel] === 33) {
+          if (z.counts.every(n => n >= 33) && !day.checks.zikr) { day.checks.zikr = true; toast('সকালের যিকির সম্পন্ন'); }
+          else toast(`${ZIKR[z.sel]} ৩৩ বার পূর্ণ`);
+        }
+        refreshAfterChange();
+        break;
+      }
+      case 'zreset': if (!canEdit()) break; day.zikr.counts[day.zikr.sel] = 0; save(); renderTimeline(); break;
+      case 'pg': {
+        if (!canEdit()) break;
+        const q = quranTarget(selDay);
+        day.pages = Math.max(0, Math.min(TOTAL_PAGES, day.pages + (+v)));
+        const was = !!day.checks.quran;
+        if (q.n > 0 && day.pages >= q.n) day.checks.quran = true; else delete day.checks.quran;
+        refreshAfterChange();
+        if (!was && day.checks.quran) toast('আজকের কুরআন টার্গেট পূর্ণ');
+        break;
+      }
+      case 'goto': openId = 'quran'; renderTimeline(); scrollRowIntoView('quran', true); break;
+      case 'del': {
+        const idx = day.custom.findIndex(c => c.id === id); if (idx === -1) break;
+        const removed = day.custom.splice(idx, 1)[0], wasChecked = !!day.checks[id], d0 = selDay;
+        delete day.checks[id];
+        openId = null;
+        refreshAfterChange();
+        toast('ব্লক মুছে ফেলা হয়েছে', { label: 'ফিরিয়ে আনুন', fn: () => {
+          const dd = state.days[d0];
+          dd.custom.splice(Math.min(idx, dd.custom.length), 0, removed);
+          if (wasChecked) dd.checks[removed.id] = true;
+          refreshAfterChange();
+          if (selDay === d0) scrollRowIntoView(removed.id, true);
+          toast('ব্লক ফিরে এসেছে');
+        } }, 4000);
+        break;
+      }
+      case 'toastact': { const fn = toastAction; toastAction = null; $('#toast').classList.remove('show'); if (fn) fn(); break; }
+      case 'open-add': openAdd(el); break;
+      case 'ftype': addType = v; renderTypes(); break;
+      case 'fast':
+        if (selDay > TODAY) { toast('এই দিন এখনো আসেনি'); break; }
+        renderFast(); openSheet('ov-fast', el); break;
+      case 'fastset':
+        day.fast = v;
+        if (v === 'ozr' && !day.reason) day.reason = 'অসুস্থতা';
+        save(); renderFast(); renderHero(); renderSummary(); renderStrip();
+        break;
+      case 'reason': day.reason = v; save(); renderFast(); renderHero(); break;
+      case 'close': closeSheet(el.closest('.overlay')); break;
+      case 'preset': setSim(+v); toast(`সময়: ${fmt(+v)}`); break;
+      case 'reset':
+        store.clear(); state = seed(); simSec = START_SEC; selDay = TODAY; openId = null; lastMin = -1;
+        renderAll(); centerDay(TODAY, false); tick();
+        const sc = $('#scroll'); if (sc) sc.scrollTop = 0;
+        toast('ডেমো রিসেট হয়েছে');
+        break;
+    }
+  });
+
+  document.addEventListener('input', e => {
+    const t = e.target;
+    if (t.id === 'slider') { setSim(+t.value); return; }
+    if (t.matches && t.matches('textarea[data-fk="note"]')) {
+      const day = state.days[selDay];
+      day.note = t.value;
+      save();
+      const st = document.getElementById('note-status');
+      if (st) st.textContent = 'সেভ হয়েছে';
+      const sub = document.querySelector('[data-row="reflect"] .tl-sub');
+      if (sub) sub.textContent = day.note ? 'লেখা হয়েছে' : 'আজকের দিনটা নিয়ে দুই লাইন';
+    }
+    if (t.id === 'f-name' && t.value.trim()) { $('#f-err').hidden = true; t.removeAttribute('aria-invalid'); }
+  });
+
+  $('#add-form').addEventListener('submit', e => {
+    e.preventDefault();
+    const name = $('#f-name').value.trim();
+    if (!name) { $('#f-err').hidden = false; $('#f-name').setAttribute('aria-invalid', 'true'); $('#f-name').focus(); return; }
+    const tv = $('#f-time').value || '15:00';
+    const parts = tv.split(':');
+    const time = Math.max(0, Math.min(1439, (+parts[0] || 0) * 60 + (+parts[1] || 0)));
+    const id = 'c' + Date.now().toString(36);
+    state.days[selDay].custom.push({ id, name: name.slice(0, 40), time, type: addType });
+    openId = null;
+    closeSheet($('#ov-add'));
+    refreshAfterChange();
+    setTimeout(() => scrollRowIntoView(id, true), 80);
+    toast(`ব্লক যোগ হলো · ${fmt(time)}`);
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { const ov = openOverlay(); if (ov) closeSheet(ov); }
+  });
+
+  /* ---------- init ---------- */
+  $('#btn-back').innerHTML = ICON.back;
+  $('#btn-add').innerHTML = ICON.plus;
+  $('#btn-info').innerHTML = ICON.info;
+  $('#btn-add2').innerHTML = `${svg(P.plus, 18)}ব্লক যোগ করুন`;
+  document.querySelectorAll('[data-icon]').forEach(b => { b.innerHTML = ICON[b.dataset.icon]; });
+  renderAll();
+  tick();
+  requestAnimationFrame(() => centerDay(TODAY, false));
+  setInterval(() => { simSec = (simSec + 1) % 86400; tick(); }, 1000);
+}
+</script>
+</body>
+</html>
